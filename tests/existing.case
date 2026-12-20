@@ -1,0 +1,9 @@
+# [utest->feat~C-540~1] [utest->feat~C-1292~1] [utest->feat~C-1427~1]
+{
+  "args": [
+    "status"
+  ],
+  "exit": 2,
+  "stdout": "{\"format_version\":\"1.0\",\"protocol_version\":0,\"state\":\"unavailable\",\"packages\":[],\"reason\":\"configuration_not_read\"}\n",
+  "config": "name: sample\n"
+}

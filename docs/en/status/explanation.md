@@ -1,0 +1,29 @@
+# What an evidence record is and why responsibilities come first
+
+An **evidence record** brings together the decisions and tests that justify a product release. The goal of froga is to keep them in Git alongside the code. Developers, approvers and reviewers can then follow the same history.
+
+## From risk to test
+
+Imagine an application that sends an alert when a reading reaches a threshold. If the threshold is too high, an important alert could arrive too late. The team decides that the application must send an alert at 80 units or above, including exactly 80.
+
+To justify that decision, the team needs to find three things for the same release.
+
+- The risk of a late alert and the reason for choosing the threshold.
+- The requirement to alert at 80 or above and the results of tests at 79, 80 and 81.
+- Who proposed the change and who approved it.
+
+If the threshold changes later, the previous release should retain its own rationale and results. That is the connection froga aims to make verifiable.
+
+## What the first command shows
+
+Run `froga status` in an unconfigured directory and you will see `froga/base`. This **base package** contains the shared rules for recording decisions, signing them and assigning responsibilities. It does not select any legislation.
+
+The `missing` field lists two outstanding items. The `froga.yaml` file identifies the product configuration. The initial assignment of responsibilities, `initial_raci`, specifies who prepares each decision, who approves it, who is consulted and who is informed. In the example, this distinguishes the person proposing the threshold from the person authorising the change.
+
+Exit code 0 means the command could describe the starting state. The alert example illustrates the workflow in the [roadmap](https://github.com/Venturalitica/froga/issues/1). This preview cannot yet record or approve those decisions.
+
+---
+
+[Get started](tutorial.md) · [Detect an unconfigured directory](how-to.md) · [Command reference](reference.md) · [Español](../../es/status/explanation.md)
+
+C-493 · C-540 · C-1275 · C-1292 · C-1427

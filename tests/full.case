@@ -1,0 +1,9 @@
+# [utest->feat~C-1427~1]
+{
+  "args": [
+    "status"
+  ],
+  "stdout_device": "full",
+  "exit": 2,
+  "stdout": ""
+}

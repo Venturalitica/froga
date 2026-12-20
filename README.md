@@ -11,25 +11,39 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-EUPL--1.2-1f6feb" alt="Licencia EUPL-1.2"></a>
 </p>
 
-froga lleva la conformidad de un producto regulado al repositorio git donde se construye. Cada decisión es un
-acto firmado por una persona, el motor de froga dice qué admite la cadena de actos y qué da cada evaluación, y lo
-que froga produce se puede comprobar sin froga.
+[Castellano](#qué-es-froga) · [English](#what-is-froga) · [Hoja de ruta · Roadmap](https://github.com/Venturalitica/froga/issues/1)
 
-## Estado
+## Qué es froga
 
-Este repositorio recibe las versiones públicas de froga. La primera traerá el motor y el verificador. Todavía no
-contiene código.
+froga es una herramienta de aseguramiento de la calidad en desarrollo para equipos que crean productos regulados, incluidos sistemas de IA de alto riesgo.
 
-## Licencia
+Imagina que tu equipo cambia el umbral que dispara una alerta. Seis meses después, alguien pregunta por qué elegisteis ese valor, quién lo aprobó y qué prueba pasó antes de publicar la versión. El objetivo de froga es que puedas seguir ese recorrido en Git, desde el riesgo hasta la prueba y la decisión firmada.
 
-froga se publica bajo la [Licencia Pública de la Unión Europea, versión 1.2](LICENSE) (EUPL-1.2).
+### Qué puedes probar hoy
 
-froga es de [Venturalítica](https://github.com/Venturalitica).
+La primera consulta, `froga status`, muestra las reglas de partida y qué falta para configurar el directorio. Esta versión preliminar aún no lee expedientes existentes, verifica firmas ni emite un veredicto de conformidad.
 
----
+[Primeros pasos](docs/es/status/tutorial.md) · [Qué es un expediente](docs/es/status/explanation.md) · [Próximos pasos](https://github.com/Venturalitica/froga/issues/1#castellano)
 
-**English.** froga brings the conformity of a regulated product into the git repository where it is built. Every
-decision is an act signed by a person, the froga engine decides which acts the chain admits and what each
-assessment yields, and what froga produces can be checked without froga. This repository will receive the public
-releases of froga, starting with the engine and the verifier; it holds no code yet. froga is released under the
-[European Union Public Licence v. 1.2](LICENSE).
+## What is froga?
+
+froga is a quality assurance tool under development for teams building regulated products, including high-risk AI systems.
+
+Suppose your team changes the threshold that triggers an alert. Six months later, someone asks why you chose that value, who approved it and which test passed before release. The goal of froga is to let you follow that trail in Git, from the risk to the test and the signed decision.
+
+### What you can try today
+
+The first command, `froga status`, shows the starting rules and what is missing from an unconfigured directory. This preview cannot yet read existing records, verify signatures or issue a conformity verdict.
+
+[Get started](docs/en/status/tutorial.md) · [What is an evidence record?](docs/en/status/explanation.md) · [Next steps](https://github.com/Venturalitica/froga/issues/1#english)
+
+## Compilar y probar · Build and try
+
+Linux x86-64 · Rust 1.95.0 · Sin dependencias externas · No external dependencies
+
+```sh
+rustc --edition=2024 -O src/main.rs -o froga
+./froga status
+```
+
+[Primeros pasos](docs/es/status/tutorial.md) · [Get started](docs/en/status/tutorial.md) · [EUPL-1.2](LICENSE)
