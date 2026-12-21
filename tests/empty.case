@@ -1,0 +1,8 @@
+# [utest->feat~C-493~1] [utest->feat~C-540~1] [utest->feat~C-1275~1] [utest->feat~C-1292~1] [utest->feat~C-1427~1]
+{
+  "args": [
+    "status"
+  ],
+  "exit": 0,
+  "stdout": "{\"format_version\":\"1.0\",\"protocol_version\":0,\"state\":\"unconfigured\",\"packages\":[{\"id\":\"froga/base\",\"version\":\"0.1.0-dev\",\"requires\":[\"acts\",\"signatures\",\"raci\"]}],\"missing\":[\"froga.yaml\",\"initial_raci\"]}\n"
+}
