@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>froga status · froga</title><style>body{max-width:48rem;margin:auto;padding:2rem 5%;font:1.05rem/1.6 system-ui;color:#082c5b}header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #ebb024;padding-bottom:1rem}a{color:#0b3260;text-underline-offset:.2em}img{width:8rem}pre{padding:1rem;background:#eef3f8;overflow:auto}td,th{border-bottom:1px solid #ccc;padding:.4rem;text-align:left}code{overflow-wrap:anywhere}h1{line-height:1.15}table{display:block;overflow:auto}footer{margin-top:2rem}</style></head>
+<body><header><img src="./../logo.svg" alt="froga"><a href="./index.html">Validación de L-0</a></header><main><h1>froga status</h1>
+<p>froga es una herramienta de aseguramiento de la calidad en desarrollo para equipos que crean productos regulados, incluidos sistemas de IA de alto riesgo.</p>
+<p>Imagina que tu equipo cambia el umbral que dispara una alerta. Seis meses después, alguien pregunta por qué elegisteis ese valor, quién lo aprobó y qué prueba pasó antes de publicar la versión. El objetivo de froga es que puedas seguir ese recorrido en Git, desde el riesgo hasta la prueba y la decisión firmada.</p>
+<h3>Qué puedes probar hoy</h3>
+<p>La primera consulta, <code>froga status</code>, muestra las reglas de partida y qué falta para configurar el directorio. Esta versión preliminar aún no lee expedientes existentes, verifica firmas ni emite un veredicto de conformidad.</p>
+<p><a href="docs/es/status/tutorial.html">Primeros pasos</a> · <a href="docs/es/status/explanation.html">Qué es un expediente</a> · <a href="https://github.com/Venturalitica/froga/issues/1#castellano">Próximos pasos</a></p>
+<h2>What is froga?</h2>
+<p>froga is a quality assurance tool under development for teams building regulated products, including high-risk AI systems.</p>
+<p>Suppose your team changes the threshold that triggers an alert. Six months later, someone asks why you chose that value, who approved it and which test passed before release. The goal of froga is to let you follow that trail in Git, from the risk to the test and the signed decision.</p>
+<h3>What you can try today</h3>
+<p>The first command, <code>froga status</code>, shows the starting rules and what is missing from an unconfigured directory. This preview cannot yet read existing records, verify signatures or issue a conformity verdict.</p>
+<p><a href="docs/en/status/tutorial.html">Get started</a> · <a href="docs/en/status/explanation.html">What is an evidence record?</a> · <a href="https://github.com/Venturalitica/froga/issues/1#english">Next steps</a></p>
+<h2>Compilar y probar · Build and try</h2>
+<p>Linux x86-64 · Rust 1.95.0 · Sin dependencias externas · No external dependencies</p>
+<pre><code class="language-sh">rustc --edition=2024 -O src/main.rs -o froga
+./froga status
+</code></pre>
+<p><a href="docs/es/status/tutorial.html">Primeros pasos</a> · <a href="docs/en/status/tutorial.html">Get started</a> · <a href="../LICENSE.txt">EUPL-1.2</a></p>
+</main><footer><a href="./../LICENSE.txt">EUPL-1.2</a></footer></body></html>

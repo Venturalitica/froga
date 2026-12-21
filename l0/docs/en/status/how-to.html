@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Detect an unconfigured directory · froga</title><style>body{max-width:48rem;margin:auto;padding:2rem 5%;font:1.05rem/1.6 system-ui;color:#082c5b}header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #ebb024;padding-bottom:1rem}a{color:#0b3260;text-underline-offset:.2em}img{width:8rem}pre{padding:1rem;background:#eef3f8;overflow:auto}td,th{border-bottom:1px solid #ccc;padding:.4rem;text-align:left}code{overflow-wrap:anywhere}h1{line-height:1.15}table{display:block;overflow:auto}footer{margin-top:2rem}</style></head>
+<body><header><img src="../../../../logo.svg" alt="froga"><a href="../../../en.html">L-0 validation</a></header><main><h1>Detect an unconfigured directory</h1>
+<p>Run <code>froga status</code> inside the directory in CI. With froga and jq on the PATH, this check only succeeds for the expected result.</p>
+<pre><code class="language-sh">result=$(froga status) || exit 2
+printf '%s\n' "$result" | jq -e '.format_version == "1.0" and .state == "unconfigured"'
+</code></pre>
+<p>If the result says <code>configuration_not_read</code>, keep the file and check its location. This preview cannot interpret the file. Do not remove it to get exit code 0.</p>
+<hr/>
+<p><a href="tutorial.html">Get started</a> · <a href="reference.html">Command reference</a> · <a href="explanation.html">What an evidence record is and why responsibilities come first</a> · <a href="../../es/status/how-to.html">Español</a></p>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427</p>
+</main><footer><a href="../../../../LICENSE.txt">EUPL-1.2</a></footer></body></html>

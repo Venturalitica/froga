@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>froga · What is froga?</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:60rem;padding:0 6%;background:#fbfaf6;
+color:#172e29;font:1.12rem/1.58 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+header,footer{padding:1.6rem 0}header{border-bottom:1px solid #bdcbc4}img{width:8rem}
+a{color:#00604f;text-underline-offset:.24em}a:hover{color:#a03915}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(2.6rem,7vw,5rem);margin:1em 0 .45em}
+h2{font-size:2rem;margin:1.5em 0 .6em}main>p:first-of-type{font-size:1.24em}
+aside{background:#e2f2e8;padding:1.2em;border-left:4px solid #087357;margin:2em 0}
+ol{padding:0;list-style:none}ol li{border-top:1px solid #bdcbc4;padding:1em 0;
+display:grid;grid-template-columns:32% auto;gap:1em}ol li:first-child b{color:#00604f}
+footer{border-top:1px solid #bdcbc4;margin-top:3em}code{font-size:.92em}
+@media(max-width:680px){ol li{grid-template-columns:1fr;gap:.4em}body{font-size:1rem}}
+</style>
+<header><img src="logo.svg" alt="froga"><nav><a href="#roadmap">Roadmap</a>
+<a href="index.html" lang="es">Castellano</a></nav></header>
+<main><h1>What is froga?</h1><p>froga is a quality assurance tool under development for teams building regulated products, including high-risk AI systems. It aims to help anyone reviewing a release answer three questions. Which risk led to this requirement? Which test shows that it was met? Who approved the decision?</p><p>The idea is to keep decisions, tests and the links between them in the same Git repository as the product. Together, they form the evidence record for each release.</p>
+<h2>From risk to test</h2><p>Imagine an application that sends an alert when a reading reaches a threshold. If the threshold is too high, an important alert could arrive too late. The team decides that the application must send an alert at 80 units or above, including exactly 80.</p><p>To justify that decision, the team needs to find three things for the same release.</p><ul><li>The risk of a late alert and the reason for choosing the threshold.</li><li>The requirement to alert at 80 or above and the results of tests at 79, 80 and 81.</li><li>Who proposed the change and who approved it.</li></ul><p>If the threshold changes later, the previous release should retain its own rationale and results. That is the connection froga aims to make verifiable.</p>
+<h2 id="roadmap">Roadmap</h2><aside>Public status. The repository contains an introduction and the EUPL-1.2 licence. There is no public executable release yet. We are testing the first status command. The steps below describe the intended sequence, with no committed dates.</aside>
+<ol><li><b>1 · In testing</b><span>Install froga and run <code>froga status</code> in an unconfigured directory to see what the base package includes and what is missing.</span></li><li><b>2 · Describe the product</b><span>Document its intended purpose, foreseeable misuse and the facts that determine which rules apply.</span></li><li><b>3 · Classify and sign</b><span>Approve the description and classification, activate applicable packages and verify the individual&#x27;s signature on another machine.</span></li><li><b>4 · Estimate a risk</b><span>Identify a hazard and compare the risk with the acceptance criteria.</span></li><li><b>5 · Define a requirement</b><span>Choose a control and link it to a testable requirement.</span></li><li><b>6 · Run the tests</b><span>Check the requirement in continuous integration and identify missing evidence. Try the packages for Galicia&#x27;s AI law and Spain&#x27;s National Security Framework and assess a bid against tender requirements.</span></li><li><b>7 · Approve and monitor</b><span>Attest decisions on your own infrastructure, close the risk and approve a release. Record delivery acceptance and subsequent evaluations.</span></li><li><b>8 · Verify the record</b><span>Let another person check the complete evidence record and reconstruct release decisions without vendor credentials.</span></li></ol><p>Each step will include an executable tutorial, a how-to guide, a reference and an explanation in English and Spanish. We will also publish validation results and known limitations for each release.</p><a href="https://github.com/Venturalitica/froga/issues/1">Follow on GitHub</a></main>
+<footer><a href="https://github.com/Venturalitica/froga">GitHub</a><a href="LICENSE.txt">EUPL-1.2</a></footer></html>

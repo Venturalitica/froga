@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qué es un expediente y por qué empieza con responsables · froga</title><style>body{max-width:48rem;margin:auto;padding:2rem 5%;font:1.05rem/1.6 system-ui;color:#082c5b}header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #ebb024;padding-bottom:1rem}a{color:#0b3260;text-underline-offset:.2em}img{width:8rem}pre{padding:1rem;background:#eef3f8;overflow:auto}td,th{border-bottom:1px solid #ccc;padding:.4rem;text-align:left}code{overflow-wrap:anywhere}h1{line-height:1.15}table{display:block;overflow:auto}footer{margin-top:2rem}</style></head>
+<body><header><img src="../../../../logo.svg" alt="froga"><a href="../../../index.html">Validación de L-0</a></header><main><h1>Qué es un expediente y por qué empieza con responsables</h1>
+<p>Un <strong>expediente</strong> reúne las decisiones y las pruebas que justifican una versión de un producto. El objetivo de froga es conservarlas en Git junto al código. Así, quien desarrolla, quien aprueba y quien revisa la versión pueden consultar la misma historia.</p>
+<h2>Del riesgo a la prueba</h2>
+<p>Imagina una aplicación que avisa cuando una medición alcanza un umbral. Si el umbral es demasiado alto, una alerta importante puede llegar tarde. El equipo decide que la aplicación debe avisar a partir de 80 unidades, incluido el valor 80.</p>
+<p>Para justificar la decisión, el equipo necesita encontrar tres datos de la misma versión.</p>
+<ul>
+<li>El riesgo de que la alerta llegue tarde y la razón para elegir ese umbral.</li>
+<li>El requisito de avisar a partir de 80 y el resultado de probar con 79, 80 y 81.</li>
+<li>Quién propuso el cambio y quién lo aprobó.</li>
+</ul>
+<p>Si el umbral cambia después, la versión anterior debe conservar sus propios motivos y resultados. Esa es la relación que froga quiere hacer verificable.</p>
+<h2>Qué muestra la primera consulta</h2>
+<p>Al ejecutar <code>froga status</code> en un directorio sin configurar, aparece <code>froga/base</code>. Es el <strong>paquete base</strong>, el conjunto de reglas comunes para registrar decisiones, firmarlas y asignar responsabilidades. No selecciona ninguna legislación.</p>
+<p>El campo <code>missing</code> enumera dos elementos pendientes. El fichero <code>froga.yaml</code> identifica la configuración del producto. La asignación inicial de responsabilidades, <code>initial_raci</code>, indica quién prepara cada decisión, quién la aprueba, a quién se consulta y a quién se informa. En el ejemplo, permite distinguir a quien propone el umbral de quien autoriza el cambio.</p>
+<p>La salida 0 significa que la consulta pudo describir el punto de partida. El ejemplo de la alerta ilustra el recorrido previsto en la <a href="https://github.com/Venturalitica/froga/issues/1">hoja de ruta</a>. Esta versión todavía no registra ni aprueba esas decisiones.</p>
+<hr/>
+<p><a href="tutorial.html">Primeros pasos</a> · <a href="how-to.html">Detectar un directorio sin preparar</a> · <a href="reference.html">Referencia de la orden</a> · <a href="../../en/status/explanation.html">English</a></p>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427</p>
+</main><footer><a href="../../../../LICENSE.txt">EUPL-1.2</a></footer></body></html>

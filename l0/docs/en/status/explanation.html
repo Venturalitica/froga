@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What an evidence record is and why responsibilities come first · froga</title><style>body{max-width:48rem;margin:auto;padding:2rem 5%;font:1.05rem/1.6 system-ui;color:#082c5b}header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #ebb024;padding-bottom:1rem}a{color:#0b3260;text-underline-offset:.2em}img{width:8rem}pre{padding:1rem;background:#eef3f8;overflow:auto}td,th{border-bottom:1px solid #ccc;padding:.4rem;text-align:left}code{overflow-wrap:anywhere}h1{line-height:1.15}table{display:block;overflow:auto}footer{margin-top:2rem}</style></head>
+<body><header><img src="../../../../logo.svg" alt="froga"><a href="../../../en.html">L-0 validation</a></header><main><h1>What an evidence record is and why responsibilities come first</h1>
+<p>An <strong>evidence record</strong> brings together the decisions and tests that justify a product release. The goal of froga is to keep them in Git alongside the code. Developers, approvers and reviewers can then follow the same history.</p>
+<h2>From risk to test</h2>
+<p>Imagine an application that sends an alert when a reading reaches a threshold. If the threshold is too high, an important alert could arrive too late. The team decides that the application must send an alert at 80 units or above, including exactly 80.</p>
+<p>To justify that decision, the team needs to find three things for the same release.</p>
+<ul>
+<li>The risk of a late alert and the reason for choosing the threshold.</li>
+<li>The requirement to alert at 80 or above and the results of tests at 79, 80 and 81.</li>
+<li>Who proposed the change and who approved it.</li>
+</ul>
+<p>If the threshold changes later, the previous release should retain its own rationale and results. That is the connection froga aims to make verifiable.</p>
+<h2>What the first command shows</h2>
+<p>Run <code>froga status</code> in an unconfigured directory and you will see <code>froga/base</code>. This <strong>base package</strong> contains the shared rules for recording decisions, signing them and assigning responsibilities. It does not select any legislation.</p>
+<p>The <code>missing</code> field lists two outstanding items. The <code>froga.yaml</code> file identifies the product configuration. The initial assignment of responsibilities, <code>initial_raci</code>, specifies who prepares each decision, who approves it, who is consulted and who is informed. In the example, this distinguishes the person proposing the threshold from the person authorising the change.</p>
+<p>Exit code 0 means the command could describe the starting state. The alert example illustrates the workflow in the <a href="https://github.com/Venturalitica/froga/issues/1">roadmap</a>. This preview cannot yet record or approve those decisions.</p>
+<hr/>
+<p><a href="tutorial.html">Get started</a> · <a href="how-to.html">Detect an unconfigured directory</a> · <a href="reference.html">Command reference</a> · <a href="../../es/status/explanation.html">Español</a></p>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427</p>
+</main><footer><a href="../../../../LICENSE.txt">EUPL-1.2</a></footer></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Primeros pasos · froga</title><style>body{max-width:48rem;margin:auto;padding:2rem 5%;font:1.05rem/1.6 system-ui;color:#082c5b}header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #ebb024;padding-bottom:1rem}a{color:#0b3260;text-underline-offset:.2em}img{width:8rem}pre{padding:1rem;background:#eef3f8;overflow:auto}td,th{border-bottom:1px solid #ccc;padding:.4rem;text-align:left}code{overflow-wrap:anywhere}h1{line-height:1.15}table{display:block;overflow:auto}footer{margin-top:2rem}</style></head>
+<body><header><img src="../../../../logo.svg" alt="froga"><a href="../../../index.html">Validación de L-0</a></header><main><h1>Primeros pasos</h1>
+<p>En este tutorial vas a comprobar qué necesita froga antes de empezar a reunir las decisiones y pruebas de una versión. Si es tu primera visita, puedes leer <a href="explanation.html">qué es un expediente</a>.</p>
+<p>Consulta un directorio recién creado. Compila el ejecutable como indica el <a href="../../../README.html">README</a> y ejecuta estos pasos desde la raíz del código.</p>
+<pre><code class="language-sh">export PATH="$PWD:$PATH"
+mkdir -p ejemplo-vacio
+cd ejemplo-vacio
+</code></pre>
+<pre><code class="language-console">$ froga status
+{"format_version":"1.0","protocol_version":0,"state":"unconfigured","packages":[{"id":"froga/base","version":"0.1.0-dev","requires":["acts","signatures","raci"]}],"missing":["froga.yaml","initial_raci"]}
+</code></pre>
+<p>Busca <code>froga/base</code> en la lista de paquetes. Ya está disponible sin activar nada. El campo <code>missing</code> indica que faltan la configuración y una primera asignación de responsabilidades. Ejecuta <code>ls -a</code> para comprobar que la consulta no creó ningún fichero.</p>
+<hr/>
+<p><a href="how-to.html">Detectar un directorio sin preparar</a> · <a href="reference.html">Referencia de la orden</a> · <a href="explanation.html">Qué es un expediente y por qué empieza con responsables</a> · <a href="../../en/status/tutorial.html">English</a></p>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427</p>
+</main><footer><a href="../../../../LICENSE.txt">EUPL-1.2</a></footer></body></html>

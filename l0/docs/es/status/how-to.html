@@ -1,0 +1,11 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Detectar un directorio sin preparar · froga</title><style>body{max-width:48rem;margin:auto;padding:2rem 5%;font:1.05rem/1.6 system-ui;color:#082c5b}header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #ebb024;padding-bottom:1rem}a{color:#0b3260;text-underline-offset:.2em}img{width:8rem}pre{padding:1rem;background:#eef3f8;overflow:auto}td,th{border-bottom:1px solid #ccc;padding:.4rem;text-align:left}code{overflow-wrap:anywhere}h1{line-height:1.15}table{display:block;overflow:auto}footer{margin-top:2rem}</style></head>
+<body><header><img src="../../../../logo.svg" alt="froga"><a href="../../../index.html">Validación de L-0</a></header><main><h1>Detectar un directorio sin preparar</h1>
+<p>Para comprobar un directorio en CI, ejecuta <code>froga status</code> dentro de él. Con el ejecutable y jq en el PATH, este ejemplo sólo continúa si reconoce el resultado esperado.</p>
+<pre><code class="language-sh">result=$(froga status) || exit 2
+printf '%s\n' "$result" | jq -e '.format_version == "1.0" and .state == "unconfigured"'
+</code></pre>
+<p>Si recibes <code>configuration_not_read</code>, conserva el fichero y comprueba su ubicación. Esta versión no lo interpreta. No lo borres para obtener una salida 0.</p>
+<hr/>
+<p><a href="tutorial.html">Primeros pasos</a> · <a href="reference.html">Referencia de la orden</a> · <a href="explanation.html">Qué es un expediente y por qué empieza con responsables</a> · <a href="../../en/status/how-to.html">English</a></p>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427</p>
+</main><footer><a href="../../../../LICENSE.txt">EUPL-1.2</a></footer></body></html>
