@@ -1,6 +1,14 @@
-# What an evidence record is and why responsibilities come first
+# What froga is and how a release is approved
 
-An **evidence record** brings together the decisions and tests that justify a product release. The goal of froga is to keep them in Git alongside the code. Developers, approvers and reviewers can then follow the same history.
+froga is a quality assurance tool for teams developing regulated products that use high-risk artificial intelligence.
+
+It is designed to guide teams from identifying risks to approving each release. At each step, froga shows which requirements apply, which tests are missing and who needs to decide. It blocks the next step if a required test or approval is missing.
+
+## Who decides and what the evidence record contains
+
+The people responsible sign their decisions in Git. The **evidence record** for each release links those decisions to risks, requirements and tests. Anyone who receives the record can verify it without installing froga.
+
+The local alpha only shows what is missing from the project setup. The example below illustrates the planned workflow for the full product.
 
 ## From risk to test
 
@@ -12,7 +20,7 @@ To justify that decision, the team needs to find three things for the same relea
 - The requirement to alert at 80 or above and the results of tests at 79, 80 and 81.
 - Who proposed the change and who approved it.
 
-If the threshold changes later, the previous release should retain its own rationale and results. That is the connection froga aims to make verifiable.
+If the threshold changes later, the previous release should retain its own rationale and results.
 
 ## What the first command shows
 

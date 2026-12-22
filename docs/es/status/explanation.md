@@ -1,6 +1,14 @@
-# Qué es un expediente y por qué empieza con responsables
+# Qué es froga y cómo se aprueba una versión
 
-Un **expediente** reúne las decisiones y las pruebas que justifican una versión de un producto. El objetivo de froga es conservarlas en Git junto al código. Así, quien desarrolla, quien aprueba y quien revisa la versión pueden consultar la misma historia.
+froga es una herramienta de aseguramiento de la calidad para quienes desarrollan productos regulados con inteligencia artificial de alto riesgo.
+
+Está diseñada para guiar al equipo desde la identificación de los riesgos hasta la aprobación de cada versión. En cada paso, froga indica qué requisitos se aplican, qué pruebas faltan y quién debe decidir. Si falta una prueba o una aprobación obligatoria, impide avanzar.
+
+## Quién decide y qué queda en el expediente
+
+Las personas responsables firman sus decisiones en Git. El **expediente** de cada versión vincula esas decisiones con los riesgos, los requisitos y las pruebas. Quien lo recibe puede comprobarlo sin instalar froga.
+
+La alfa local solo muestra qué falta para configurar el proyecto. El ejemplo siguiente ilustra el proceso previsto para el producto completo.
 
 ## Del riesgo a la prueba
 
@@ -12,7 +20,7 @@ Para justificar la decisión, el equipo necesita encontrar tres datos de la mism
 - El requisito de avisar a partir de 80 y el resultado de probar con 79, 80 y 81.
 - Quién propuso el cambio y quién lo aprobó.
 
-Si el umbral cambia después, la versión anterior debe conservar sus propios motivos y resultados. Esa es la relación que froga quiere hacer verificable.
+Si el umbral cambia después, la versión anterior debe conservar sus propios motivos y resultados.
 
 ## Qué muestra la primera consulta
 

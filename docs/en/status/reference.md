@@ -1,5 +1,7 @@
 # Command reference
 
+This reference covers the initial check in the local alpha. For the full workflow, see [what froga is and how a release is approved](explanation.md).
+
 <!-- api -->
 `froga status` reads the current directory. It accepts no options or extra arguments.
 
@@ -44,6 +46,6 @@ The wheel contains the executable. The ZIP contains source, instructions, the re
 
 ---
 
-[Get started](tutorial.md) · [Remove froga](how-to.md) · [What an evidence record is and why responsibilities come first](explanation.md) · [Español](../../es/status/reference.md)
+[Get started](tutorial.md) · [Remove froga](how-to.md) · [What froga is and how a release is approved](explanation.md) · [Español](../../es/status/reference.md)
 
 C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

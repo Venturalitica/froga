@@ -15,9 +15,11 @@
 
 ## Qué es froga
 
-froga es una herramienta de aseguramiento de la calidad en desarrollo para equipos que crean productos regulados, incluidos sistemas de IA de alto riesgo.
+froga es una herramienta de aseguramiento de la calidad para quienes desarrollan productos regulados con inteligencia artificial de alto riesgo.
 
-Imagina que tu equipo cambia el umbral que dispara una alerta. Seis meses después, alguien pregunta por qué elegisteis ese valor, quién lo aprobó y qué prueba pasó antes de publicar la versión. El objetivo de froga es que puedas seguir ese recorrido en Git, desde el riesgo hasta la prueba y la decisión firmada.
+Está diseñada para guiar al equipo desde la identificación de los riesgos hasta la aprobación de cada versión. En cada paso, froga indica qué requisitos se aplican, qué pruebas faltan y quién debe decidir. Si falta una prueba o una aprobación obligatoria, impide avanzar.
+
+Las personas responsables firman sus decisiones en Git. El expediente de cada versión vincula esas decisiones con los riesgos, los requisitos y las pruebas. Quien lo recibe puede comprobarlo sin instalar froga.
 
 ### Qué puedes probar hoy
 
@@ -25,13 +27,15 @@ Puedes compilar froga desde el código fuente. La alfa `0.5.0a1` se prueba con u
 
 La primera consulta, `froga status`, muestra las reglas de partida y qué falta para configurar el directorio. Esta versión preliminar aún no lee expedientes existentes, verifica firmas ni emite un veredicto de conformidad.
 
-[Instalar el wheel local](docs/es/status/tutorial.md) · [Retirar froga](docs/es/status/how-to.md) · [Referencia](docs/es/status/reference.md) · [Qué es un expediente](docs/es/status/explanation.md) · [Próximos pasos](https://github.com/Venturalitica/froga/issues/1#castellano)
+[Instalar el wheel local](docs/es/status/tutorial.md) · [Retirar froga](docs/es/status/how-to.md) · [Referencia](docs/es/status/reference.md) · [Qué es froga y cómo se aprueba una versión](docs/es/status/explanation.md) · [Próximos pasos](https://github.com/Venturalitica/froga/issues/1#castellano)
 
 ## What is froga?
 
-froga is a quality assurance tool under development for teams building regulated products, including high-risk AI systems.
+froga is a quality assurance tool for teams developing regulated products that use high-risk artificial intelligence.
 
-Suppose your team changes the threshold that triggers an alert. Six months later, someone asks why you chose that value, who approved it and which test passed before release. The goal of froga is to let you follow that trail in Git, from the risk to the test and the signed decision.
+It is designed to guide teams from identifying risks to approving each release. At each step, froga shows which requirements apply, which tests are missing and who needs to decide. It blocks the next step if a required test or approval is missing.
+
+The people responsible sign their decisions in Git. The evidence record for each release links those decisions to risks, requirements and tests. Anyone who receives the record can verify it without installing froga.
 
 ### What you can try today
 
@@ -39,7 +43,7 @@ You can build froga from source. Alpha `0.5.0a1` is being tested with a local Li
 
 The first command, `froga status`, shows the starting rules and what is missing from an unconfigured directory. This preview cannot yet read existing records, verify signatures or issue a conformity verdict.
 
-[Install the local wheel](docs/en/status/tutorial.md) · [Remove froga](docs/en/status/how-to.md) · [Reference](docs/en/status/reference.md) · [What is an evidence record?](docs/en/status/explanation.md) · [Next steps](https://github.com/Venturalitica/froga/issues/1#english)
+[Install the local wheel](docs/en/status/tutorial.md) · [Remove froga](docs/en/status/how-to.md) · [Reference](docs/en/status/reference.md) · [What froga is and how a release is approved](docs/en/status/explanation.md) · [Next steps](https://github.com/Venturalitica/froga/issues/1#english)
 
 ## Compilar y probar · Build and try
 

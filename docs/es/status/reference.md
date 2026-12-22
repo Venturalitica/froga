@@ -1,5 +1,7 @@
 # Referencia de la orden
 
+Esta referencia cubre la consulta inicial de la alfa local. Para conocer el proceso completo, consulta [qué es froga y cómo se aprueba una versión](explanation.md).
+
 <!-- api -->
 `froga status` lee el directorio actual. No acepta opciones ni argumentos adicionales.
 
@@ -44,6 +46,6 @@ El wheel contiene el ejecutable. El ZIP contiene fuentes, instrucciones, matriz 
 
 ---
 
-[Primeros pasos](tutorial.md) · [Retirar froga](how-to.md) · [Qué es un expediente y por qué empieza con responsables](explanation.md) · [English](../../en/status/reference.md)
+[Primeros pasos](tutorial.md) · [Retirar froga](how-to.md) · [Qué es froga y cómo se aprueba una versión](explanation.md) · [English](../../en/status/reference.md)
 
 C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

@@ -1,6 +1,8 @@
 # Instala froga y consulta un directorio vacío
 
-Vas a comprobar qué falta antes de registrar decisiones en un proyecto. La prueba usa una instalación temporal y no necesita compilar Rust. Si es tu primera visita, lee [qué es un expediente](explanation.md).
+froga es una herramienta de aseguramiento de la calidad para quienes desarrollan productos regulados con inteligencia artificial de alto riesgo.
+
+En este tutorial vas a instalar la alfa local y comprobar qué falta para configurar un proyecto. No necesitas compilar Rust. Puedes leer [cómo se aprueba una versión](explanation.md) para entender dónde encaja esta primera consulta.
 
 ## 1. Prepara los archivos
 
@@ -38,6 +40,6 @@ La salida 0 indica que la consulta se completó. El proyecto aún necesita confi
 
 ---
 
-[Retirar froga](how-to.md) · [Referencia de la orden](reference.md) · [Qué es un expediente y por qué empieza con responsables](explanation.md) · [English](../../en/status/tutorial.md)
+[Retirar froga](how-to.md) · [Referencia de la orden](reference.md) · [Qué es froga y cómo se aprueba una versión](explanation.md) · [English](../../en/status/tutorial.md)
 
 C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

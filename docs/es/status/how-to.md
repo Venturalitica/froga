@@ -7,7 +7,7 @@ test -n "$UV_TOOL_DIR" && test -n "$UV_TOOL_BIN_DIR" &&
 uv --offline tool uninstall froga
 ```
 
-Cierra la terminal para recuperar las rutas habituales. Esta orden no elimina el expediente ni los archivos de descarga.
+Cierra la terminal para recuperar las rutas habituales. Esta orden solo retira la herramienta. El [expediente de cada versión](explanation.md) se guarda en el repositorio Git del producto. Tanto el repositorio como las descargas se conservan.
 
 ## Si la verificación falla
 
@@ -28,6 +28,6 @@ Si falla la verificación del paquete, comprueba que la firma corresponde al arc
 
 ---
 
-[Primeros pasos](tutorial.md) · [Referencia de la orden](reference.md) · [Qué es un expediente y por qué empieza con responsables](explanation.md) · [English](../../en/status/how-to.md)
+[Primeros pasos](tutorial.md) · [Referencia de la orden](reference.md) · [Qué es froga y cómo se aprueba una versión](explanation.md) · [English](../../en/status/how-to.md)
 
 C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

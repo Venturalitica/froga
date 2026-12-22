@@ -1,6 +1,8 @@
 # Install froga and inspect an empty directory
 
-Find out what is missing before recording decisions in a project. This temporary installation needs no Rust compiler. If you are new to froga, read [what an evidence record is](explanation.md).
+froga is a quality assurance tool for teams developing regulated products that use high-risk artificial intelligence.
+
+In this tutorial you will install the local alpha and check what is missing from the project setup. You do not need a Rust compiler. Read [how a release is approved](explanation.md) to see where this first check fits in.
 
 ## 1. Collect the files
 
@@ -38,6 +40,6 @@ Exit code 0 means the query succeeded. Your project still needs configuration. [
 
 ---
 
-[Remove froga](how-to.md) · [Command reference](reference.md) · [What an evidence record is and why responsibilities come first](explanation.md) · [Español](../../es/status/tutorial.md)
+[Remove froga](how-to.md) · [Command reference](reference.md) · [What froga is and how a release is approved](explanation.md) · [Español](../../es/status/tutorial.md)
 
 C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407
