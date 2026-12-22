@@ -1,5 +1,6 @@
 """Distribution contract tests. No network access or publishing credentials."""
 import json
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -22,6 +23,63 @@ PAYLOAD = dict(info=dict(name="froga", version="0.5.0a1"), urls=[ENTRY])
 
 
 class Distribution(unittest.TestCase):
+    # [itest->feat~C-648~1] [itest->feat~C-755~1] [itest->feat~C-741~1]
+    def test_supply_kit(self):
+        import kit
+        import zipfile
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            (folder / "dist").mkdir()
+            tag = MANIFEST["tag"]
+            with zipfile.ZipFile(folder / "dist" / NAME, "w") as whl:
+                whl.writestr("froga-0.5.0a1.dist-info/sboms/froga.cyclonedx.json", json.dumps({
+                    "bomFormat": "CycloneDX", "metadata": {"component": {"name": "froga", "version": tag[1:]}}}))
+            raw = json.dumps(dict(MANIFEST, binary="3"*64, tree="4"*40)).encode()
+            (folder / "inventory.json").write_bytes(raw)
+            entries = dict.fromkeys(["README.md", "CHANGES.md", "matrix.csv", "contract.json", "validate.py"], b"x")
+            entries.update({"inventory.json": raw, "results.json": raw, "source/LICENSE": (ROOT / "LICENSE").read_bytes()})
+            archive = folder / "test.zip"
+            with zipfile.ZipFile(archive, "w") as z:
+                for key, value in entries.items():
+                    z.writestr("validation/" + key, value)
+                z.writestr("validation/SHA256SUMS", kit.sums(entries))
+            root = b"example\n"
+            with patch.object(kit, "ROOT_SHA", wheel.digest(root)), \
+                    patch.object(wheel, "inspect_wheel", return_value=dict(MANIFEST, binary="3"*64)), \
+                    patch.object(wheel, "git", side_effect=lambda cmd, *args: "LICENSE" if cmd == "ls-tree" else "4"*40):
+                expected = wheel.digest(kit.material(folder, archive, root, SHA, tag)["kit.json"])
+                with self.assertRaisesRegex(ValueError, "unapproved"):
+                    kit.process(folder, SHA, tag, "0"*64, archive, root)
+                with self.assertRaises(ValueError):
+                    kit.process(folder, SHA, tag, expected, archive, b"wrong")
+                kit.process(folder, SHA, tag, expected, archive, root)
+                kit.process(folder, SHA, tag, expected)
+                for path in (folder / "kit").iterdir():
+                    original = path.read_bytes()
+                    path.write_bytes(original + b"x")
+                    with self.subTest(path=path.name), self.assertRaises(ValueError):
+                        kit.process(folder, SHA, tag, expected)
+                    path.write_bytes(original)
+                (folder / "kit" / "extra").touch()
+                with self.assertRaises(ValueError):
+                    kit.process(folder, SHA, tag, expected)
+
+    # [itest->feat~C-648~1]
+    def test_release_subjects(self):
+        flow = (ROOT / ".github/workflows/publish-froga-pypi.yml").read_text()
+        subjects = "candidate/dist/*.whl candidate/inventory.json candidate/kit/kit.json"
+        self.assertEqual(flow.count("subject-path:"), 3)
+        for name in subjects.split():
+            self.assertEqual(flow.count("subject-path: " + name + "\n"), 1)
+        for job in ("validate", "verify-testpypi", "verify-pypi"):
+            body = flow.split("\n  " + job + ":\n")[1]
+            body = re.split(r"\n  \S", body)[0]
+            self.assertIn("scripts/kit.py candidate", body)
+            self.assertIn("for subject in " + subjects + "; do", body)
+            self.assertIn("--custom-trusted-root candidate/kit/sigstore-public.jsonl", body)
+            self.assertIn("--bundle", body)
+            self.assertIn('--source-digest "$GITHUB_SHA"', body)
+
     # [utest->feat~C-776~1]
     def test_versions(self):
         self.assertEqual(wheel.version("v0.5.0-alpha.1"), "0.5.0a1")

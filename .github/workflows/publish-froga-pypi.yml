@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'Venturalitica/froga' && github.ref_type == 'tag' && github.ref_protected && github.ref_name == inputs.expected_ref && github.sha == inputs.expected_sha && github.sha == vars.FROGA_RELEASE_SHA
+    if: github.event.repository.visibility == 'public' && github.repository == 'Venturalitica/froga' && github.ref_type == 'tag' && github.ref_protected && github.ref_name == inputs.expected_ref && github.sha == inputs.expected_sha && github.sha == vars.FROGA_RELEASE_SHA
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
@@ -59,6 +59,21 @@ jobs:
           printf '%s\n' "$SIGNATURE" > "$RUNNER_TEMP/base.sig"
           scripts/build-froga-wheel.sh dist --release --sha "$GITHUB_SHA" --tag "$GITHUB_REF_NAME" \
             --signers "$RUNNER_TEMP/signers" --signature "$RUNNER_TEMP/base.sig" --inventory inventory.json
+      - name: Reproduce the independently reviewed kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: ${{ vars.FROGA_VALIDATION_ASSET_ID }}
+          ZIP_SHA: ${{ vars.FROGA_VALIDATION_SHA256 }}
+          KIT_SHA: ${{ vars.FROGA_KIT_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ "$ASSET" =~ ^[1-9][0-9]*$ && "$ZIP_SHA" =~ ^[a-f0-9]{64}$ && "$KIT_SHA" =~ ^[a-f0-9]{64}$ ]]
+          cd "$RUNNER_TEMP"
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$ASSET" > validation.zip
+          printf '%s  validation.zip\n' "$ZIP_SHA" | sha256sum --check --strict
+          gh attestation trusted-root > roots.jsonl
+          cd "$GITHUB_WORKSPACE"
+          python -I scripts/kit.py . "$GITHUB_SHA" "$GITHUB_REF_NAME" "$KIT_SHA" --inputs "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/roots.jsonl"
       - id: seal
         run: |
           set -euo pipefail
@@ -74,6 +89,7 @@ jobs:
           path: |
             dist/
             inventory.json
+            kit/
           if-no-files-found: error
   attest:
     needs: build
@@ -88,11 +104,38 @@ jobs:
           name: candidate
           path: candidate
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        id: wheel
         with:
-          subject-path: |
-            candidate/dist/*.whl
-            candidate/inventory.json
+          subject-path: candidate/dist/*.whl
           create-storage-record: false
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        id: inventory
+        with:
+          subject-path: candidate/inventory.json
+          create-storage-record: false
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        id: manifest
+        with:
+          subject-path: candidate/kit/kit.json
+          create-storage-record: false
+      - name: Keep the three original Sigstore bundles
+        env:
+          WHEEL: ${{ steps.wheel.outputs.bundle-path }}
+          INVENTORY: ${{ steps.inventory.outputs.bundle-path }}
+          MANIFEST: ${{ steps.manifest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          mkdir bundles
+          wheel=(candidate/dist/*.whl)
+          [[ ${#wheel[@]} == 1 && -f ${wheel[0]} ]]
+          cp "$WHEEL" "bundles/$(basename "${wheel[0]}").jsonl"
+          cp "$INVENTORY" bundles/inventory.json.jsonl
+          cp "$MANIFEST" bundles/kit.json.jsonl
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: build-proofs
+          path: bundles/
+          if-no-files-found: error
   validate:
     needs: [build, attest]
     runs-on: ubuntu-24.04
@@ -108,15 +151,22 @@ jobs:
         with:
           name: candidate
           path: candidate
-      - name: Verify the build identity and exact source
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: build-proofs
+          path: bundles
+      - name: Verify the kit, build identity and exact source
         env:
-          GH_TOKEN: ${{ github.token }}
+          KIT_SHA: ${{ vars.FROGA_KIT_SHA256 }}
+          GH_NO_UPDATE_NOTIFIER: "1"
         run: |
           set -euo pipefail
-          set -euo pipefail
-          for subject in candidate/dist/*.whl candidate/inventory.json; do
+          python3 -I scripts/kit.py candidate "$GITHUB_SHA" "$GITHUB_REF_NAME" "$KIT_SHA"
+          for subject in candidate/dist/*.whl candidate/inventory.json candidate/kit/kit.json; do
             gh attestation verify "$subject" --repo "$GITHUB_REPOSITORY" \
-              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/publish-froga-pypi.yml" \
+              --bundle "bundles/$(basename "$subject").jsonl" --custom-trusted-root candidate/kit/sigstore-public.jsonl \
+              --cert-identity "https://github.com/$GITHUB_WORKFLOW_REF" --cert-oidc-issuer https://token.actions.githubusercontent.com \
+              --predicate-type https://slsa.dev/provenance/v1 \
               --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
           done
       - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4
@@ -182,15 +232,22 @@ jobs:
         with:
           name: candidate
           path: candidate
-      - name: Verify the build identity and exact source
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: build-proofs
+          path: bundles
+      - name: Verify the kit, build identity and exact source
         env:
-          GH_TOKEN: ${{ github.token }}
+          KIT_SHA: ${{ vars.FROGA_KIT_SHA256 }}
+          GH_NO_UPDATE_NOTIFIER: "1"
         run: |
           set -euo pipefail
-          set -euo pipefail
-          for subject in candidate/dist/*.whl candidate/inventory.json; do
+          python3 -I scripts/kit.py candidate "$GITHUB_SHA" "$GITHUB_REF_NAME" "$KIT_SHA"
+          for subject in candidate/dist/*.whl candidate/inventory.json candidate/kit/kit.json; do
             gh attestation verify "$subject" --repo "$GITHUB_REPOSITORY" \
-              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/publish-froga-pypi.yml" \
+              --bundle "bundles/$(basename "$subject").jsonl" --custom-trusted-root candidate/kit/sigstore-public.jsonl \
+              --cert-identity "https://github.com/$GITHUB_WORKFLOW_REF" --cert-oidc-issuer https://token.actions.githubusercontent.com \
+              --predicate-type https://slsa.dev/provenance/v1 \
               --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
           done
       - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4
@@ -261,15 +318,22 @@ jobs:
         with:
           name: candidate
           path: candidate
-      - name: Verify the build identity and exact source
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: build-proofs
+          path: bundles
+      - name: Verify the kit, build identity and exact source
         env:
-          GH_TOKEN: ${{ github.token }}
+          KIT_SHA: ${{ vars.FROGA_KIT_SHA256 }}
+          GH_NO_UPDATE_NOTIFIER: "1"
         run: |
           set -euo pipefail
-          set -euo pipefail
-          for subject in candidate/dist/*.whl candidate/inventory.json; do
+          python3 -I scripts/kit.py candidate "$GITHUB_SHA" "$GITHUB_REF_NAME" "$KIT_SHA"
+          for subject in candidate/dist/*.whl candidate/inventory.json candidate/kit/kit.json; do
             gh attestation verify "$subject" --repo "$GITHUB_REPOSITORY" \
-              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/publish-froga-pypi.yml" \
+              --bundle "bundles/$(basename "$subject").jsonl" --custom-trusted-root candidate/kit/sigstore-public.jsonl \
+              --cert-identity "https://github.com/$GITHUB_WORKFLOW_REF" --cert-oidc-issuer https://token.actions.githubusercontent.com \
+              --predicate-type https://slsa.dev/provenance/v1 \
               --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
           done
       - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4
