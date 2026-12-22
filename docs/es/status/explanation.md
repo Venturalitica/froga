@@ -22,8 +22,10 @@ El campo `missing` enumera dos elementos pendientes. El fichero `froga.yaml` ide
 
 La salida 0 significa que la consulta pudo describir el punto de partida. El ejemplo de la alerta ilustra el recorrido previsto en la [hoja de ruta](https://github.com/Venturalitica/froga/issues/1). Esta versión todavía no registra ni aprueba esas decisiones.
 
+La licencia de la definición, la obligación de obtener una licencia de uso y la aprobación atestada son datos distintos. Un valor falso es una declaración explícita. Si falta uno de esos datos, la compilación se detiene.
+
 ---
 
 [Primeros pasos](tutorial.md) · [Detectar un directorio sin preparar](how-to.md) · [Referencia de la orden](reference.md) · [English](../../en/status/explanation.md)
 
-C-493 · C-540 · C-1275 · C-1292 · C-1427
+C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

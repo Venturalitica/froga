@@ -39,11 +39,18 @@ The first command, `froga status`, shows the starting rules and what is missing 
 
 ## Compilar y probar · Build and try
 
-Linux x86-64 · Rust 1.95.0 · Sin dependencias externas · No external dependencies
+Linux x86-64 · Rust 1.95.0 · Python 3.11+ · OpenSSH 8.8+ · Git · jsonschema 4.x (tests)
+
+La primera orden compila y prueba con una firma temporal. Para conservar el ejecutable, usa una firma separada de [la definición base](packages/base.json) y el archivo de firmantes de confianza que recibiste por separado.
+
+The first command builds and tests with a temporary signature. To keep the executable, use a detached signature of [the base definition](packages/base.json) and an independently trusted allowed signers file.
 
 ```sh
-rustc --edition=2024 -O src/main.rs -o froga
+python3 -I tests/product.py -v
+python3 -I build.py --signature "$SIGNATURE" --signers "$SIGNERS"
 ./froga status
 ```
+
+[Formato y firma](docs/es/status/reference.md) · [Format and signature](docs/en/status/reference.md) · [JSON Schema](schemas/status-1.0.json)
 
 [Primeros pasos](docs/es/status/tutorial.md) · [Get started](docs/en/status/tutorial.md) · [EUPL-1.2](LICENSE)

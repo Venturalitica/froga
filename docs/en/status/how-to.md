@@ -9,8 +9,10 @@ printf '%s\n' "$result" | jq -e '.format_version == "1.0" and .state == "unconfi
 
 If the result says `configuration_not_read`, keep the file and check its location. This preview cannot interpret the file. Do not remove it to get exit code 0.
 
+If package verification fails, check that the signature covers the exact file and that your trusted list authorizes the signer. Never trust a key just because it came with an unverified package.
+
 ---
 
 [Get started](tutorial.md) · [Command reference](reference.md) · [What an evidence record is and why responsibilities come first](explanation.md) · [Español](../../es/status/how-to.md)
 
-C-493 · C-540 · C-1275 · C-1292 · C-1427
+C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

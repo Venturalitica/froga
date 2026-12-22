@@ -1,5 +1,5 @@
 //! Read-only preview for an unconfigured directory.
-mod base;
+pub mod base;
 
 use std::io::{ErrorKind, Write};
 use std::process::ExitCode;
@@ -22,7 +22,7 @@ fn report(result: &str, code: ExitCode) -> ExitCode {
 fn empty_status() -> ExitCode {
     let package = base::catalog();
     let requirements = package.requirements.join("\",\"");
-    let missing = base::missing_before_setup().join("\",\"");
+    let missing = base::missing_before_setup(&package).join("\",\"");
     report(
         &format!(
             "\"state\":\"unconfigured\",\"packages\":[{{\"id\":\"{}\",\"version\":\"{}\",\"requires\":[\"{requirements}\"]}}],\"missing\":[\"{missing}\"]",
@@ -32,7 +32,7 @@ fn empty_status() -> ExitCode {
     )
 }
 
-// [impl->feat~C-1427~1]
+// [impl->feat~C-1427~1] [impl->feat~C-779~1] [impl->feat~C-541~1]
 fn main() -> ExitCode {
     let mut args = std::env::args_os().skip(1);
     let status = args.next().as_deref() == Some(std::ffi::OsStr::new("status"));

@@ -22,8 +22,10 @@ The `missing` field lists two outstanding items. The `froga.yaml` file identifie
 
 Exit code 0 means the command could describe the starting state. The alert example illustrates the workflow in the [roadmap](https://github.com/Venturalitica/froga/issues/1). This preview cannot yet record or approve those decisions.
 
+The definition license, the need for a usage license and the need for attested approval are separate declarations. False is an explicit value. A missing declaration stops the build.
+
 ---
 
 [Get started](tutorial.md) · [Detect an unconfigured directory](how-to.md) · [Command reference](reference.md) · [Español](../../es/status/explanation.md)
 
-C-493 · C-540 · C-1275 · C-1292 · C-1427
+C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

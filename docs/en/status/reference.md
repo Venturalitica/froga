@@ -14,8 +14,25 @@ The JSON format is `1.0`. The experimental protocol is `0`. The base package is 
 This command does not return codes 1, 3, 4 or 5.
 <!-- api -->
 
+## Base package and output
+
+The [example definition](../../../packages/base.json) is licensed under EUPL-1.2. All six fields are required. Additional fields, anchors and coverage maps are not allowed.
+
+| Field | Value |
+|---|---|
+| `id` | `froga/base` |
+| `version` | Three dot-separated numbers with an optional `-dev` suffix |
+| `license` | `EUPL-1.2` |
+| `requires_usage_license` | Boolean. A usage license is required when true. |
+| `requires_attested_approval` | Boolean. Attested approval is required when true. |
+| `requires` | A nonempty list of distinct entries from `acts`, `signatures` and `raci`. The latter requires `initial_raci`. |
+
+The build verifies an SSH signature over the exact file bytes for identity `froga-package` and namespace `froga-base-v1`. The trusted OpenSSH allowed signers file must authorize that identity with the release workflow's key. The command uses the embedded package.
+
+[JSON response schema](../../../schemas/status-1.0.json)
+
 ---
 
 [Get started](tutorial.md) · [Detect an unconfigured directory](how-to.md) · [What an evidence record is and why responsibilities come first](explanation.md) · [Español](../../es/status/reference.md)
 
-C-493 · C-540 · C-1275 · C-1292 · C-1427
+C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407
