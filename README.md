@@ -21,9 +21,11 @@ Imagina que tu equipo cambia el umbral que dispara una alerta. Seis meses despu�
 
 ### Qué puedes probar hoy
 
+Puedes compilar froga desde el código fuente. La alfa `0.5.0a1` se prueba con un wheel local para Linux x86-64. La instalación desde PyPI sigue pendiente. La validación de la herramienta no verifica el expediente de tu producto.
+
 La primera consulta, `froga status`, muestra las reglas de partida y qué falta para configurar el directorio. Esta versión preliminar aún no lee expedientes existentes, verifica firmas ni emite un veredicto de conformidad.
 
-[Primeros pasos](docs/es/status/tutorial.md) · [Qué es un expediente](docs/es/status/explanation.md) · [Próximos pasos](https://github.com/Venturalitica/froga/issues/1#castellano)
+[Instalar el wheel local](docs/es/status/tutorial.md) · [Retirar froga](docs/es/status/how-to.md) · [Referencia](docs/es/status/reference.md) · [Qué es un expediente](docs/es/status/explanation.md) · [Próximos pasos](https://github.com/Venturalitica/froga/issues/1#castellano)
 
 ## What is froga?
 
@@ -33,9 +35,11 @@ Suppose your team changes the threshold that triggers an alert. Six months later
 
 ### What you can try today
 
+You can build froga from source. Alpha `0.5.0a1` is being tested with a local Linux x86-64 wheel. Installation from PyPI is pending. Validating the tool does not verify your product’s evidence record.
+
 The first command, `froga status`, shows the starting rules and what is missing from an unconfigured directory. This preview cannot yet read existing records, verify signatures or issue a conformity verdict.
 
-[Get started](docs/en/status/tutorial.md) · [What is an evidence record?](docs/en/status/explanation.md) · [Next steps](https://github.com/Venturalitica/froga/issues/1#english)
+[Install the local wheel](docs/en/status/tutorial.md) · [Remove froga](docs/en/status/how-to.md) · [Reference](docs/en/status/reference.md) · [What is an evidence record?](docs/en/status/explanation.md) · [Next steps](https://github.com/Venturalitica/froga/issues/1#english)
 
 ## Compilar y probar · Build and try
 

@@ -1,14 +1,31 @@
-# Get started
+# Install froga and inspect an empty directory
 
-In this tutorial you will check what froga needs before you start collecting decisions and tests for a release. If you are new to froga, read [what an evidence record is](explanation.md).
+Find out what is missing before recording decisions in a project. This temporary installation needs no Rust compiler. If you are new to froga, read [what an evidence record is](explanation.md).
 
-Inspect a fresh directory. Build the executable using the [README](../../../README.md), then start at the source root.
+## 1. Collect the files
+
+This local alpha is not on PyPI yet. Use Linux x86-64 with glibc 2.28 or later, Python 3.11 or later, uv, Bash, unzip and sha256sum. Save the wheel, the validation ZIP and SHA256SUMS in a new directory. Use files from a trusted source. Hashes detect changes but cannot identify the author on their own.
+
+## 2. Check and install
+
+Open a terminal in that directory and run the entire block in Bash. Stop if a check fails. Stay in the same shell for the next steps.
 
 ```sh
-export PATH="$PWD:$PATH"
-mkdir -p empty-example
-cd empty-example
+set -eu
+sha256sum --check SHA256SUMS
+unzip -q froga-0.5.0a1-validation.zip
+bundle="$PWD/validation"
+wheel="$PWD/froga-0.5.0a1-py3-none-manylinux_2_28_x86_64.whl"
+python3 -I "$bundle/validate.py" --wheel "$wheel"
+export UV_TOOL_DIR="$(mktemp -d)"
+export UV_TOOL_BIN_DIR="$UV_TOOL_DIR/bin"
+export PATH="$UV_TOOL_BIN_DIR:$PATH"
+uv --offline --no-cache tool install --no-index "$wheel"
+python3 -I "$bundle/validate.py" --binary "$UV_TOOL_BIN_DIR/froga"
+cd "$(mktemp -d)"
 ```
+
+## 3. Check the status
 
 ```console
 $ froga status
@@ -17,10 +34,10 @@ $ froga status
 
 Find `froga/base` in the package list. It is available without an activation step. The `missing` field lists the configuration and initial assignment of responsibilities. Run `ls -a` to check that the command created no files.
 
-Check that `froga/base` appears once. Its version identifies the rules embedded at build time.
+Exit code 0 means the query succeeded. Your project still needs configuration. [Remove the temporary installation](how-to.md) when you finish.
 
 ---
 
-[Detect an unconfigured directory](how-to.md) · [Command reference](reference.md) · [What an evidence record is and why responsibilities come first](explanation.md) · [Español](../../es/status/tutorial.md)
+[Remove froga](how-to.md) · [Command reference](reference.md) · [What an evidence record is and why responsibilities come first](explanation.md) · [Español](../../es/status/tutorial.md)
 
 C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

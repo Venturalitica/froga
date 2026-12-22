@@ -31,8 +31,19 @@ La compilación verifica la firma SSH de los bytes del archivo con la identidad 
 
 [Esquema de las respuestas JSON](../../../schemas/status-1.0.json)
 
+## Instalación de la alfa local
+
+| Elemento | Valor |
+|---|---|
+| Ejecutable | `0.5.0a1` |
+| Sistema | Linux x86-64 con glibc 2.28 o posterior |
+| Instalación | Python 3.11 o posterior y uv |
+| Pruebas desde fuentes | Rust 1.95.0, Git, OpenSSH y jsonschema 4.x |
+
+El wheel contiene el ejecutable. El ZIP contiene fuentes, instrucciones, matriz de requisitos y resultados. SHA256SUMS identifica ambos archivos. La versión de la orden y la del paquete base son independientes.
+
 ---
 
-[Primeros pasos](tutorial.md) · [Detectar un directorio sin preparar](how-to.md) · [Qué es un expediente y por qué empieza con responsables](explanation.md) · [English](../../en/status/reference.md)
+[Primeros pasos](tutorial.md) · [Retirar froga](how-to.md) · [Qué es un expediente y por qué empieza con responsables](explanation.md) · [English](../../en/status/reference.md)
 
 C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

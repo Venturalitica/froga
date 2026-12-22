@@ -24,8 +24,14 @@ Exit code 0 means the command could describe the starting state. The alert examp
 
 The definition license, the need for a usage license and the need for attested approval are separate declarations. False is an explicit value. A missing declaration stops the build.
 
+## What the installation proves
+
+TestPyPI is a rehearsal index. PyPI is the intended channel for installing a published version. Both are public. This rehearsal uses local files and does not establish that the package is available from either index.
+
+Validating the froga files lets you repeat tests of the tool. Verifying a product’s evidence record is a separate task that this version cannot perform yet.
+
 ---
 
-[Get started](tutorial.md) · [Detect an unconfigured directory](how-to.md) · [Command reference](reference.md) · [Español](../../es/status/explanation.md)
+[Get started](tutorial.md) · [Remove froga](how-to.md) · [Command reference](reference.md) · [Español](../../es/status/explanation.md)
 
 C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

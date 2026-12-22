@@ -31,8 +31,19 @@ The build verifies an SSH signature over the exact file bytes for identity `frog
 
 [JSON response schema](../../../schemas/status-1.0.json)
 
+## Local alpha installation
+
+| Item | Value |
+|---|---|
+| Executable | `0.5.0a1` |
+| Platform | Linux x86-64 with glibc 2.28 or later |
+| Installation | Python 3.11 or later and uv |
+| Source tests | Rust 1.95.0, Git, OpenSSH and jsonschema 4.x |
+
+The wheel contains the executable. The ZIP contains source, instructions, the requirements matrix and results. SHA256SUMS identifies both files. The CLI and the base package have separate versions.
+
 ---
 
-[Get started](tutorial.md) · [Detect an unconfigured directory](how-to.md) · [What an evidence record is and why responsibilities come first](explanation.md) · [Español](../../es/status/reference.md)
+[Get started](tutorial.md) · [Remove froga](how-to.md) · [What an evidence record is and why responsibilities come first](explanation.md) · [Español](../../es/status/reference.md)
 
 C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

@@ -1,4 +1,19 @@
-# Detectar un directorio sin preparar
+# Retira froga sin cambiar tu proyecto
+
+En la misma terminal del [tutorial](tutorial.md), confirma que la ruta de herramientas sigue apuntando a la instalación temporal. Si cerraste la sesión, no desinstales una copia distinta de froga.
+
+```sh
+test -n "$UV_TOOL_DIR" && test -n "$UV_TOOL_BIN_DIR" &&
+uv --offline tool uninstall froga
+```
+
+Cierra la terminal para recuperar las rutas habituales. Esta orden no elimina el expediente ni los archivos de descarga.
+
+## Si la verificación falla
+
+Comprueba que el wheel, el ZIP y SHA256SUMS proceden de la misma versión. Si una huella difiere, conserva los archivos para investigar y no ejecutes el binario.
+
+## Detecta un directorio sin preparar
 
 Para comprobar un directorio en CI, ejecuta `froga status` dentro de él. Con el ejecutable y jq en el PATH, este ejemplo sólo continúa si reconoce el resultado esperado.
 

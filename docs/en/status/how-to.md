@@ -1,4 +1,19 @@
-# Detect an unconfigured directory
+# Remove froga without changing your project
+
+In the same shell as the [tutorial](tutorial.md), confirm that the tool directory still points to your temporary installation. If you closed that shell, avoid removing another copy of froga.
+
+```sh
+test -n "$UV_TOOL_DIR" && test -n "$UV_TOOL_BIN_DIR" &&
+uv --offline tool uninstall froga
+```
+
+Close the shell to restore your usual paths. This command leaves the evidence record and downloaded files intact.
+
+## If verification fails
+
+Check that the wheel, ZIP and SHA256SUMS belong to the same version. If a hash differs, keep the files for investigation and do not run the binary.
+
+## Detect an unconfigured directory
 
 Run `froga status` inside the directory in CI. With froga and jq on the PATH, this check only succeeds for the expected result.
 

@@ -24,8 +24,14 @@ La salida 0 significa que la consulta pudo describir el punto de partida. El eje
 
 La licencia de la definición, la obligación de obtener una licencia de uso y la aprobación atestada son datos distintos. Un valor falso es una declaración explícita. Si falta uno de esos datos, la compilación se detiene.
 
+## Qué demuestra la instalación
+
+TestPyPI sirve para ensayar la distribución. PyPI es el canal previsto para instalar una versión publicada. Ambos son públicos. Este ensayo usa archivos locales y no acredita que ya se puedan descargar de esos índices.
+
+Validar los archivos de froga permite repetir pruebas de la herramienta. Verificar el expediente de un producto es otra tarea. Esta versión todavía no lo hace.
+
 ---
 
-[Primeros pasos](tutorial.md) · [Detectar un directorio sin preparar](how-to.md) · [Referencia de la orden](reference.md) · [English](../../en/status/explanation.md)
+[Primeros pasos](tutorial.md) · [Retirar froga](how-to.md) · [Referencia de la orden](reference.md) · [English](../../en/status/explanation.md)
 
 C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407
