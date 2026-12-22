@@ -159,12 +159,15 @@ def smoke(folder, manifest):
             case = product.Product(method)
             case.program = program
             getattr(case, method)()
+        tutorials = {}
         for lang in ("es", "en"):
             tutorial = (ROOT / f"docs/{lang}/status/tutorial.md").read_text()
             expected, = re.findall(r"^`{3}console\n\$ froga status\n([^\n]+\n)`{3}$", tutorial, re.M)
             require(product.run(program, project, ["status"]) == (0, expected.encode()), "tutorial mismatch")
+            tutorials[lang] = dict(wheel=manifest["sha256"], stdout=digest(expected.encode()), exit=0)
         subprocess.run([*uv, "uninstall", "froga"], env=env, cwd=project, check=True)
         require(not program.exists() and product.inventory(project) == before, "uninstall modified the project")
+        return tutorials
 
 
 # [impl->feat~C-776~1]
@@ -191,9 +194,13 @@ def main():
     manifest = inspect_wheel(args.folder, ver)
     manifest.update(revision=args.sha, tree=git("rev-parse", "HEAD^{tree}"), tag=args.tag)
     if args.mode == "check":
-        require(json.loads(args.inventory.read_bytes()) == manifest, "inventory mismatch")
+        recorded = json.loads(args.inventory.read_bytes())
+        tutorials = recorded.pop("tutorials")
+        require(recorded == manifest, "inventory mismatch")
     subprocess.run(["twine", "check", "--strict", args.folder / manifest["filename"]], check=True)
-    smoke(args.folder, manifest)
+    manifest["tutorials"] = smoke(args.folder, manifest)
+    if args.mode == "check":
+        require(manifest["tutorials"] == tutorials, "tutorial evidence mismatch")
     if args.mode == "build":
         args.inventory.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     print(json.dumps(manifest))

@@ -98,7 +98,7 @@ def check(index, manifest, folder):
                        cwd=root, check=True)
         wheel.require(wheel.digest((root / "resolved/bin/froga").read_bytes()) == manifest["binary"],
                       "resolver returned a different executable")
-        wheel.smoke(root, manifest)
+        wheel.require(wheel.smoke(root, manifest) == manifest["tutorials"], "tutorial evidence mismatch")
         folder.mkdir(exist_ok=False)
         (folder / name).write_bytes(raw)
         (folder / "provenance.json").write_bytes(proof)
