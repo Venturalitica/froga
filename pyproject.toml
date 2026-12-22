@@ -1,0 +1,19 @@
+[build-system]
+requires = ["maturin==1.15.0"]
+build-backend = "maturin"
+
+[project]
+name = "froga"
+dynamic = ["version"]
+description = "Inspect the initial assurance requirements of a project"
+license = "EUPL-1.2"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.urls]
+Source = "https://github.com/Venturalitica/froga"
+Documentation = "https://froga.venturalitica.ai/"
+
+[tool.maturin]
+bindings = "bin"
