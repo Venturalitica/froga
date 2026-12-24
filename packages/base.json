@@ -1,0 +1,8 @@
+{
+  "id": "froga/base",
+  "version": "0.1.0-dev",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "requires": ["acts", "signatures", "raci"]
+}

@@ -1,14 +1,33 @@
-# Primeros pasos
+# Instala froga y consulta un directorio vacío
 
-En este tutorial vas a comprobar qué necesita froga antes de empezar a reunir las decisiones y pruebas de una versión. Si es tu primera visita, puedes leer [qué es un expediente](explanation.md).
+froga es una herramienta de aseguramiento de la calidad para quienes desarrollan productos regulados con inteligencia artificial de alto riesgo.
 
-Consulta un directorio recién creado. Compila el ejecutable como indica el [README](../../../README.md) y ejecuta estos pasos desde la raíz del código.
+En este tutorial vas a instalar la alfa local y comprobar qué falta para configurar un proyecto. No necesitas compilar Rust. Puedes leer [cómo se aprueba una versión](explanation.md) para entender dónde encaja esta primera consulta.
+
+## 1. Prepara los archivos
+
+Esta alfa local aún no está en PyPI. Necesitas Linux x86-64 con glibc 2.28 o posterior, Python 3.11 o posterior, uv, Bash, unzip y sha256sum. Guarda el wheel, el ZIP de validación y SHA256SUMS en una carpeta nueva. Usa solo archivos de una fuente de confianza. Las huellas detectan cambios, pero por sí solas no identifican al autor.
+
+## 2. Comprueba e instala
+
+Abre una terminal en esa carpeta y ejecuta el bloque completo en Bash. Si una comprobación falla, detente. Conserva la misma sesión para los siguientes pasos.
 
 ```sh
-export PATH="$PWD:$PATH"
-mkdir -p ejemplo-vacio
-cd ejemplo-vacio
+set -eu
+sha256sum --check SHA256SUMS
+unzip -q froga-0.5.0a1-validation.zip
+bundle="$PWD/validation"
+wheel="$PWD/froga-0.5.0a1-py3-none-manylinux_2_28_x86_64.whl"
+python3 -I "$bundle/validate.py" --wheel "$wheel"
+export UV_TOOL_DIR="$(mktemp -d)"
+export UV_TOOL_BIN_DIR="$UV_TOOL_DIR/bin"
+export PATH="$UV_TOOL_BIN_DIR:$PATH"
+uv --offline --no-cache tool install --no-index "$wheel"
+python3 -I "$bundle/validate.py" --binary "$UV_TOOL_BIN_DIR/froga"
+cd "$(mktemp -d)"
 ```
+
+## 3. Consulta el estado
 
 ```console
 $ froga status
@@ -17,8 +36,10 @@ $ froga status
 
 Busca `froga/base` en la lista de paquetes. Ya está disponible sin activar nada. El campo `missing` indica que faltan la configuración y una primera asignación de responsabilidades. Ejecuta `ls -a` para comprobar que la consulta no creó ningún fichero.
 
+La salida 0 indica que la consulta se completó. El proyecto aún necesita configuración. [Retira la instalación temporal](how-to.md) cuando termines.
+
 ---
 
-[Detectar un directorio sin preparar](how-to.md) · [Referencia de la orden](reference.md) · [Qué es un expediente y por qué empieza con responsables](explanation.md) · [English](../../en/status/tutorial.md)
+[Retirar froga](how-to.md) · [Referencia de la orden](reference.md) · [Qué es froga y cómo se aprueba una versión](explanation.md) · [English](../../en/status/tutorial.md)
 
-C-493 · C-540 · C-1275 · C-1292 · C-1427
+C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407

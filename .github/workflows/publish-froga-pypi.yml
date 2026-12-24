@@ -1,0 +1,353 @@
+name: Release verified wheel
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        required: true
+        type: string
+        description: Approved commit on this protected tag
+      expected_ref:
+        required: true
+        type: string
+        description: Exact vX.Y.Z-alpha.N or vX.Y.Z-rc.N tag
+permissions:
+  contents: read
+concurrency:
+  group: froga-index-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.repository.visibility == 'public' && github.repository == 'Venturalitica/froga' && github.ref_type == 'tag' && github.ref_protected && github.ref_name == inputs.expected_ref && github.sha == inputs.expected_sha && github.sha == vars.FROGA_RELEASE_SHA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      digest: ${{ steps.seal.outputs.digest }}
+      alpha: ${{ steps.seal.outputs.alpha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25
+        with:
+          command: check advisories bans sources licenses
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4
+        with:
+          version: "0.11.29"
+          enable-cache: false
+      - run: |
+          set -euo pipefail
+          uv venv --python 3.12 "$RUNNER_TEMP/env"
+          uv pip install --python "$RUNNER_TEMP/env/bin/python" jsonschema==4.23.0 twine==6.2.0 pypi-attestations==0.0.32
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal
+          echo "RUSTUP_TOOLCHAIN=1.95.0" >> "$GITHUB_ENV"
+          uv pip install --python "$(command -v python)" maturin==1.15.0 ziglang==0.13.0
+          ln -s "$(python -c 'from pathlib import Path; import ziglang; print(Path(ziglang.__file__).parent / "zig")')" "$RUNNER_TEMP/env/bin/zig"
+      - run: python -I tests/distribution.py
+      - name: Build once with the approved package identity
+        env:
+          SIGNERS: ${{ vars.FROGA_PACKAGE_SIGNERS }}
+          SIGNATURE: ${{ vars.FROGA_PACKAGE_SIGNATURE }}
+        run: |
+          set -euo pipefail
+          test -n "$SIGNERS" && test -n "$SIGNATURE" || exit 1
+          printf '%s\n' "$SIGNERS" > "$RUNNER_TEMP/signers"
+          printf '%s\n' "$SIGNATURE" > "$RUNNER_TEMP/base.sig"
+          scripts/build-froga-wheel.sh dist --release --sha "$GITHUB_SHA" --tag "$GITHUB_REF_NAME" \
+            --signers "$RUNNER_TEMP/signers" --signature "$RUNNER_TEMP/base.sig" --inventory inventory.json
+      - name: Reproduce the independently reviewed kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: ${{ vars.FROGA_VALIDATION_ASSET_ID }}
+          ZIP_SHA: ${{ vars.FROGA_VALIDATION_SHA256 }}
+          KIT_SHA: ${{ vars.FROGA_KIT_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ "$ASSET" =~ ^[1-9][0-9]*$ && "$ZIP_SHA" =~ ^[a-f0-9]{64}$ && "$KIT_SHA" =~ ^[a-f0-9]{64}$ ]]
+          cd "$RUNNER_TEMP"
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$ASSET" > validation.zip
+          printf '%s  validation.zip\n' "$ZIP_SHA" | sha256sum --check --strict
+          gh attestation trusted-root > roots.jsonl
+          cd "$GITHUB_WORKSPACE"
+          python -I scripts/kit.py . "$GITHUB_SHA" "$GITHUB_REF_NAME" "$KIT_SHA" --inputs "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/roots.jsonl"
+      - id: seal
+        run: |
+          set -euo pipefail
+          echo "digest=$(jq -er .sha256 inventory.json)" >> "$GITHUB_OUTPUT"
+          echo "alpha=$(jq -r '.tag | contains("-alpha.")' inventory.json)" >> "$GITHUB_OUTPUT"
+          python -I scripts/index.py testpypi inventory.json --available
+          if [[ $GITHUB_REF_NAME == *-alpha.* ]]; then
+            python -I scripts/index.py pypi inventory.json --available
+          fi
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: candidate
+          path: |
+            dist/
+            inventory.json
+            kit/
+          if-no-files-found: error
+  attest:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: candidate
+          path: candidate
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        id: wheel
+        with:
+          subject-path: candidate/dist/*.whl
+          create-storage-record: false
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        id: inventory
+        with:
+          subject-path: candidate/inventory.json
+          create-storage-record: false
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        id: manifest
+        with:
+          subject-path: candidate/kit/kit.json
+          create-storage-record: false
+      - name: Keep the three original Sigstore bundles
+        env:
+          WHEEL: ${{ steps.wheel.outputs.bundle-path }}
+          INVENTORY: ${{ steps.inventory.outputs.bundle-path }}
+          MANIFEST: ${{ steps.manifest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          mkdir bundles
+          wheel=(candidate/dist/*.whl)
+          [[ ${#wheel[@]} == 1 && -f ${wheel[0]} ]]
+          cp "$WHEEL" "bundles/$(basename "${wheel[0]}").jsonl"
+          cp "$INVENTORY" bundles/inventory.json.jsonl
+          cp "$MANIFEST" bundles/kit.json.jsonl
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: build-proofs
+          path: bundles/
+          if-no-files-found: error
+  validate:
+    needs: [build, attest]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: candidate
+          path: candidate
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: build-proofs
+          path: bundles
+      - name: Verify the kit, build identity and exact source
+        env:
+          KIT_SHA: ${{ vars.FROGA_KIT_SHA256 }}
+          GH_NO_UPDATE_NOTIFIER: "1"
+        run: |
+          set -euo pipefail
+          python3 -I scripts/kit.py candidate "$GITHUB_SHA" "$GITHUB_REF_NAME" "$KIT_SHA"
+          for subject in candidate/dist/*.whl candidate/inventory.json candidate/kit/kit.json; do
+            gh attestation verify "$subject" --repo "$GITHUB_REPOSITORY" \
+              --bundle "bundles/$(basename "$subject").jsonl" --custom-trusted-root candidate/kit/sigstore-public.jsonl \
+              --cert-identity "https://github.com/$GITHUB_WORKFLOW_REF" --cert-oidc-issuer https://token.actions.githubusercontent.com \
+              --predicate-type https://slsa.dev/provenance/v1 \
+              --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
+          done
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4
+        with:
+          version: "0.11.29"
+          enable-cache: false
+      - run: |
+          set -euo pipefail
+          uv venv --python 3.12 "$RUNNER_TEMP/env"
+          uv pip install --python "$RUNNER_TEMP/env/bin/python" jsonschema==4.23.0 twine==6.2.0 pypi-attestations==0.0.32
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+      - run: python -I scripts/wheel.py check candidate/dist --inventory candidate/inventory.json --sha "$GITHUB_SHA" --tag "$GITHUB_REF_NAME" --release
+  testpypi:
+    needs: [build, validate]
+    if: vars.FROGA_TESTPYPI_PUBLICAR == 'true'
+    runs-on: ubuntu-24.04
+    environment: testpypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: candidate
+          path: candidate
+      - name: Require independent approval for this exact revision, tag and file
+        env:
+          APPROVAL: ${{ vars.FROGA_TESTPYPI_APPROVAL }}
+          EXPECTED: ${{ needs.build.outputs.digest }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$GITHUB_REF_NAME" --jq .object.sha)
+          if [[ "$ref" != "$GITHUB_SHA" ]]; then
+            ref=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$ref" --jq .object.sha)
+          fi
+          test "$ref" = "$GITHUB_SHA"
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          test "$APPROVAL" = "$GITHUB_SHA:$GITHUB_REF_NAME:$EXPECTED"
+          shopt -s nullglob dotglob
+          files=(candidate/dist/*)
+          [[ ${#files[@]} == 1 && -f ${files[0]} && ! -L ${files[0]} && ${files[0]} == candidate/dist/froga-*.whl ]]
+          printf '%s  %s\n' "$EXPECTED" "${files[0]}" | sha256sum --check --strict
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: candidate/dist/
+          repository-url: https://test.pypi.org/legacy/
+          attestations: true
+          skip-existing: false
+          print-hash: true
+  verify-testpypi:
+    needs: testpypi
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: candidate
+          path: candidate
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: build-proofs
+          path: bundles
+      - name: Verify the kit, build identity and exact source
+        env:
+          KIT_SHA: ${{ vars.FROGA_KIT_SHA256 }}
+          GH_NO_UPDATE_NOTIFIER: "1"
+        run: |
+          set -euo pipefail
+          python3 -I scripts/kit.py candidate "$GITHUB_SHA" "$GITHUB_REF_NAME" "$KIT_SHA"
+          for subject in candidate/dist/*.whl candidate/inventory.json candidate/kit/kit.json; do
+            gh attestation verify "$subject" --repo "$GITHUB_REPOSITORY" \
+              --bundle "bundles/$(basename "$subject").jsonl" --custom-trusted-root candidate/kit/sigstore-public.jsonl \
+              --cert-identity "https://github.com/$GITHUB_WORKFLOW_REF" --cert-oidc-issuer https://token.actions.githubusercontent.com \
+              --predicate-type https://slsa.dev/provenance/v1 \
+              --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
+          done
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4
+        with:
+          version: "0.11.29"
+          enable-cache: false
+      - run: |
+          set -euo pipefail
+          uv venv --python 3.12 "$RUNNER_TEMP/env"
+          uv pip install --python "$RUNNER_TEMP/env/bin/python" jsonschema==4.23.0 twine==6.2.0 pypi-attestations==0.0.32
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+      - run: python -I scripts/index.py testpypi candidate/inventory.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: testpypi-proof
+          path: verified/
+          if-no-files-found: error
+  pypi:
+    needs: [build, verify-testpypi]
+    if: needs.build.outputs.alpha == 'true' && vars.FROGA_PYPI_PUBLICAR == 'true'
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: candidate
+          path: candidate
+      - name: Require independent approval for this exact revision, tag and file
+        env:
+          APPROVAL: ${{ vars.FROGA_PYPI_APPROVAL }}
+          EXPECTED: ${{ needs.build.outputs.digest }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$GITHUB_REF_NAME" --jq .object.sha)
+          if [[ "$ref" != "$GITHUB_SHA" ]]; then
+            ref=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$ref" --jq .object.sha)
+          fi
+          test "$ref" = "$GITHUB_SHA"
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          test "$APPROVAL" = "$GITHUB_SHA:$GITHUB_REF_NAME:$EXPECTED"
+          shopt -s nullglob dotglob
+          files=(candidate/dist/*)
+          [[ ${#files[@]} == 1 && -f ${files[0]} && ! -L ${files[0]} && ${files[0]} == candidate/dist/froga-*.whl ]]
+          printf '%s  %s\n' "$EXPECTED" "${files[0]}" | sha256sum --check --strict
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: candidate/dist/
+          repository-url: https://upload.pypi.org/legacy/
+          attestations: true
+          skip-existing: false
+          print-hash: true
+  verify-pypi:
+    needs: pypi
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: candidate
+          path: candidate
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: build-proofs
+          path: bundles
+      - name: Verify the kit, build identity and exact source
+        env:
+          KIT_SHA: ${{ vars.FROGA_KIT_SHA256 }}
+          GH_NO_UPDATE_NOTIFIER: "1"
+        run: |
+          set -euo pipefail
+          python3 -I scripts/kit.py candidate "$GITHUB_SHA" "$GITHUB_REF_NAME" "$KIT_SHA"
+          for subject in candidate/dist/*.whl candidate/inventory.json candidate/kit/kit.json; do
+            gh attestation verify "$subject" --repo "$GITHUB_REPOSITORY" \
+              --bundle "bundles/$(basename "$subject").jsonl" --custom-trusted-root candidate/kit/sigstore-public.jsonl \
+              --cert-identity "https://github.com/$GITHUB_WORKFLOW_REF" --cert-oidc-issuer https://token.actions.githubusercontent.com \
+              --predicate-type https://slsa.dev/provenance/v1 \
+              --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
+          done
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4
+        with:
+          version: "0.11.29"
+          enable-cache: false
+      - run: |
+          set -euo pipefail
+          uv venv --python 3.12 "$RUNNER_TEMP/env"
+          uv pip install --python "$RUNNER_TEMP/env/bin/python" jsonschema==4.23.0 twine==6.2.0 pypi-attestations==0.0.32
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+      - run: python -I scripts/index.py pypi candidate/inventory.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: pypi-proof
+          path: verified/
+          if-no-files-found: error

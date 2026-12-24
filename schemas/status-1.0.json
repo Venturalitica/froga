@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "froga status 1.0",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "format_version": {
+          "const": "1.0"
+        },
+        "protocol_version": {
+          "type": "integer",
+          "const": 0
+        },
+        "state": {
+          "const": "unconfigured"
+        },
+        "packages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "froga/base"
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]+[.][0-9]+[.][0-9]+(-dev)?$"
+              },
+              "requires": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "acts",
+                    "signatures",
+                    "raci"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "requires"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "enum": [
+            [
+              "froga.yaml"
+            ],
+            [
+              "froga.yaml",
+              "initial_raci"
+            ]
+          ]
+        }
+      },
+      "required": [
+        "format_version",
+        "protocol_version",
+        "state",
+        "packages",
+        "missing"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format_version": {
+          "const": "1.0"
+        },
+        "protocol_version": {
+          "type": "integer",
+          "const": 0
+        },
+        "state": {
+          "const": "unavailable"
+        },
+        "packages": {
+          "const": []
+        },
+        "reason": {
+          "const": "configuration_not_read"
+        }
+      },
+      "required": [
+        "format_version",
+        "protocol_version",
+        "state",
+        "packages",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format_version": {
+          "const": "1.0"
+        },
+        "protocol_version": {
+          "type": "integer",
+          "const": 0
+        },
+        "state": {
+          "const": "error"
+        },
+        "packages": {
+          "const": []
+        },
+        "reason": {
+          "const": "usage"
+        },
+        "usage": {
+          "const": "froga status"
+        }
+      },
+      "required": [
+        "format_version",
+        "protocol_version",
+        "state",
+        "packages",
+        "reason",
+        "usage"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+name: Wheel contract
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: wheel-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  wheel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25
+        with:
+          command: check advisories bans sources licenses
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4
+        with:
+          version: "0.11.29"
+          enable-cache: false
+      - run: |
+          set -euo pipefail
+          uv venv --python 3.12 "$RUNNER_TEMP/env"
+          uv pip install --python "$RUNNER_TEMP/env/bin/python" jsonschema==4.23.0 twine==6.2.0 pypi-attestations==0.0.32
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal
+          echo "RUSTUP_TOOLCHAIN=1.95.0" >> "$GITHUB_ENV"
+          uv pip install --python "$(command -v python)" maturin==1.15.0 ziglang==0.13.0
+          ln -s "$(python -c 'from pathlib import Path; import ziglang; print(Path(ziglang.__file__).parent / "zig")')" "$RUNNER_TEMP/env/bin/zig"
+      - run: python -I tests/distribution.py
+      - run: |
+          set -euo pipefail
+          tag=$(python -c 'import tomllib; print("v" + tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')
+          scripts/build-froga-wheel.sh dist --tag "$tag" --sha "$GITHUB_SHA" --inventory inventory.json
