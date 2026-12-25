@@ -2,11 +2,11 @@
 
 froga es una herramienta de aseguramiento de la calidad para quienes desarrollan productos regulados con inteligencia artificial de alto riesgo.
 
-En este tutorial vas a instalar la alfa local y comprobar qué falta para configurar un proyecto. No necesitas compilar Rust. Puedes leer [cómo se aprueba una versión](explanation.md) para entender dónde encaja esta primera consulta.
+En este tutorial vas a comprobar los archivos de la alfa, instalarla y ver qué falta para configurar un proyecto. No necesitas compilar Rust. Puedes leer [cómo se aprueba una versión](explanation.md) para entender dónde encaja esta primera consulta.
 
 ## 1. Prepara los archivos
 
-Esta alfa local aún no está en PyPI. Necesitas Linux x86-64 con glibc 2.28 o posterior, Python 3.11 o posterior, uv, Bash, unzip y sha256sum. Guarda el wheel, el ZIP de validación y SHA256SUMS en una carpeta nueva. Usa solo archivos de una fuente de confianza. Las huellas detectan cambios, pero por sí solas no identifican al autor.
+Necesitas Linux x86-64 con glibc 2.28 o posterior, Python 3.11 o posterior, uv, Bash, unzip y sha256sum. Descarga el wheel de [PyPI](https://pypi.org/project/froga/0.5.0a2/#files). Descarga el ZIP de validación y SHA256SUMS de la [versión en GitHub](https://github.com/Venturalitica/froga/releases/tag/v0.5.0-alpha.2). Guarda los tres archivos en una carpeta nueva. Las huellas detectan cambios, pero por sí solas no identifican al autor.
 
 ## 2. Comprueba e instala
 
@@ -15,9 +15,9 @@ Abre una terminal en esa carpeta y ejecuta el bloque completo en Bash. Si una co
 ```sh
 set -eu
 sha256sum --check SHA256SUMS
-unzip -q froga-0.5.0a1-validation.zip
+unzip -q froga-0.5.0a2-validation.zip
 bundle="$PWD/validation"
-wheel="$PWD/froga-0.5.0a1-py3-none-manylinux_2_28_x86_64.whl"
+wheel="$PWD/froga-0.5.0a2-py3-none-manylinux_2_28_x86_64.whl"
 python3 -I "$bundle/validate.py" --wheel "$wheel"
 export UV_TOOL_DIR="$(mktemp -d)"
 export UV_TOOL_BIN_DIR="$UV_TOOL_DIR/bin"

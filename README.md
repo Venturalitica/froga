@@ -1,14 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/froga-logo-white.svg">
-    <img src=".github/assets/froga-logo.svg" alt="froga" width="320">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Venturalitica/froga/v0.5.0-alpha.2/.github/assets/froga-logo-white.svg">
+    <img src="https://raw.githubusercontent.com/Venturalitica/froga/v0.5.0-alpha.2/.github/assets/froga-logo.svg" alt="froga" width="320">
   </picture>
 </p>
 
 <p align="center"><strong>Pruebas, no promesas.</strong></p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-EUPL--1.2-1f6feb" alt="Licencia EUPL-1.2"></a>
+  <a href="https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/LICENSE"><img src="https://img.shields.io/badge/licencia-EUPL--1.2-1f6feb" alt="Licencia EUPL-1.2"></a>
 </p>
 
 [Castellano](#qué-es-froga) · [English](#what-is-froga) · [Hoja de ruta · Roadmap](https://github.com/Venturalitica/froga/issues/1)
@@ -23,11 +23,16 @@ Las personas responsables firman sus decisiones en Git. El expediente de cada ve
 
 ### Qué puedes probar hoy
 
-Puedes compilar froga desde el código fuente. La alfa `0.5.0a1` se prueba con un wheel local para Linux x86-64. La instalación desde PyPI sigue pendiente. La validación de la herramienta no verifica el expediente de tu producto.
+Puedes instalar la alfa `0.5.0a2` con uv en Linux x86-64, con glibc 2.28 o posterior y Python 3.11 o posterior.
 
-La primera consulta, `froga status`, muestra las reglas de partida y qué falta para configurar el directorio. Esta versión preliminar aún no lee expedientes existentes, verifica firmas ni emite un veredicto de conformidad.
+```sh
+uv tool install froga==0.5.0a2
+froga status
+```
 
-[Instalar el wheel local](docs/es/status/tutorial.md) · [Retirar froga](docs/es/status/how-to.md) · [Referencia](docs/es/status/reference.md) · [Qué es froga y cómo se aprueba una versión](docs/es/status/explanation.md) · [Próximos pasos](https://github.com/Venturalitica/froga/issues/1#castellano)
+La primera consulta, `froga status`, muestra las reglas de partida y qué falta para configurar el directorio. Esta versión preliminar aún no lee expedientes existentes, verifica firmas ni emite un veredicto de conformidad. Validar la herramienta no verifica el expediente de tu producto.
+
+[Comprobar los archivos antes de instalar](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/es/status/tutorial.md) · [Retirar froga](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/es/status/how-to.md) · [Referencia](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/es/status/reference.md) · [Qué es froga y cómo se aprueba una versión](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/es/status/explanation.md) · [Próximos pasos](https://github.com/Venturalitica/froga/issues/1#castellano)
 
 ## What is froga?
 
@@ -39,19 +44,24 @@ The people responsible sign their decisions in Git. The evidence record for each
 
 ### What you can try today
 
-You can build froga from source. Alpha `0.5.0a1` is being tested with a local Linux x86-64 wheel. Installation from PyPI is pending. Validating the tool does not verify your product’s evidence record.
+You can install alpha `0.5.0a2` with uv on Linux x86-64, with glibc 2.28 or later and Python 3.11 or later.
 
-The first command, `froga status`, shows the starting rules and what is missing from an unconfigured directory. This preview cannot yet read existing records, verify signatures or issue a conformity verdict.
+```sh
+uv tool install froga==0.5.0a2
+froga status
+```
 
-[Install the local wheel](docs/en/status/tutorial.md) · [Remove froga](docs/en/status/how-to.md) · [Reference](docs/en/status/reference.md) · [What froga is and how a release is approved](docs/en/status/explanation.md) · [Next steps](https://github.com/Venturalitica/froga/issues/1#english)
+The first command, `froga status`, shows the starting rules and what is missing from an unconfigured directory. This preview cannot yet read existing records, verify signatures or issue a conformity verdict. Validating the tool does not verify your product’s evidence record.
+
+[Check the files before installing](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/en/status/tutorial.md) · [Remove froga](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/en/status/how-to.md) · [Reference](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/en/status/reference.md) · [What froga is and how a release is approved](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/en/status/explanation.md) · [Next steps](https://github.com/Venturalitica/froga/issues/1#english)
 
 ## Compilar y probar · Build and try
 
 Linux x86-64 · Rust 1.95.0 · Python 3.11+ · OpenSSH 8.8+ · Git · jsonschema 4.x (tests)
 
-La primera orden compila y prueba con una firma temporal. Para conservar el ejecutable, usa una firma separada de [la definición base](packages/base.json) y el archivo de firmantes de confianza que recibiste por separado.
+La primera orden compila y prueba con una firma temporal. Para conservar el ejecutable, usa una firma separada de [la definición base](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/packages/base.json) y el archivo de firmantes de confianza que recibiste por separado.
 
-The first command builds and tests with a temporary signature. To keep the executable, use a detached signature of [the base definition](packages/base.json) and an independently trusted allowed signers file.
+The first command builds and tests with a temporary signature. To keep the executable, use a detached signature of [the base definition](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/packages/base.json) and an independently trusted allowed signers file.
 
 ```sh
 python3 -I tests/product.py -v
@@ -59,6 +69,6 @@ python3 -I build.py --signature "$SIGNATURE" --signers "$SIGNERS"
 ./froga status
 ```
 
-[Formato y firma](docs/es/status/reference.md) · [Format and signature](docs/en/status/reference.md) · [JSON Schema](schemas/status-1.0.json)
+[Formato y firma](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/es/status/reference.md) · [Format and signature](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/en/status/reference.md) · [JSON Schema](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/schemas/status-1.0.json)
 
-[Primeros pasos](docs/es/status/tutorial.md) · [Get started](docs/en/status/tutorial.md) · [EUPL-1.2](LICENSE)
+[Primeros pasos](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/es/status/tutorial.md) · [Get started](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/docs/en/status/tutorial.md) · [EUPL-1.2](https://github.com/Venturalitica/froga/blob/v0.5.0-alpha.2/LICENSE)
