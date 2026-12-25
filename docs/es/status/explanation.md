@@ -8,7 +8,7 @@ Está diseñada para guiar al equipo desde la identificación de los riesgos has
 
 Las personas responsables firman sus decisiones en Git. El **expediente** de cada versión vincula esas decisiones con los riesgos, los requisitos y las pruebas. Quien lo recibe puede comprobarlo sin instalar froga.
 
-La alfa local solo muestra qué falta para configurar el proyecto. El ejemplo siguiente ilustra el proceso previsto para el producto completo.
+La alfa solo muestra qué falta para configurar el proyecto. El ejemplo siguiente ilustra el proceso previsto para el producto completo.
 
 ## Del riesgo a la prueba
 
@@ -34,7 +34,7 @@ La licencia de la definición, la obligación de obtener una licencia de uso y l
 
 ## Qué demuestra la instalación
 
-TestPyPI sirve para ensayar la distribución. PyPI es el canal previsto para instalar una versión publicada. Ambos son públicos. Este ensayo usa archivos locales y no acredita que ya se puedan descargar de esos índices.
+TestPyPI sirve para ensayar la distribución. PyPI es el canal para instalar una versión publicada. Ambos son públicos. El mismo wheel pasa primero por TestPyPI y después por PyPI.
 
 Validar los archivos de froga permite repetir pruebas de la herramienta. Verificar el expediente de un producto es otra tarea. Esta versión todavía no lo hace.
 

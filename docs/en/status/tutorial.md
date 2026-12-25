@@ -2,11 +2,11 @@
 
 froga is a quality assurance tool for teams developing regulated products that use high-risk artificial intelligence.
 
-In this tutorial you will install the local alpha and check what is missing from the project setup. You do not need a Rust compiler. Read [how a release is approved](explanation.md) to see where this first check fits in.
+In this tutorial you will check the alpha files, install the tool and see what is missing from the project setup. You do not need a Rust compiler. Read [how a release is approved](explanation.md) to see where this first check fits in.
 
 ## 1. Collect the files
 
-This local alpha is not on PyPI yet. Use Linux x86-64 with glibc 2.28 or later, Python 3.11 or later, uv, Bash, unzip and sha256sum. Save the wheel, the validation ZIP and SHA256SUMS in a new directory. Use files from a trusted source. Hashes detect changes but cannot identify the author on their own.
+Use Linux x86-64 with glibc 2.28 or later, Python 3.11 or later, uv, Bash, unzip and sha256sum. Download the wheel from [PyPI](https://pypi.org/project/froga/0.5.0a2/#files). Download the validation ZIP and SHA256SUMS from the [GitHub release](https://github.com/Venturalitica/froga/releases/tag/v0.5.0-alpha.2). Save all three files in a new directory. Hashes detect changes but cannot identify the author on their own.
 
 ## 2. Check and install
 
@@ -15,9 +15,9 @@ Open a terminal in that directory and run the entire block in Bash. Stop if a ch
 ```sh
 set -eu
 sha256sum --check SHA256SUMS
-unzip -q froga-0.5.0a1-validation.zip
+unzip -q froga-0.5.0a2-validation.zip
 bundle="$PWD/validation"
-wheel="$PWD/froga-0.5.0a1-py3-none-manylinux_2_28_x86_64.whl"
+wheel="$PWD/froga-0.5.0a2-py3-none-manylinux_2_28_x86_64.whl"
 python3 -I "$bundle/validate.py" --wheel "$wheel"
 export UV_TOOL_DIR="$(mktemp -d)"
 export UV_TOOL_BIN_DIR="$UV_TOOL_DIR/bin"

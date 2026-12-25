@@ -1,6 +1,6 @@
 # Command reference
 
-This reference covers the initial check in the local alpha. For the full workflow, see [what froga is and how a release is approved](explanation.md).
+This reference covers the initial check in the alpha. For the full workflow, see [what froga is and how a release is approved](explanation.md).
 
 <!-- api -->
 `froga status` reads the current directory. It accepts no options or extra arguments.
@@ -33,11 +33,11 @@ The build verifies an SSH signature over the exact file bytes for identity `frog
 
 [JSON response schema](../../../schemas/status-1.0.json)
 
-## Local alpha installation
+## Alpha installation
 
 | Item | Value |
 |---|---|
-| Executable | `0.5.0a1` |
+| Executable | `0.5.0a2` |
 | Platform | Linux x86-64 with glibc 2.28 or later |
 | Installation | Python 3.11 or later and uv |
 | Source tests | Rust 1.95.0, Git, OpenSSH and jsonschema 4.x |

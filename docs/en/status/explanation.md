@@ -8,7 +8,7 @@ It is designed to guide teams from identifying risks to approving each release. 
 
 The people responsible sign their decisions in Git. The **evidence record** for each release links those decisions to risks, requirements and tests. Anyone who receives the record can verify it without installing froga.
 
-The local alpha only shows what is missing from the project setup. The example below illustrates the planned workflow for the full product.
+The alpha only shows what is missing from the project setup. The example below illustrates the planned workflow for the full product.
 
 ## From risk to test
 
@@ -34,7 +34,7 @@ The definition license, the need for a usage license and the need for attested a
 
 ## What the installation proves
 
-TestPyPI is a rehearsal index. PyPI is the intended channel for installing a published version. Both are public. This rehearsal uses local files and does not establish that the package is available from either index.
+TestPyPI is a rehearsal index. PyPI is the channel for installing a published version. Both are public. The same wheel goes through TestPyPI first and then PyPI.
 
 Validating the froga files lets you repeat tests of the tool. Verifying a product’s evidence record is a separate task that this version cannot perform yet.
 

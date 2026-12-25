@@ -1,6 +1,6 @@
 # Referencia de la orden
 
-Esta referencia cubre la consulta inicial de la alfa local. Para conocer el proceso completo, consulta [qué es froga y cómo se aprueba una versión](explanation.md).
+Esta referencia cubre la consulta inicial de la alfa. Para conocer el proceso completo, consulta [qué es froga y cómo se aprueba una versión](explanation.md).
 
 <!-- api -->
 `froga status` lee el directorio actual. No acepta opciones ni argumentos adicionales.
@@ -33,11 +33,11 @@ La compilación verifica la firma SSH de los bytes del archivo con la identidad 
 
 [Esquema de las respuestas JSON](../../../schemas/status-1.0.json)
 
-## Instalación de la alfa local
+## Instalación de la alfa
 
 | Elemento | Valor |
 |---|---|
-| Ejecutable | `0.5.0a1` |
+| Ejecutable | `0.5.0a2` |
 | Sistema | Linux x86-64 con glibc 2.28 o posterior |
 | Instalación | Python 3.11 o posterior y uv |
 | Pruebas desde fuentes | Rust 1.95.0, Git, OpenSSH y jsonschema 4.x |
