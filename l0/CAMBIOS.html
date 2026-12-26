@@ -1,19 +1,16 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>L-0 · Cambios que afectan al uso de froga · froga</title><link rel="stylesheet" href="../sistema.css"><link rel="stylesheet" href="../froga.css"></head>
-    <body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
-    <header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../index.html"><img src="../venturalitica.svg" alt="Venturalítica · froga"></a>
-    <nav class="toplinks" aria-label="Principal"><a href="../index.html">froga</a><a href="../l0/index.html">Documentación</a><a href="../index.html#roadmap">Hoja de ruta</a></nav>
-    <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
-    <div class="template-header-language"><a href="../l0/en.html" lang="en" aria-label="English">EN</a></div></div></div></header>
-    <main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../index.html"><img src="../logo.svg" alt="froga"></a> / <a href="../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>L-0 · Cambios que afectan al uso de froga</h1></section></div>
-            <div class="band"><div class="template-wrap read"><nav class="side" aria-label="Documentación"><a href="../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../l0/docs/es/status/reference.html">Referencia</a><a href="../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose">
-<ul>
-<li>En una carpeta sin configurar, froga status enumera lo que falta para empezar.</li>
-<li>Las respuestas incluyen la versión del formato y del protocolo. El protocolo 0 es experimental.</li>
-<li>Si falla la escritura, la orden devuelve el código 2. Descarta cualquier salida parcial.</li>
-</ul>
-<h2>Límites conocidos</h2>
-<p>La orden aún no interpreta configuraciones existentes. Si encuentra froga.yaml o no puede consultar la entrada, devuelve el código 2. No uses ese resultado para concluir que falta la configuración. Esta versión no comprueba firmas ni emite un veredicto de conformidad.</p>
-</article></div></div></main>
-    <footer class="template-footer"><div><strong>froga</strong><a href="../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
-    <a href="../LICENSE.txt">EUPL-1.2</a><a href="../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Cambios y límites · 0.5.0a2 · froga</title><link href="../sistema.css" rel="stylesheet"/><link href="../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../index.html"><img alt="Venturalítica · froga" src="../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../index.html">froga</a><a href="../l0/index.html">Documentación</a><a href="../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="CHANGES.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../index.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Cambios y límites · 0.5.0a2</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../l0/docs/es/status/reference.html">Referencia</a><a href="../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose"><h2>Qué cambia</h2>
+<p>La página del paquete funciona fuera de GitHub. Los enlaces llevan a los documentos de esta misma versión e incluye la orden de instalación. El tutorial explica de dónde descargar cada archivo. <code>froga status</code> responde lo mismo que en la 0.5.0a1, que solo se publicó en TestPyPI.</p>
+<h2>Anomalías y límites conocidos</h2>
+<p>No se observaron fallos en los escenarios registrados. Si existe froga.yaml, la consulta devuelve 2 porque aún no interpreta su contenido. Si falla la escritura, puede faltar el JSON. Descarta cualquier salida parcial. La alfa no verifica expedientes ni acredita conformidad.</p>
+<p>Los resultados de este archivo se midieron en Linux x86-64 antes de publicar la versión.</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../LICENSE.txt">EUPL-1.2</a><a href="../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

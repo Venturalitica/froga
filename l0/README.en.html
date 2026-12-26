@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>What is froga? · froga</title><link href="../sistema.css" rel="stylesheet"/><link href="../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../en.html"><img alt="Venturalítica · froga" src="../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../en.html">froga</a><a href="../l0/en.html">Documentation</a><a href="../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="README.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../en.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/en.html">Documentation</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>What is froga?</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../l0/docs/en/status/how-to.html">How-to guide</a><a href="../l0/docs/en/status/reference.html">Reference</a><a href="../l0/docs/en/status/explanation.html">Explanation</a></nav><article class="prose"><p>froga is a quality assurance tool for teams developing regulated products that use high-risk artificial intelligence.</p>
+<p>It is designed to guide teams from identifying risks to approving each release. At each step, froga shows which requirements apply, which tests are missing and who needs to decide. It blocks the next step if a required test or approval is missing.</p>
+<p>The people responsible sign their decisions in Git. The evidence record for each release links those decisions to risks, requirements and tests. Anyone who receives the record can verify it without installing froga.</p>
+<h3>What you can try today</h3>
+<p>You can install alpha <code>0.5.0a2</code> with uv on Linux x86-64, with glibc 2.28 or later and Python 3.11 or later.</p>
+<pre><code class="language-sh">uv tool install froga==0.5.0a2
+froga status
+</code></pre>
+<p>The first command, <code>froga status</code>, shows the starting rules and what is missing from an unconfigured directory. This preview cannot yet read existing records, verify signatures or issue a conformity verdict. Validating the tool does not verify your product’s evidence record.</p>
+<p><a href="docs/en/status/tutorial.html">Check the files before installing</a> · <a href="docs/en/status/how-to.html">Remove froga</a> · <a href="docs/en/status/reference.html">Reference</a> · <a href="docs/en/status/explanation.html">What froga is and how a release is approved</a> · <a href="https://github.com/Venturalitica/froga/issues/1#english">Next steps</a></p>
+<h2>Compilar y probar · Build and try</h2>
+<p>Linux x86-64 · Rust 1.95.0 · Python 3.11+ · OpenSSH 8.8+ · Git · jsonschema 4.x (tests)</p>
+<p>La primera orden compila y prueba con una firma temporal. Para conservar el ejecutable, usa una firma separada de <a href="packages/base.json">la definición base</a> y el archivo de firmantes de confianza que recibiste por separado.</p>
+<p>The first command builds and tests with a temporary signature. To keep the executable, use a detached signature of <a href="packages/base.json">the base definition</a> and an independently trusted allowed signers file.</p>
+<pre><code class="language-sh">python3 -I tests/product.py -v
+python3 -I build.py --signature "$SIGNATURE" --signers "$SIGNERS"
+./froga status
+</code></pre>
+<p><a href="docs/es/status/reference.html">Formato y firma</a> · <a href="docs/en/status/reference.html">Format and signature</a> · <a href="schemas/status-1.0.json">JSON Schema</a></p>
+<p><a href="docs/es/status/tutorial.html">Primeros pasos</a> · <a href="docs/en/status/tutorial.html">Get started</a> · <a href="../LICENSE.txt">EUPL-1.2</a></p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../LICENSE.txt">EUPL-1.2</a><a href="../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

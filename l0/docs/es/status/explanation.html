@@ -1,13 +1,17 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Qué es un expediente y por qué empieza con responsables · froga</title><link rel="stylesheet" href="../../../../sistema.css"><link rel="stylesheet" href="../../../../froga.css"></head>
-    <body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
-    <header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img src="../../../../venturalitica.svg" alt="Venturalítica · froga"></a>
-    <nav class="toplinks" aria-label="Principal"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
-    <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
-    <div class="template-header-language"><a href="../../../../l0/docs/en/status/explanation.html" lang="en" aria-label="English">EN</a></div></div></div></header>
-    <main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img src="../../../../logo.svg" alt="froga"></a> / <a href="../../../../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Qué es un expediente y por qué empieza con responsables</h1></section></div>
-            <div class="band"><div class="template-wrap read"><nav class="side" aria-label="Documentación"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html" aria-current="page">Explicación</a></nav><article class="prose">
-<p>Un <strong>expediente</strong> reúne las decisiones y las pruebas que justifican una versión de un producto. El objetivo de froga es conservarlas en Git junto al código. Así, quien desarrolla, quien aprueba y quien revisa la versión pueden consultar la misma historia.</p>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Qué es froga y cómo se aprueba una versión · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/status/explanation.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Qué es froga y cómo se aprueba una versión</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/status/reference.html">Referencia</a><a aria-current="page" href="../../../../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose"><p>froga es una herramienta de aseguramiento de la calidad para quienes desarrollan productos regulados con inteligencia artificial de alto riesgo.</p>
+<p>Está diseñada para guiar al equipo desde la identificación de los riesgos hasta la aprobación de cada versión. En cada paso, froga indica qué requisitos se aplican, qué pruebas faltan y quién debe decidir. Si falta una prueba o una aprobación obligatoria, impide avanzar.</p>
+<h2>Quién decide y qué queda en el expediente</h2>
+<p>Las personas responsables firman sus decisiones en Git. El <strong>expediente</strong> de cada versión vincula esas decisiones con los riesgos, los requisitos y las pruebas. Quien lo recibe puede comprobarlo sin instalar froga.</p>
+<p>La alfa solo muestra qué falta para configurar el proyecto. El ejemplo siguiente ilustra el proceso previsto para el producto completo.</p>
 <h2>Del riesgo a la prueba</h2>
 <p>Imagina una aplicación que avisa cuando una medición alcanza un umbral. Si el umbral es demasiado alto, una alerta importante puede llegar tarde. El equipo decide que la aplicación debe avisar a partir de 80 unidades, incluido el valor 80.</p>
 <p>Para justificar la decisión, el equipo necesita encontrar tres datos de la misma versión.</p>
@@ -16,14 +20,17 @@
 <li>El requisito de avisar a partir de 80 y el resultado de probar con 79, 80 y 81.</li>
 <li>Quién propuso el cambio y quién lo aprobó.</li>
 </ul>
-<p>Si el umbral cambia después, la versión anterior debe conservar sus propios motivos y resultados. Esa es la relación que froga quiere hacer verificable.</p>
+<p>Si el umbral cambia después, la versión anterior debe conservar sus propios motivos y resultados.</p>
 <h2>Qué muestra la primera consulta</h2>
 <p>Al ejecutar <code>froga status</code> en un directorio sin configurar, aparece <code>froga/base</code>. Es el <strong>paquete base</strong>, el conjunto de reglas comunes para registrar decisiones, firmarlas y asignar responsabilidades. No selecciona ninguna legislación.</p>
 <p>El campo <code>missing</code> enumera dos elementos pendientes. El fichero <code>froga.yaml</code> identifica la configuración del producto. La asignación inicial de responsabilidades, <code>initial_raci</code>, indica quién prepara cada decisión, quién la aprueba, a quién se consulta y a quién se informa. En el ejemplo, permite distinguir a quien propone el umbral de quien autoriza el cambio.</p>
 <p>La salida 0 significa que la consulta pudo describir el punto de partida. El ejemplo de la alerta ilustra el recorrido previsto en la <a href="https://github.com/Venturalitica/froga/issues/1">hoja de ruta</a>. Esta versión todavía no registra ni aprueba esas decisiones.</p>
+<p>La licencia de la definición, la obligación de obtener una licencia de uso y la aprobación atestada son datos distintos. Un valor falso es una declaración explícita. Si falta uno de esos datos, la compilación se detiene.</p>
+<h2>Qué demuestra la instalación</h2>
+<p>TestPyPI sirve para ensayar la distribución. PyPI es el canal para instalar una versión publicada. Ambos son públicos. El mismo wheel pasa primero por TestPyPI y después por PyPI.</p>
+<p>Validar los archivos de froga permite repetir pruebas de la herramienta. Verificar el expediente de un producto es otra tarea. Esta versión todavía no lo hace.</p>
 <hr/>
-<p><a href="tutorial.html">Primeros pasos</a> · <a href="how-to.html">Detectar un directorio sin preparar</a> · <a href="reference.html">Referencia de la orden</a> · <a href="../../en/status/explanation.html">English</a></p>
-<p>C-493 · C-540 · C-1275 · C-1292 · C-1427</p>
-</article></div></div></main>
-    <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
-    <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>
+<p><a href="tutorial.html">Primeros pasos</a> · <a href="how-to.html">Retirar froga</a> · <a href="reference.html">Referencia de la orden</a> · <a href="../../en/status/explanation.html">English</a></p>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

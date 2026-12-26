@@ -1,29 +1,31 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>froga status · froga</title><link rel="stylesheet" href="../sistema.css"><link rel="stylesheet" href="../froga.css"></head>
-    <body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
-    <header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../index.html"><img src="../venturalitica.svg" alt="Venturalítica · froga"></a>
-    <nav class="toplinks" aria-label="Principal"><a href="../index.html">froga</a><a href="../l0/index.html">Documentación</a><a href="../index.html#roadmap">Hoja de ruta</a></nav>
-    <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
-    <div class="template-header-language"><a href="../l0/en.html" lang="en" aria-label="English">EN</a></div></div></div></header>
-    <main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../index.html"><img src="../logo.svg" alt="froga"></a> / <a href="../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>froga status</h1></section></div>
-            <div class="band"><div class="template-wrap read"><nav class="side" aria-label="Documentación"><a href="../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../l0/docs/es/status/reference.html">Referencia</a><a href="../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose">
-<p>froga es una herramienta de aseguramiento de la calidad en desarrollo para equipos que crean productos regulados, incluidos sistemas de IA de alto riesgo.</p>
-<p>Imagina que tu equipo cambia el umbral que dispara una alerta. Seis meses después, alguien pregunta por qué elegisteis ese valor, quién lo aprobó y qué prueba pasó antes de publicar la versión. El objetivo de froga es que puedas seguir ese recorrido en Git, desde el riesgo hasta la prueba y la decisión firmada.</p>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Qué es froga · froga</title><link href="../sistema.css" rel="stylesheet"/><link href="../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../index.html"><img alt="Venturalítica · froga" src="../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../index.html">froga</a><a href="../l0/index.html">Documentación</a><a href="../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="README.en.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../index.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Qué es froga</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../l0/docs/es/status/reference.html">Referencia</a><a href="../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose"><p>froga es una herramienta de aseguramiento de la calidad para quienes desarrollan productos regulados con inteligencia artificial de alto riesgo.</p>
+<p>Está diseñada para guiar al equipo desde la identificación de los riesgos hasta la aprobación de cada versión. En cada paso, froga indica qué requisitos se aplican, qué pruebas faltan y quién debe decidir. Si falta una prueba o una aprobación obligatoria, impide avanzar.</p>
+<p>Las personas responsables firman sus decisiones en Git. El expediente de cada versión vincula esas decisiones con los riesgos, los requisitos y las pruebas. Quien lo recibe puede comprobarlo sin instalar froga.</p>
 <h3>Qué puedes probar hoy</h3>
-<p>La primera consulta, <code>froga status</code>, muestra las reglas de partida y qué falta para configurar el directorio. Esta versión preliminar aún no lee expedientes existentes, verifica firmas ni emite un veredicto de conformidad.</p>
-<p><a href="docs/es/status/tutorial.html">Primeros pasos</a> · <a href="docs/es/status/explanation.html">Qué es un expediente</a> · <a href="https://github.com/Venturalitica/froga/issues/1#castellano">Próximos pasos</a></p>
-<h2>What is froga?</h2>
-<p>froga is a quality assurance tool under development for teams building regulated products, including high-risk AI systems.</p>
-<p>Suppose your team changes the threshold that triggers an alert. Six months later, someone asks why you chose that value, who approved it and which test passed before release. The goal of froga is to let you follow that trail in Git, from the risk to the test and the signed decision.</p>
-<h3>What you can try today</h3>
-<p>The first command, <code>froga status</code>, shows the starting rules and what is missing from an unconfigured directory. This preview cannot yet read existing records, verify signatures or issue a conformity verdict.</p>
-<p><a href="docs/en/status/tutorial.html">Get started</a> · <a href="docs/en/status/explanation.html">What is an evidence record?</a> · <a href="https://github.com/Venturalitica/froga/issues/1#english">Next steps</a></p>
+<p>Puedes instalar la alfa <code>0.5.0a2</code> con uv en Linux x86-64, con glibc 2.28 o posterior y Python 3.11 o posterior.</p>
+<pre><code class="language-sh">uv tool install froga==0.5.0a2
+froga status
+</code></pre>
+<p>La primera consulta, <code>froga status</code>, muestra las reglas de partida y qué falta para configurar el directorio. Esta versión preliminar aún no lee expedientes existentes, verifica firmas ni emite un veredicto de conformidad. Validar la herramienta no verifica el expediente de tu producto.</p>
+<p><a href="docs/es/status/tutorial.html">Comprobar los archivos antes de instalar</a> · <a href="docs/es/status/how-to.html">Retirar froga</a> · <a href="docs/es/status/reference.html">Referencia</a> · <a href="docs/es/status/explanation.html">Qué es froga y cómo se aprueba una versión</a> · <a href="https://github.com/Venturalitica/froga/issues/1#castellano">Próximos pasos</a></p>
 <h2>Compilar y probar · Build and try</h2>
-<p>Linux x86-64 · Rust 1.95.0 · Sin dependencias externas · No external dependencies</p>
-<pre><code class="language-sh">rustc --edition=2024 -O src/main.rs -o froga
+<p>Linux x86-64 · Rust 1.95.0 · Python 3.11+ · OpenSSH 8.8+ · Git · jsonschema 4.x (tests)</p>
+<p>La primera orden compila y prueba con una firma temporal. Para conservar el ejecutable, usa una firma separada de <a href="packages/base.json">la definición base</a> y el archivo de firmantes de confianza que recibiste por separado.</p>
+<p>The first command builds and tests with a temporary signature. To keep the executable, use a detached signature of <a href="packages/base.json">the base definition</a> and an independently trusted allowed signers file.</p>
+<pre><code class="language-sh">python3 -I tests/product.py -v
+python3 -I build.py --signature "$SIGNATURE" --signers "$SIGNERS"
 ./froga status
 </code></pre>
-<p><a href="docs/es/status/tutorial.html">Primeros pasos</a> · <a href="docs/en/status/tutorial.html">Get started</a> · <a href="../LICENSE.txt">EUPL-1.2</a></p>
-</article></div></div></main>
-    <footer class="template-footer"><div><strong>froga</strong><a href="../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
-    <a href="../LICENSE.txt">EUPL-1.2</a><a href="../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>
+<p><a href="docs/es/status/reference.html">Formato y firma</a> · <a href="docs/en/status/reference.html">Format and signature</a> · <a href="schemas/status-1.0.json">JSON Schema</a></p>
+<p><a href="docs/es/status/tutorial.html">Primeros pasos</a> · <a href="docs/en/status/tutorial.html">Get started</a> · <a href="../LICENSE.txt">EUPL-1.2</a></p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../LICENSE.txt">EUPL-1.2</a><a href="../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

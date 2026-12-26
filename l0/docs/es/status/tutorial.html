@@ -1,25 +1,39 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Primeros pasos · froga</title><link rel="stylesheet" href="../../../../sistema.css"><link rel="stylesheet" href="../../../../froga.css"></head>
-    <body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
-    <header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img src="../../../../venturalitica.svg" alt="Venturalítica · froga"></a>
-    <nav class="toplinks" aria-label="Principal"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
-    <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
-    <div class="template-header-language"><a href="../../../../l0/docs/en/status/tutorial.html" lang="en" aria-label="English">EN</a></div></div></div></header>
-    <main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img src="../../../../logo.svg" alt="froga"></a> / <a href="../../../../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Primeros pasos</h1></section></div>
-            <div class="band"><div class="template-wrap read"><nav class="side" aria-label="Documentación"><a href="../../../../l0/docs/es/status/tutorial.html" aria-current="page">Tutorial</a><a href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose">
-<p>En este tutorial vas a comprobar qué necesita froga antes de empezar a reunir las decisiones y pruebas de una versión. Si es tu primera visita, puedes leer <a href="explanation.html">qué es un expediente</a>.</p>
-<p>Consulta un directorio recién creado. Compila el ejecutable como indica el <a href="../../../README.html">README</a> y ejecuta estos pasos desde la raíz del código.</p>
-<pre><code class="language-sh">export PATH="$PWD:$PATH"
-mkdir -p ejemplo-vacio
-cd ejemplo-vacio
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Instala froga y consulta un directorio vacío · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/status/tutorial.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Instala froga y consulta un directorio vacío</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a aria-current="page" href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose"><p>froga es una herramienta de aseguramiento de la calidad para quienes desarrollan productos regulados con inteligencia artificial de alto riesgo.</p>
+<p>En este tutorial vas a comprobar los archivos de la alfa, instalarla y ver qué falta para configurar un proyecto. No necesitas compilar Rust. Puedes leer <a href="explanation.html">cómo se aprueba una versión</a> para entender dónde encaja esta primera consulta.</p>
+<h2>1. Prepara los archivos</h2><p><a href="../../../index.html#download">Archivos para el tutorial →</a></p>
+<p>Necesitas Linux x86-64 con glibc 2.28 o posterior, Python 3.11 o posterior, uv, Bash, unzip y sha256sum. Descarga el wheel de <a href="https://pypi.org/project/froga/0.5.0a2/#files">PyPI</a>. Descarga el ZIP de validación y SHA256SUMS de la <a href="https://github.com/Venturalitica/froga/releases/tag/v0.5.0-alpha.2">versión en GitHub</a>. Guarda los tres archivos en una carpeta nueva. Las huellas detectan cambios, pero por sí solas no identifican al autor.</p>
+<h2>2. Comprueba e instala</h2>
+<p>Abre una terminal en esa carpeta y ejecuta el bloque completo en Bash. Si una comprobación falla, detente. Conserva la misma sesión para los siguientes pasos.</p>
+<pre><code class="language-sh">set -eu
+sha256sum --check SHA256SUMS
+unzip -q froga-0.5.0a2-validation.zip
+bundle="$PWD/validation"
+wheel="$PWD/froga-0.5.0a2-py3-none-manylinux_2_28_x86_64.whl"
+python3 -I "$bundle/validate.py" --wheel "$wheel"
+export UV_TOOL_DIR="$(mktemp -d)"
+export UV_TOOL_BIN_DIR="$UV_TOOL_DIR/bin"
+export PATH="$UV_TOOL_BIN_DIR:$PATH"
+uv --offline --no-cache tool install --no-index "$wheel"
+python3 -I "$bundle/validate.py" --binary "$UV_TOOL_BIN_DIR/froga"
+cd "$(mktemp -d)"
 </code></pre>
+<h2>3. Consulta el estado</h2>
 <pre><code class="language-console">$ froga status
 {"format_version":"1.0","protocol_version":0,"state":"unconfigured","packages":[{"id":"froga/base","version":"0.1.0-dev","requires":["acts","signatures","raci"]}],"missing":["froga.yaml","initial_raci"]}
 </code></pre>
 <p>Busca <code>froga/base</code> en la lista de paquetes. Ya está disponible sin activar nada. El campo <code>missing</code> indica que faltan la configuración y una primera asignación de responsabilidades. Ejecuta <code>ls -a</code> para comprobar que la consulta no creó ningún fichero.</p>
+<p>La salida 0 indica que la consulta se completó. El proyecto aún necesita configuración. <a href="how-to.html">Retira la instalación temporal</a> cuando termines.</p>
 <hr/>
-<p><a href="how-to.html">Detectar un directorio sin preparar</a> · <a href="reference.html">Referencia de la orden</a> · <a href="explanation.html">Qué es un expediente y por qué empieza con responsables</a> · <a href="../../en/status/tutorial.html">English</a></p>
-<p>C-493 · C-540 · C-1275 · C-1292 · C-1427</p>
-</article></div></div></main>
-    <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
-    <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>
+<p><a href="how-to.html">Retirar froga</a> · <a href="reference.html">Referencia de la orden</a> · <a href="explanation.html">Qué es froga y cómo se aprueba una versión</a> · <a href="../../en/status/tutorial.html">English</a></p>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

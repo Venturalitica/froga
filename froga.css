@@ -63,3 +63,5 @@ th{background:var(--template-mist)}
  .template-page h1{text-wrap:balance}
 }
 @media(max-width:355px){.template-local-nav a{width:50%;min-height:40px}}
+
+.prose{overflow-wrap:anywhere}.prose pre{overflow:auto;max-width:100%}.prose table{display:block;overflow:auto}.prose th,.prose td{text-align:left;padding:10px}.prose tr{border-bottom:1px solid var(--template-line)}

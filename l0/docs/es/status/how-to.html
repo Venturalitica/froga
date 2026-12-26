@@ -1,20 +1,28 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Detectar un directorio sin preparar · froga</title><link rel="stylesheet" href="../../../../sistema.css"><link rel="stylesheet" href="../../../../froga.css"></head>
-    <body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
-    <header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img src="../../../../venturalitica.svg" alt="Venturalítica · froga"></a>
-    <nav class="toplinks" aria-label="Principal"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
-    <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
-    <div class="template-header-language"><a href="../../../../l0/docs/en/status/how-to.html" lang="en" aria-label="English">EN</a></div></div></div></header>
-    <main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img src="../../../../logo.svg" alt="froga"></a> / <a href="../../../../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Detectar un directorio sin preparar</h1></section></div>
-            <div class="band"><div class="template-wrap read"><nav class="side" aria-label="Documentación"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/status/how-to.html" aria-current="page">Guía práctica</a><a href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose">
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Retira froga sin cambiar tu proyecto · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/status/how-to.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Retira froga sin cambiar tu proyecto</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose"><p>En la misma terminal del <a href="tutorial.html">tutorial</a>, confirma que la ruta de herramientas sigue apuntando a la instalación temporal. Si cerraste la sesión, no desinstales una copia distinta de froga.</p>
+<pre><code class="language-sh">test -n "$UV_TOOL_DIR" &amp;&amp; test -n "$UV_TOOL_BIN_DIR" &amp;&amp;
+uv --offline tool uninstall froga
+</code></pre>
+<p>Cierra la terminal para recuperar las rutas habituales. Esta orden solo retira la herramienta. El <a href="explanation.html">expediente de cada versión</a> se guarda en el repositorio Git del producto. Tanto el repositorio como las descargas se conservan.</p>
+<h2>Si la verificación falla</h2>
+<p>Comprueba que el wheel, el ZIP y SHA256SUMS proceden de la misma versión. Si una huella difiere, conserva los archivos para investigar y no ejecutes el binario.</p>
+<h2>Detecta un directorio sin preparar</h2>
 <p>Para comprobar un directorio en CI, ejecuta <code>froga status</code> dentro de él. Con el ejecutable y jq en el PATH, este ejemplo sólo continúa si reconoce el resultado esperado.</p>
 <pre><code class="language-sh">result=$(froga status) || exit 2
 printf '%s\n' "$result" | jq -e '.format_version == "1.0" and .state == "unconfigured"'
 </code></pre>
 <p>Si recibes <code>configuration_not_read</code>, conserva el fichero y comprueba su ubicación. Esta versión no lo interpreta. No lo borres para obtener una salida 0.</p>
+<p>Si falla la verificación del paquete, comprueba que la firma corresponde al archivo exacto y que el firmante figura en tu lista de confianza. No añadas una clave que venga con un paquete sin verificar.</p>
 <hr/>
-<p><a href="tutorial.html">Primeros pasos</a> · <a href="reference.html">Referencia de la orden</a> · <a href="explanation.html">Qué es un expediente y por qué empieza con responsables</a> · <a href="../../en/status/how-to.html">English</a></p>
-<p>C-493 · C-540 · C-1275 · C-1292 · C-1427</p>
-</article></div></div></main>
-    <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
-    <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>
+<p><a href="tutorial.html">Primeros pasos</a> · <a href="reference.html">Referencia de la orden</a> · <a href="explanation.html">Qué es froga y cómo se aprueba una versión</a> · <a href="../../en/status/how-to.html">English</a></p>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>
