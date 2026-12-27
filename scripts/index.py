@@ -16,6 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wheel
 
 REPO = "Venturalitica/froga"
+# Twenty minutes. On 2026-12-25 the resolver took up to thirteen to list a new version.
+ATTEMPTS = 61
 WORKFLOW = "publish-froga-pypi.yml"
 HOSTS = {"testpypi": ("test.pypi.org", "test-files.pythonhosted.org"),
          "pypi": ("pypi.org", "files.pythonhosted.org")}
@@ -91,11 +93,15 @@ def check(index, manifest, folder):
         # Resolve against just this index. Do not execute anything from the resolver.
         lock = root / "exact.txt"
         lock.write_text(f"froga=={ver} --hash=sha256:{manifest['sha256']}\n")
-        subprocess.run(["uv", "--no-config", "--no-cache", "pip", "install", "--no-deps",
-                        "--only-binary", ":all:", "--require-hashes", "--default-index", base + "/simple/",
-                        "--python", sys.executable, "--target", root / "resolved", "-r", lock],
-                       env=dict(PATH=os.environ["PATH"], HOME=work, UV_PYTHON_DOWNLOADS="never"),
-                       cwd=root, check=True)
+        try:
+            subprocess.run(["uv", "--no-config", "--no-cache", "pip", "install", "--no-deps",
+                            "--only-binary", ":all:", "--require-hashes", "--default-index", base + "/simple/",
+                            "--python", sys.executable, "--target", root / "resolved", "-r", lock],
+                           env=dict(PATH=os.environ["PATH"], HOME=work, UV_PYTHON_DOWNLOADS="never"),
+                           cwd=root, check=True)
+        except subprocess.CalledProcessError as error:
+            # The index can serve the file minutes before its resolver lists the version. main() repeats.
+            raise TimeoutError("uv cannot install this version from the index: its own message says why") from error
         wheel.require(wheel.digest((root / "resolved/bin/froga").read_bytes()) == manifest["binary"],
                       "resolver returned a different executable")
         wheel.require(wheel.smoke(root, manifest) == manifest["tutorials"], "tutorial evidence mismatch")
@@ -129,15 +135,15 @@ def main():
     wheel.require(args.index != "pypi" or "rc" not in version, "RC is trial-only")
     if args.available:
         return available(args.index, version)
-    for attempt in range(10):
+    for attempt in range(ATTEMPTS):
         try:
             return check(args.index, manifest, Path("verified"))
         except (URLError, TimeoutError) as error:
             if isinstance(error, HTTPError) and error.code not in (404, 429) and error.code < 500:
                 raise
-            if attempt == 9:
+            if attempt == ATTEMPTS - 1:
                 raise
-            time.sleep(15)
+            time.sleep(20)
 
 
 if __name__ == "__main__":

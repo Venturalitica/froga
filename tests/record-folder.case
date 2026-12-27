@@ -1,0 +1,1015 @@
+# [utest->feat~C-1422~1] [utest->feat~C-1088~1]
+{
+ "args": [
+  "record",
+  "7",
+  "--system",
+  "b"
+ ],
+ "exit": 0,
+ "stdout": "{\"act\":\"0194a000-0000-7001-8000-000000000001\",\"branch\":\"froga/att/7\",\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"pull_request\":\"https://github.com/acme/kiosk/pull/8\",\"state\":\"recorded\"}\n",
+ "files": {
+  "b/froga.yaml": "system: \"kiosk\"\n",
+  "b/.froga/acts/0194a000-0000-7001-8000-000000000001.json": "{\"engine_version\":\"0.5.0-alpha.3\",\"form_version\":\"1.0\",\"repository\":\"https://forge.example/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}",
+  "b/.froga/engine.json": "{\"engine_version\":\"0.5.0-alpha.3\"}",
+  "b/.froga/keyring.json": "{\"0194a000-0000-7002-8000-000000000002\":{\"accounts\":[{\"forge\":\"github\",\"id\":11,\"instance\":\"https://forge.example\",\"login\":\"ana-gh\"}]},\"0194a000-0000-7003-8000-000000000003\":{\"accounts\":[{\"forge\":\"github\",\"id\":12,\"instance\":\"https://forge.example\",\"login\":\"luis-gh\"}]}}",
+  "b/.froga/organization.json": "{\"owner\":\"0194a000-0000-7002-8000-000000000002\",\"segregation_of_duties\":false}",
+  "b/.froga/raci.json": "{\"froga/base:package_activation\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]},\"froga/base:product_description\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"C\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]},\"froga/base:raci_assignment\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]}}",
+  "b/.froga/repository.json": "{\"forge\":\"github\",\"instance\":\"https://forge.example\"}"
+ },
+ "env": {
+  "GITHUB_TOKEN": "test",
+  "GITHUB_REPOSITORY": "ACME/kiosk"
+ },
+ "forge": [
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/ACME/kiosk",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "id": 900,
+    "default_branch": "main",
+    "name": "kiosk",
+    "owner": {
+     "login": "acme"
+    },
+    "allow_merge_commit": false,
+    "allow_squash_merge": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/pulls/7",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "number": 7,
+    "merged": true,
+    "base": {
+     "ref": "main"
+    },
+    "head": {
+     "ref": "froga/act/0194a000-0000-7001-8000-000000000001",
+     "sha": "f7",
+     "repo": {
+      "id": 900
+     }
+    },
+    "merged_by": {
+     "id": 11,
+     "login": "ana-gh",
+     "type": "User"
+    },
+    "user": {
+     "id": 12,
+     "login": "luis-gh",
+     "type": "User"
+    },
+    "merge_commit_sha": "m7",
+    "changed_files": 201
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/pulls/7/files?per_page=100&page=1",
+   "body": null,
+   "status": 200,
+   "answer": [
+    {
+     "filename": "a0",
+     "status": "modified"
+    },
+    {
+     "filename": "a1",
+     "status": "modified"
+    },
+    {
+     "filename": "a2",
+     "status": "modified"
+    },
+    {
+     "filename": "a3",
+     "status": "modified"
+    },
+    {
+     "filename": "a4",
+     "status": "modified"
+    },
+    {
+     "filename": "a5",
+     "status": "modified"
+    },
+    {
+     "filename": "a6",
+     "status": "modified"
+    },
+    {
+     "filename": "a7",
+     "status": "modified"
+    },
+    {
+     "filename": "a8",
+     "status": "modified"
+    },
+    {
+     "filename": "a9",
+     "status": "modified"
+    },
+    {
+     "filename": "a10",
+     "status": "modified"
+    },
+    {
+     "filename": "a11",
+     "status": "modified"
+    },
+    {
+     "filename": "a12",
+     "status": "modified"
+    },
+    {
+     "filename": "a13",
+     "status": "modified"
+    },
+    {
+     "filename": "a14",
+     "status": "modified"
+    },
+    {
+     "filename": "a15",
+     "status": "modified"
+    },
+    {
+     "filename": "a16",
+     "status": "modified"
+    },
+    {
+     "filename": "a17",
+     "status": "modified"
+    },
+    {
+     "filename": "a18",
+     "status": "modified"
+    },
+    {
+     "filename": "a19",
+     "status": "modified"
+    },
+    {
+     "filename": "a20",
+     "status": "modified"
+    },
+    {
+     "filename": "a21",
+     "status": "modified"
+    },
+    {
+     "filename": "a22",
+     "status": "modified"
+    },
+    {
+     "filename": "a23",
+     "status": "modified"
+    },
+    {
+     "filename": "a24",
+     "status": "modified"
+    },
+    {
+     "filename": "a25",
+     "status": "modified"
+    },
+    {
+     "filename": "a26",
+     "status": "modified"
+    },
+    {
+     "filename": "a27",
+     "status": "modified"
+    },
+    {
+     "filename": "a28",
+     "status": "modified"
+    },
+    {
+     "filename": "a29",
+     "status": "modified"
+    },
+    {
+     "filename": "a30",
+     "status": "modified"
+    },
+    {
+     "filename": "a31",
+     "status": "modified"
+    },
+    {
+     "filename": "a32",
+     "status": "modified"
+    },
+    {
+     "filename": "a33",
+     "status": "modified"
+    },
+    {
+     "filename": "a34",
+     "status": "modified"
+    },
+    {
+     "filename": "a35",
+     "status": "modified"
+    },
+    {
+     "filename": "a36",
+     "status": "modified"
+    },
+    {
+     "filename": "a37",
+     "status": "modified"
+    },
+    {
+     "filename": "a38",
+     "status": "modified"
+    },
+    {
+     "filename": "a39",
+     "status": "modified"
+    },
+    {
+     "filename": "a40",
+     "status": "modified"
+    },
+    {
+     "filename": "a41",
+     "status": "modified"
+    },
+    {
+     "filename": "a42",
+     "status": "modified"
+    },
+    {
+     "filename": "a43",
+     "status": "modified"
+    },
+    {
+     "filename": "a44",
+     "status": "modified"
+    },
+    {
+     "filename": "a45",
+     "status": "modified"
+    },
+    {
+     "filename": "a46",
+     "status": "modified"
+    },
+    {
+     "filename": "a47",
+     "status": "modified"
+    },
+    {
+     "filename": "a48",
+     "status": "modified"
+    },
+    {
+     "filename": "a49",
+     "status": "modified"
+    },
+    {
+     "filename": "a50",
+     "status": "modified"
+    },
+    {
+     "filename": "a51",
+     "status": "modified"
+    },
+    {
+     "filename": "a52",
+     "status": "modified"
+    },
+    {
+     "filename": "a53",
+     "status": "modified"
+    },
+    {
+     "filename": "a54",
+     "status": "modified"
+    },
+    {
+     "filename": "a55",
+     "status": "modified"
+    },
+    {
+     "filename": "a56",
+     "status": "modified"
+    },
+    {
+     "filename": "a57",
+     "status": "modified"
+    },
+    {
+     "filename": "a58",
+     "status": "modified"
+    },
+    {
+     "filename": "a59",
+     "status": "modified"
+    },
+    {
+     "filename": "a60",
+     "status": "modified"
+    },
+    {
+     "filename": "a61",
+     "status": "modified"
+    },
+    {
+     "filename": "a62",
+     "status": "modified"
+    },
+    {
+     "filename": "a63",
+     "status": "modified"
+    },
+    {
+     "filename": "a64",
+     "status": "modified"
+    },
+    {
+     "filename": "a65",
+     "status": "modified"
+    },
+    {
+     "filename": "a66",
+     "status": "modified"
+    },
+    {
+     "filename": "a67",
+     "status": "modified"
+    },
+    {
+     "filename": "a68",
+     "status": "modified"
+    },
+    {
+     "filename": "a69",
+     "status": "modified"
+    },
+    {
+     "filename": "a70",
+     "status": "modified"
+    },
+    {
+     "filename": "a71",
+     "status": "modified"
+    },
+    {
+     "filename": "a72",
+     "status": "modified"
+    },
+    {
+     "filename": "a73",
+     "status": "modified"
+    },
+    {
+     "filename": "a74",
+     "status": "modified"
+    },
+    {
+     "filename": "a75",
+     "status": "modified"
+    },
+    {
+     "filename": "a76",
+     "status": "modified"
+    },
+    {
+     "filename": "a77",
+     "status": "modified"
+    },
+    {
+     "filename": "a78",
+     "status": "modified"
+    },
+    {
+     "filename": "a79",
+     "status": "modified"
+    },
+    {
+     "filename": "a80",
+     "status": "modified"
+    },
+    {
+     "filename": "a81",
+     "status": "modified"
+    },
+    {
+     "filename": "a82",
+     "status": "modified"
+    },
+    {
+     "filename": "a83",
+     "status": "modified"
+    },
+    {
+     "filename": "a84",
+     "status": "modified"
+    },
+    {
+     "filename": "a85",
+     "status": "modified"
+    },
+    {
+     "filename": "a86",
+     "status": "modified"
+    },
+    {
+     "filename": "a87",
+     "status": "modified"
+    },
+    {
+     "filename": "a88",
+     "status": "modified"
+    },
+    {
+     "filename": "a89",
+     "status": "modified"
+    },
+    {
+     "filename": "a90",
+     "status": "modified"
+    },
+    {
+     "filename": "a91",
+     "status": "modified"
+    },
+    {
+     "filename": "a92",
+     "status": "modified"
+    },
+    {
+     "filename": "a93",
+     "status": "modified"
+    },
+    {
+     "filename": "a94",
+     "status": "modified"
+    },
+    {
+     "filename": "a95",
+     "status": "modified"
+    },
+    {
+     "filename": "a96",
+     "status": "modified"
+    },
+    {
+     "filename": "a97",
+     "status": "modified"
+    },
+    {
+     "filename": "a98",
+     "status": "modified"
+    },
+    {
+     "filename": "a99",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/pulls/7/files?per_page=100&page=2",
+   "body": null,
+   "status": 200,
+   "answer": [
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    },
+    {
+     "filename": ".froga/merges/7.json",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/pulls/7/files?per_page=100&page=3",
+   "body": null,
+   "status": 200,
+   "answer": [
+    {
+     "filename": "b/.froga/acts/0194a000-0000-7001-8000-000000000001.json",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/git/ref/heads/main",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "object": {
+     "sha": "c0"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/contents/b/.froga/merges/7.json?ref=c0",
+   "body": null,
+   "status": 404,
+   "answer": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/git/ref/heads/froga/att/7",
+   "body": null,
+   "status": 404,
+   "answer": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/git/commits/c0",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "tree": {
+     "sha": "t0"
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/v3/repos/acme/kiosk/git/trees",
+   "body": {
+    "base_tree": "t0",
+    "tree": [
+     {
+      "path": "b/.froga/merges/7.json",
+      "mode": "100644",
+      "type": "blob",
+      "content": "{\"forge_account\":{\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"ana-gh\"},\"merged_head\":\"f7\",\"node_id\":\"0194a000-0000-7001-8000-000000000001\",\"request\":\"7\"}"
+     }
+    ]
+   },
+   "status": 201,
+   "answer": {
+    "sha": "t1"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/v3/repos/acme/kiosk/git/commits",
+   "body": {
+    "message": "Record the merge of pull request 7",
+    "tree": "t1",
+    "parents": [
+     "c0"
+    ],
+    "author": {
+     "name": "froga",
+     "email": "noreply@froga.invalid"
+    },
+    "committer": {
+     "name": "froga",
+     "email": "noreply@froga.invalid"
+    }
+   },
+   "status": 201,
+   "answer": {
+    "sha": "c1"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/v3/repos/acme/kiosk/git/refs",
+   "body": {
+    "ref": "refs/heads/froga/att/7",
+    "sha": "c1"
+   },
+   "status": 201,
+   "answer": {}
+  },
+  {
+   "method": "POST",
+   "path": "/api/v3/repos/acme/kiosk/pulls",
+   "body": {
+    "title": "Record the merge of pull request 7",
+    "head": "froga/att/7",
+    "base": "main",
+    "body": "`ana-gh` merged pull request 7. This adds the record of that merge.\n"
+   },
+   "status": 201,
+   "answer": {
+    "html_url": "https://github.com/acme/kiosk/pull/8",
+    "number": 8
+   }
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v3/repos/acme/kiosk/pulls/8/merge",
+   "body": {
+    "sha": "c1",
+    "merge_method": "squash"
+   },
+   "status": 200,
+   "answer": {}
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# [utest->feat~C-1424~1] [utest->feat~C-517~1]
+{
+ "args": [
+  "propose",
+  "act.json"
+ ],
+ "exit": 1,
+ "stdout": "{\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"rejection\":{\"code\":\"initial_raci_not_recorded\",\"missing\":[]},\"state\":\"rejected\"}\n",
+ "files": {
+  "act.json": "{\"type\": \"froga/base:product_description\", \"froga/base:contains_ai_system\": false}"
+ },
+ "env": {
+  "GITHUB_TOKEN": "test"
+ },
+ "forge": []
+}

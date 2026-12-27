@@ -1,0 +1,22 @@
+{
+  "id": "trial/rule-type",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "depends_on": [
+    "trial/guide"
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/rule-type:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/guide:summary",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it."
+    }
+  ]
+}

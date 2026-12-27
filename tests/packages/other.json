@@ -1,0 +1,82 @@
+{
+  "id": "trial/other",
+  "version": "2.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": true,
+  "requires_attested_approval": false,
+  "kind": "standard",
+  "applicability": {
+    "fact": "trial/other:indoors",
+    "equals": true
+  },
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/other:indoors",
+      "shape": "boolean"
+    },
+    {
+      "type": "froga/base:package_activation",
+      "id": "trial/other:indoors",
+      "shape": "text"
+    },
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/other:note",
+      "shape": "text"
+    },
+    {
+      "type": "froga/base:package_activation",
+      "id": "trial/other:note",
+      "shape": "text"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/other:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/other:indoors",
+      "legal_force": "mandatory",
+      "citation": "Synthetic Act, article 1",
+      "condition": {
+        "fact": "trial/other:indoors",
+        "equals": true
+      }
+    },
+    {
+      "id": "trial/other:outside",
+      "type": "froga/base:product_description",
+      "field": "trial/other:indoors",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it.",
+      "condition": {
+        "fact": "trial/other:indoors",
+        "equals": false
+      }
+    },
+    {
+      "id": "trial/other:letters",
+      "type": "froga/base:package_activation",
+      "field": "trial/other:indoors",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it."
+    },
+    {
+      "id": "trial/other:note",
+      "type": "froga/base:package_activation",
+      "field": "trial/other:note",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it.",
+      "condition": {
+        "fact": "trial/other:note",
+        "equals": "yes"
+      }
+    }
+  ]
+}

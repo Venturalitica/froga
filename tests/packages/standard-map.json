@@ -1,0 +1,13 @@
+{
+  "id": "trial/standard-map",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "standard",
+  "covers_maps": [
+    {
+      "anchor": "1"
+    }
+  ]
+}

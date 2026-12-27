@@ -6,9 +6,9 @@ Está diseñada para guiar al equipo desde la identificación de los riesgos has
 
 ## Quién decide y qué queda en el expediente
 
-Las personas responsables firman sus decisiones en Git. El **expediente** de cada versión vincula esas decisiones con los riesgos, los requisitos y las pruebas. Quien lo recibe puede comprobarlo sin instalar froga.
+El objetivo es que las personas responsables firmen sus decisiones en Git y que el **expediente** de cada versión las vincule con los riesgos, los requisitos y las pruebas. Quien lo reciba podrá comprobarlo sin instalar froga.
 
-La alfa solo muestra qué falta para configurar el proyecto. El ejemplo siguiente ilustra el proceso previsto para el producto completo.
+La alfa propone quién responde de qué, los paquetes que se usan y la descripción del producto, y muestra si se admite el expediente. El ejemplo siguiente ilustra el proceso previsto para el producto completo.
 
 ## Del riesgo a la prueba
 
@@ -28,9 +28,17 @@ Al ejecutar `froga status` en un directorio sin configurar, aparece `froga/base`
 
 El campo `missing` enumera dos elementos pendientes. El fichero `froga.yaml` identifica la configuración del producto. La asignación inicial de responsabilidades, `initial_raci`, indica quién prepara cada decisión, quién la aprueba, a quién se consulta y a quién se informa. En el ejemplo, permite distinguir a quien propone el umbral de quien autoriza el cambio.
 
-La salida 0 significa que la consulta pudo describir el punto de partida. El ejemplo de la alerta ilustra el recorrido previsto en la [hoja de ruta](https://github.com/Venturalitica/froga/issues/1). Esta versión todavía no registra ni aprueba esas decisiones.
+La salida 0 significa que la consulta pudo describir el punto de partida. El ejemplo de la alerta ilustra el recorrido previsto en la [hoja de ruta](https://github.com/Venturalitica/froga/issues/1). Esta versión todavía no registra el umbral, su riesgo ni sus pruebas.
 
 La licencia de la definición, la obligación de obtener una licencia de uso y la aprobación atestada son datos distintos. Un valor falso es una declaración explícita. Si falta uno de esos datos, la compilación se detiene.
+
+## Por qué las exigencias llegan en paquetes
+
+No todos los productos tienen que cumplir las mismas exigencias. froga las guarda fuera del programa, en paquetes. Añadir una guía o una norma no cambia el motor, y cada exigencia dice de dónde sale.
+
+Un paquete sólo cuenta después de su activación, que es un acto que alguien propone y otra persona puede revisar. froga no activa nada por su cuenta, y dice que no si el paquete está mal formado. Así nadie descubre más tarde que se ignoró media guía.
+
+Cada exigencia declara su fuerza legal. Un consejo de froga es orientación, y no debe parecer una obligación legal. Sin plano de control, la fusión en GitHub y su registro bastan para activar un paquete, y `froga status` muestra que esa aprobación no está atestada.
 
 ## Qué demuestra la instalación
 
@@ -42,4 +50,4 @@ Validar los archivos de froga permite repetir pruebas de la herramienta. Verific
 
 [Primeros pasos](tutorial.md) · [Retirar froga](how-to.md) · [Referencia de la orden](reference.md) · [English](../../en/status/explanation.md)
 
-C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407
+C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1457

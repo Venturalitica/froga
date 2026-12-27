@@ -1,6 +1,6 @@
 [package]
 name = "froga"
-version = "0.5.0-alpha.2"
+version = "0.5.0-alpha.3"
 edition = "2024"
 rust-version = "1.95"
 license = "EUPL-1.2"
@@ -12,3 +12,7 @@ path = "src/main.rs"
 
 [profile.release]
 strip = true
+
+[dependencies]
+serde_json = "=1.0.157"
+ureq = { version = "=3.4.2", default-features = false, features = ["rustls"] }

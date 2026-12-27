@@ -84,23 +84,51 @@ def inspect_wheel(folder, ver):
     return dict(filename=name, version=ver, sha256=digest(path.read_bytes()), binary=digest(binary))
 
 
-# [impl->feat~C-776~1] [impl->feat~C-647~1]
+# [impl->feat~C-318~1]
+def linked(stage):
+    """The folder of each third-party crate that ends up in the executable."""
+    tree = subprocess.check_output(
+        ["cargo", "tree", "--locked", "--offline", "--target", "x86_64-unknown-linux-gnu", "--edges",
+         "no-dev,no-build,no-proc-macro", "--prefix", "none", "--format", "{p}"], cwd=stage, text=True)
+    names = {tuple(line.split()[:2]) for line in tree.splitlines() if line.strip()}
+    data = json.loads(subprocess.check_output(
+        ["cargo", "metadata", "--format-version", "1", "--locked", "--offline"], cwd=stage))
+    return {f"{p['name']} {p['version']}": Path(p["manifest_path"]).parent for p in data["packages"]
+            if p["source"] and (p["name"], "v" + p["version"]) in names}
+
+
+# [impl->feat~C-318~1]
+def notices(crates):
+    """Every license text those crates carry, which their licenses require to travel with the binary."""
+    parts = []
+    for name, folder in sorted(crates.items()):
+        files = [f for f in sorted(folder.iterdir()) if re.match(r"(?i)(un)?licen[sc]e|copying|copyright|notice", f.name)]
+        require(files, "no license text in " + name)
+        parts += [f"==== {name}: {f.name}\n\n{f.read_text()}\n" for f in files]
+    return "".join(parts)
+
+
+# [impl->feat~C-776~1] [impl->feat~C-647~1] [impl->feat~C-643~1]
 def assemble(folder, signature, signers):
-    data = (ROOT / "packages/base.json").read_bytes()
-    package = build.load(data, signature, signers)
+    packages = build.released(signature, signers)
     folder.mkdir(exist_ok=False)
     with tempfile.TemporaryDirectory() as work:
         stage = Path(work)
-        for file in ("Cargo.toml", "Cargo.lock", "pyproject.toml", "README.md", "LICENSE"):
+        build.stage(stage, *packages)
+        for file in ("pyproject.toml", "README.md", "LICENSE"):
             shutil.copyfile(ROOT / file, stage / file)
-        (stage / "src").mkdir()
-        for source in ("main.rs", "base.rs"):
-            shutil.copyfile(ROOT / "src" / source, stage / "src" / source)
-        with (stage / "src/base.rs").open("ab") as stream:
-            stream.write(build.embed(package))
+        env, crates = dict(os.environ), linked(stage)
+        if crates:
+            (stage / "THIRD-PARTY-LICENSES").write_text(notices(crates))
+            project = (stage / "pyproject.toml").read_text()
+            require(project.count('license-files = ["LICENSE"]') == 1, "unexpected license files")
+            (stage / "pyproject.toml").write_text(project.replace(
+                'license-files = ["LICENSE"]', 'license-files = ["LICENSE", "THIRD-PARTY-LICENSES"]'))
+            # The binary must not depend on where this machine keeps the crates.
+            env["RUSTFLAGS"] = " ".join(f"--remap-path-prefix={p}=/crates" for p in sorted({f.parent for f in crates.values()}))
         subprocess.run(["maturin", "build", "--release", "--locked", "--offline", "--bindings", "bin",
                         "--zig", "--compatibility", "manylinux_2_28", "--out", folder.resolve()],
-                       cwd=stage, check=True)
+                       cwd=stage, env=env, check=True)
         path, = folder.glob("*.whl")
         normalize_sbom(path, stage)
 
@@ -155,7 +183,11 @@ def smoke(folder, manifest):
         program = root / "bin/froga"
         require(program.resolve().is_relative_to(tools) and digest(program.read_bytes()) == manifest["binary"],
                 "installed executable differs from the wheel")
-        for method in ("test_cases", "test_filesystem", "test_schema_rejects_bad_output"):
+        build.check(program)
+        # The wheel carries the guidance package of this revision.
+        carried = build.validate((ROOT / "packages/guidance.json").read_bytes())
+        require(json.dumps(carried, ensure_ascii=False).encode() in program.read_bytes(), "guidance package missing or changed")
+        for method in ("test_cases", "test_tutorial", "test_filesystem", "test_schema_rejects_bad_output"):
             case = product.Product(method)
             case.program = program
             getattr(case, method)()
@@ -214,9 +246,10 @@ def rehearsal(folder):
         subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", "local", "-f", key],
                        check=True)
         signers.write_text(build.IDENTITY + " " + key.with_suffix(".pub").read_text())
-        signature.write_bytes(subprocess.check_output(
+        packages = sorted((ROOT / "packages").glob("*.json"))
+        signature.write_bytes(b"".join(subprocess.check_output(
             ["ssh-keygen", "-q", "-Y", "sign", "-n", build.NAMESPACE, "-f", key],
-            input=(ROOT / "packages/base.json").read_bytes()))
+            input=package.read_bytes()) for package in packages))
         assemble(folder, signature, signers)
 
 

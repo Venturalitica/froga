@@ -1,0 +1,18 @@
+# [utest->feat~C-1088~1] [utest->feat~C-1089~1] [utest->feat~C-191~1] [utest->feat~C-278~1] [utest->feat~C-6~1] [utest->feat~C-1400~1] [utest->feat~C-1399~1]
+{
+ "args": [
+  "status"
+ ],
+ "exit": 0,
+ "stdout": "{\"approvals\":[{\"account\":{\"id\":11,\"login\":\"ana-gh\"},\"act\":\"0194a000-0000-7001-8000-000000000001\",\"attested\":false,\"merged_head\":\"f7\",\"person\":\"0194a000-0000-7002-8000-000000000002\",\"request\":\"7\"}],\"awaiting\":[],\"control_plane\":false,\"format_version\":\"1.1\",\"missing\":[],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"state\":\"recorded\",\"system\":\"kiosk\"}\n",
+ "files": {
+  "froga.yaml": "system: \"kiosk\"\n",
+  ".froga/acts/0194a000-0000-7001-8000-000000000001.json": "{\"engine_version\":\"0.5.0-alpha.3\",\"form_version\":\"1.0\",\"repository\":\"https://forge.example/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}",
+  ".froga/engine.json": "{\"engine_version\":\"0.5.0-alpha.3\"}",
+  ".froga/keyring.json": "{\"0194a000-0000-7002-8000-000000000002\":{\"accounts\":[{\"forge\":\"github\",\"id\":11,\"instance\":\"https://forge.example\",\"login\":\"ana-gh\"}]},\"0194a000-0000-7003-8000-000000000003\":{\"accounts\":[{\"forge\":\"github\",\"id\":12,\"instance\":\"https://forge.example\",\"login\":\"luis-gh\"}]}}",
+  ".froga/organization.json": "{\"owner\":\"0194a000-0000-7002-8000-000000000002\",\"segregation_of_duties\":false}",
+  ".froga/raci.json": "{\"froga/base:package_activation\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]},\"froga/base:product_description\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"C\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]},\"froga/base:raci_assignment\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]}}",
+  ".froga/repository.json": "{\"forge\":\"github\",\"instance\":\"https://forge.example\"}",
+  ".froga/merges/7.json": "{\"forge_account\":{\"forge\":\"github\",\"id\":11,\"instance\":\"https://forge.example\",\"login\":\"ana-gh\"},\"merged_head\":\"f7\",\"node_id\":\"0194a000-0000-7001-8000-000000000001\",\"request\":\"7\"}"
+ }
+}

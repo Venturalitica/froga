@@ -1,0 +1,11 @@
+# [utest->feat~C-278~1]
+{
+ "args": [
+  "status"
+ ],
+ "exit": 1,
+ "stdout": "{\"format_version\":\"1.1\",\"missing\":[\"froga.yaml\",\"initial_raci\"],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"rejection\":{\"code\":\"merged_act_missing\"},\"state\":\"not_admitted\"}\n",
+ "files": {
+  ".froga/merges/7.json": "{\"forge_account\":{\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"ana-gh\"},\"merged_head\":\"f7\",\"node_id\":\"0194a000-0000-7001-8000-000000000001\",\"request\":\"7\"}"
+ }
+}

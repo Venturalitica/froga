@@ -1,0 +1,181 @@
+# [utest->feat~C-191~1] [utest->feat~C-1427~1]
+{
+ "args": [
+  "init",
+  "init.json"
+ ],
+ "exit": 2,
+ "stdout": "{\"format_version\":\"1.1\",\"http_status\":403,\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"reason\":\"forge_refused\",\"state\":\"unavailable\"}\n",
+ "files": {
+  "init.json": "{\"repository\": \"{forge}/acme/kiosk\", \"system\": \"kiosk\", \"organization\": {\"owner\": \"Ana\", \"segregation_of_duties\": false}, \"people\": {\"Ana\": {\"account\": \"ana-gh\"}, \"Luis\": {\"account\": \"luis-gh\"}}, \"raci\": {\"froga/base:raci_assignment\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"]}, \"froga/base:package_activation\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"]}, \"froga/base:product_description\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"], \"C\": [\"Ana\"]}}}"
+ },
+ "env": {
+  "GITHUB_TOKEN": "test"
+ },
+ "forge": [
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "id": 900,
+    "default_branch": "main",
+    "name": "kiosk",
+    "owner": {
+     "login": "acme"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/git/ref/heads/main",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "object": {
+     "sha": "c0"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/contents/froga.yaml?ref=c0",
+   "body": null,
+   "status": 404,
+   "answer": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/contents/.froga/raci.json?ref=c0",
+   "body": null,
+   "status": 404,
+   "answer": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/contents/.froga?ref=c0",
+   "body": null,
+   "status": 404,
+   "answer": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/pulls?state=open&per_page=100&page=1",
+   "body": null,
+   "status": 200,
+   "answer": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/users/ana-gh",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "id": 11,
+    "login": "ana-gh",
+    "type": "User"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/users/luis-gh",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "id": 12,
+    "login": "luis-gh",
+    "type": "User"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/git/commits/c0",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "tree": {
+     "sha": "t0"
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/v3/repos/acme/kiosk/git/trees",
+   "body": {
+    "base_tree": "t0",
+    "tree": [
+     {
+      "path": "froga.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "content": "system: \"kiosk\"\n"
+     },
+     {
+      "path": ".froga/acts/{id1}.json",
+      "mode": "100644",
+      "type": "blob",
+      "content": "{\"engine_version\":\"0.5.0-alpha.3\",\"form_version\":\"1.0\",\"repository\":\"{forge}/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}"
+     },
+     {
+      "path": ".froga/engine.json",
+      "mode": "100644",
+      "type": "blob",
+      "content": "{\"engine_version\":\"0.5.0-alpha.3\"}"
+     },
+     {
+      "path": ".froga/keyring.json",
+      "mode": "100644",
+      "type": "blob",
+      "content": "{\"{id2}\":{\"accounts\":[{\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"ana-gh\"}]},\"{id3}\":{\"accounts\":[{\"forge\":\"github\",\"id\":12,\"instance\":\"{forge}\",\"login\":\"luis-gh\"}]}}"
+     },
+     {
+      "path": ".froga/organization.json",
+      "mode": "100644",
+      "type": "blob",
+      "content": "{\"owner\":\"{id2}\",\"segregation_of_duties\":false}"
+     },
+     {
+      "path": ".froga/raci.json",
+      "mode": "100644",
+      "type": "blob",
+      "content": "{\"froga/base:package_activation\":{\"A\":[\"{id2}\"],\"R\":[\"{id3}\"]},\"froga/base:product_description\":{\"A\":[\"{id2}\"],\"C\":[\"{id2}\"],\"R\":[\"{id3}\"]},\"froga/base:raci_assignment\":{\"A\":[\"{id2}\"],\"R\":[\"{id3}\"]}}"
+     },
+     {
+      "path": ".froga/repository.json",
+      "mode": "100644",
+      "type": "blob",
+      "content": "{\"forge\":\"github\",\"instance\":\"{forge}\"}"
+     }
+    ]
+   },
+   "status": 201,
+   "answer": {
+    "sha": "t1"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/v3/repos/acme/kiosk/git/commits",
+   "body": {
+    "message": "Assign the initial RACI of kiosk",
+    "tree": "t1",
+    "parents": [
+     "c0"
+    ],
+    "author": {
+     "name": "froga",
+     "email": "noreply@froga.invalid"
+    },
+    "committer": {
+     "name": "froga",
+     "email": "noreply@froga.invalid"
+    }
+   },
+   "status": 403,
+   "answer": {
+    "message": "no"
+   }
+  }
+ ]
+}

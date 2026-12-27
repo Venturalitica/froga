@@ -1,0 +1,10 @@
+# [utest->feat~C-1284~1] [utest->feat~C-1265~1] [utest->feat~C-1292~1]
+{
+ "args": [
+  "status",
+  "--catalog"
+ ],
+ "exit": 0,
+ "stdout": "{\"catalog\":{\"activations\":[{\"needs\":[],\"package\":\"froga/guidance\",\"version\":\"0.1.0-dev\"}],\"not_loaded\":[],\"requirement_rules\":[],\"types\":[{\"class\":\"act\",\"fields\":[],\"id\":\"froga/base:raci_assignment\"},{\"class\":\"act\",\"fields\":[],\"id\":\"froga/base:package_activation\"},{\"class\":\"act\",\"fields\":[{\"id\":\"froga/base:contains_ai_system\",\"optional\":false,\"shape\":\"boolean\"}],\"id\":\"froga/base:product_description\"}]},\"format_version\":\"1.1\",\"missing\":[\"froga.yaml\",\"initial_raci\"],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"state\":\"unconfigured\"}\n",
+ "build": "product"
+}

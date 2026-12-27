@@ -1,0 +1,62 @@
+# [utest->feat~C-1422~1]
+{
+ "args": [
+  "record",
+  "7"
+ ],
+ "exit": 1,
+ "stdout": "{\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"rejection\":{\"code\":\"not_an_act_of_this_system\",\"missing\":[]},\"state\":\"rejected\"}\n",
+ "files": {},
+ "env": {
+  "GITHUB_TOKEN": "test",
+  "GITHUB_REPOSITORY": "acme/kiosk"
+ },
+ "forge": [
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "id": 900,
+    "default_branch": "main",
+    "name": "kiosk",
+    "owner": {
+     "login": "acme"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/pulls/7",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "number": 7,
+    "merged": true,
+    "base": {
+     "ref": "main"
+    },
+    "head": {
+     "ref": "froga/act/0194a000-0000-7001-8000-000000000001",
+     "sha": "f7",
+     "repo": {
+      "id": 900
+     }
+    },
+    "merged_by": {
+     "id": 11,
+     "login": "ana-gh",
+     "type": "User"
+    },
+    "user": {
+     "id": 12,
+     "login": "luis-gh",
+     "type": "User"
+    },
+    "merge_commit_sha": "m7",
+    "changed_files": 1
+   }
+  }
+ ]
+}

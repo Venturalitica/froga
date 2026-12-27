@@ -1,0 +1,11 @@
+# [utest->feat~C-1088~1] [utest->feat~C-1089~1]
+{
+ "args": [
+  "status"
+ ],
+ "exit": 2,
+ "stdout": "{\"format_version\":\"1.1\",\"packages\":[],\"protocol_version\":1,\"reason\":\"configuration_not_read\",\"state\":\"unavailable\"}\n",
+ "files": {
+  "froga.yaml/x": ""
+ }
+}
