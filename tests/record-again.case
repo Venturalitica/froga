@@ -1,0 +1,101 @@
+# [utest->feat~C-1422~1]
+{
+ "args": [
+  "record",
+  "7"
+ ],
+ "exit": 0,
+ "stdout": "{\"act\":\"0194a000-0000-7001-8000-000000000001\",\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"state\":\"recorded\"}\n",
+ "files": {
+  "froga.yaml": "system: \"kiosk\"\n",
+  ".froga/acts/0194a000-0000-7001-8000-000000000001.json": "{\"engine_version\":\"0.5.0-alpha.3\",\"form_version\":\"1.0\",\"repository\":\"https://forge.example/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}",
+  ".froga/engine.json": "{\"engine_version\":\"0.5.0-alpha.3\"}",
+  ".froga/keyring.json": "{\"0194a000-0000-7002-8000-000000000002\":{\"accounts\":[{\"forge\":\"github\",\"id\":11,\"instance\":\"https://forge.example\",\"login\":\"ana-gh\"}]},\"0194a000-0000-7003-8000-000000000003\":{\"accounts\":[{\"forge\":\"github\",\"id\":12,\"instance\":\"https://forge.example\",\"login\":\"luis-gh\"}]}}",
+  ".froga/organization.json": "{\"owner\":\"0194a000-0000-7002-8000-000000000002\",\"segregation_of_duties\":false}",
+  ".froga/raci.json": "{\"froga/base:package_activation\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]},\"froga/base:product_description\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"C\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]},\"froga/base:raci_assignment\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]}}",
+  ".froga/repository.json": "{\"forge\":\"github\",\"instance\":\"https://forge.example\"}",
+  ".froga/merges/7.json": "{\"forge_account\":{\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"old-name\"},\"merged_head\":\"f7\",\"node_id\":\"0194a000-0000-7001-8000-000000000001\",\"request\":\"7\"}"
+ },
+ "env": {
+  "GITHUB_TOKEN": "test",
+  "GITHUB_REPOSITORY": "acme/kiosk"
+ },
+ "forge": [
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "id": 900,
+    "default_branch": "main",
+    "name": "kiosk",
+    "owner": {
+     "login": "acme"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/pulls/7",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "number": 7,
+    "merged": true,
+    "base": {
+     "ref": "main"
+    },
+    "head": {
+     "ref": "froga/act/0194a000-0000-7001-8000-000000000001",
+     "sha": "f7",
+     "repo": {
+      "id": 900
+     }
+    },
+    "merged_by": {
+     "id": 11,
+     "login": "ana-gh",
+     "type": "User"
+    },
+    "user": {
+     "id": 12,
+     "login": "luis-gh",
+     "type": "User"
+    },
+    "merge_commit_sha": "m7",
+    "changed_files": 1
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/pulls/7/files?per_page=100&page=1",
+   "body": null,
+   "status": 200,
+   "answer": [
+    {
+     "filename": ".froga/acts/0194a000-0000-7001-8000-000000000001.json",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/git/ref/heads/main",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "object": {
+     "sha": "c0"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/contents/.froga/merges/7.json?ref=c0",
+   "body": null,
+   "status": 200,
+   "answer": {}
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# [utest->feat~C-72~1]
+{
+ "args": [
+  "status"
+ ],
+ "exit": 1,
+ "stdout": "{\"control_plane\":false,\"format_version\":\"1.1\",\"missing\":[],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"rejection\":{\"code\":\"owner_without_forge_account\"},\"state\":\"not_admitted\",\"system\":\"kiosk\"}\n",
+ "files": {
+  "froga.yaml": "system: \"kiosk\"\n",
+  ".froga/acts/0.json": "{\"type\":\"froga/base:raci_assignment\"}",
+  ".froga/raci.json": "{\"froga/base:raci_assignment\":{\"A\":[\"p1\"],\"R\":[\"p2\"]}}",
+  ".froga/organization.json": "{\"owner\":\"p1\",\"segregation_of_duties\":false}",
+  ".froga/keyring.json": "{\"p1\":{\"accounts\":[{\"forge\":\"github\",\"id\":1,\"instance\":\"https://other.example\",\"login\":\"p1\"}]},\"p2\":{\"accounts\":[{\"forge\":\"github\",\"id\":2,\"instance\":\"https://other.example\",\"login\":\"p2\"}]}}",
+  ".froga/repository.json": "{\"forge\":\"github\",\"instance\":\"https://forge.example\"}",
+  ".froga/merges/1.json": "{\"forge_account\":{\"forge\":\"github\",\"id\":1,\"instance\":\"https://forge.example\",\"login\":\"p1\"},\"merged_head\":\"f0\",\"node_id\":\"0\",\"request\":\"1\"}"
+ }
+}

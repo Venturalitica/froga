@@ -1,0 +1,42 @@
+{
+  "id": "trial/addition",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "standard",
+  "applicability": {
+    "fact": "trial/guide:audience",
+    "equals": "children"
+  },
+  "depends_on": [
+    "trial/guide"
+  ],
+  "fields": [
+    {
+      "type": "trial/guide:report",
+      "id": "trial/addition:method",
+      "shape": "text"
+    },
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/addition:place",
+      "shape": "text"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/addition:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/addition:place",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it.",
+      "condition": {
+        "fact": "trial/guide:audience",
+        "equals": "children"
+      }
+    }
+  ]
+}

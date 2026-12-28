@@ -1,0 +1,12 @@
+{
+  "id": "trial/both",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "depends_on": [
+    "trial/guide",
+    "trial/other"
+  ]
+}

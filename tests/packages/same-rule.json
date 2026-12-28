@@ -1,0 +1,40 @@
+{
+  "id": "trial/same-rule",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/same-rule:a",
+      "shape": "text"
+    },
+    {
+      "type": "froga/base:package_activation",
+      "id": "trial/same-rule:a",
+      "shape": "text"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/same-rule:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/same-rule:a",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it."
+    },
+    {
+      "id": "trial/same-rule:rule",
+      "type": "froga/base:package_activation",
+      "field": "trial/same-rule:a",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it."
+    }
+  ]
+}

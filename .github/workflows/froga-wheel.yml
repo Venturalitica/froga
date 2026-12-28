@@ -33,6 +33,7 @@ jobs:
       - run: |
           set -euo pipefail
           rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 fetch --locked
           echo "RUSTUP_TOOLCHAIN=1.95.0" >> "$GITHUB_ENV"
           uv pip install --python "$(command -v python)" maturin==1.15.0 ziglang==0.13.0
           ln -s "$(python -c 'from pathlib import Path; import ziglang; print(Path(ziglang.__file__).parent / "zig")')" "$RUNNER_TEMP/env/bin/zig"

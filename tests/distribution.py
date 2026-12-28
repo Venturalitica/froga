@@ -1,7 +1,9 @@
 """Distribution contract tests. No network access or publishing credentials."""
 import json
+import os
 import re
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -10,8 +12,9 @@ from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
 import index
+import product
 import wheel
 
 SHA = "1" * 40
@@ -111,6 +114,51 @@ class Distribution(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "changed"):
                 wheel.smoke(folder, MANIFEST)
 
+    # [stest->feat~C-1347~1]
+    def test_smoke(self):
+        """The installed wheel has to pass each check, the tutorials among them, or there is no release."""
+        guidance = json.dumps(wheel.build.validate((ROOT / "packages/guidance.json").read_bytes()), ensure_ascii=False).encode()
+        page = (ROOT / "docs/en/status/tutorial.md").read_text()
+        answer = re.search(r"^\$ froga status\n([^\n]+\n)", page, re.M)[1].encode()
+        checks = {"test_cases", "test_tutorial", "test_filesystem", "test_schema_rejects_bad_output"}
+        # [stest->feat~C-1347~1]
+        def smoke(fails=None, said=answer, carried=guidance):
+            seen = set()
+            # [stest->feat~C-1347~1]
+            def install(args, env, **_):
+                program = Path(env["UV_TOOL_BIN_DIR"]) / "froga"
+                target = Path(env["UV_TOOL_DIR"]) / "froga"
+                if "install" in args:
+                    target.parent.mkdir()
+                    program.parent.mkdir()
+                    target.write_bytes(carried)
+                    program.symlink_to(target)
+                else:
+                    program.unlink()
+            # [stest->feat~C-1347~1]
+            def check(name):
+                # [stest->feat~C-1347~1]
+                def run(case):
+                    self.assertEqual(case.program.read_bytes(), carried)
+                    seen.add(name)
+                    if name == fails:
+                        raise AssertionError(name)
+                return run
+            with tempfile.TemporaryDirectory() as work, patch.multiple(product.Product, **{n: check(n) for n in checks}), \
+                    patch.object(wheel.subprocess, "run", side_effect=install), patch.object(wheel.build, "check"), \
+                    patch.object(product, "run", return_value=(0, said)):
+                (Path(work) / NAME).write_bytes(b"wheel")
+                tutorials = wheel.smoke(Path(work), dict(MANIFEST, sha256=wheel.digest(b"wheel"), binary=wheel.digest(carried)))
+            self.assertEqual((seen, set(tutorials)), (checks, {"es", "en"}))
+        smoke()
+        for name in sorted(checks):
+            with self.subTest(fails=name), self.assertRaisesRegex(AssertionError, name):
+                smoke(name)
+        with self.assertRaisesRegex(ValueError, "tutorial mismatch"):
+            smoke(said=b"{}\n")
+        with self.assertRaisesRegex(ValueError, "guidance package"):
+            smoke(carried=b"froga")
+
     # [utest->feat~C-776~1]
     def test_index(self):
         self.assertEqual(index.metadata("testpypi", MANIFEST, PAYLOAD), ENTRY["url"])
@@ -138,6 +186,51 @@ class Distribution(unittest.TestCase):
                 index.available("pypi", MANIFEST["version"])
         with patch.object(index, "fetch", side_effect=HTTPError("", 404, "", {}, None)):
             index.available("pypi", MANIFEST["version"])
+
+    # [utest->feat~C-776~1]
+    def test_late_index(self):
+        """The file is there, but the resolver does not see the version until later."""
+        # [utest->feat~C-776~1]
+        def verify(late, work):
+            runs = []
+            # [utest->feat~C-776~1]
+            def run(args, cwd, **_):
+                runs.append(args)
+                self.assertIn("--require-hashes", args)
+                self.assertEqual(args[args.index("--default-index") + 1], "https://test.pypi.org/simple/")
+                if len(runs) <= late:
+                    raise subprocess.CalledProcessError(1, args)
+                (cwd / "resolved/bin").mkdir(parents=True)
+                (cwd / "resolved/bin/froga").write_bytes(b"froga")
+            manifest = dict(MANIFEST, sha256=wheel.digest(b"wheel"), binary=wheel.digest(b"froga"), tutorials={})
+            payload = dict(PAYLOAD, urls=[dict(ENTRY, digests={"sha256": manifest["sha256"]})])
+            inv = Path(work) / "inventory.json"
+            inv.write_text(json.dumps(manifest))
+            answers = {"json": json.dumps(payload).encode(), NAME: b"wheel", "provenance": b"proof"}
+            before = Path.cwd()
+            os.chdir(work)
+            try:
+                with patch.object(index, "fetch", side_effect=lambda url: answers[url.split("/")[-1]]), \
+                        patch.object(index, "verify_provenance"), patch.object(wheel, "smoke", return_value={}), \
+                        patch.object(wheel, "identify", return_value=MANIFEST["version"]), \
+                        patch.object(index.subprocess, "run", side_effect=run), \
+                        patch.object(index.time, "sleep") as sleep, \
+                        patch.object(sys, "argv", ["index.py", "testpypi", str(inv)]):
+                    try:
+                        index.main()
+                    finally:
+                        waits = [one.args for one in sleep.call_args_list]
+            finally:
+                os.chdir(before)
+            return len(runs), waits
+        with tempfile.TemporaryDirectory() as work:
+            self.assertEqual(verify(2, work), (3, [(20,), (20,)]))
+            self.assertEqual((Path(work) / "verified" / NAME).read_bytes(), b"wheel")
+        with tempfile.TemporaryDirectory() as work:
+            with self.assertRaisesRegex(TimeoutError, "cannot install"):
+                verify(index.ATTEMPTS, work)
+            self.assertGreaterEqual((index.ATTEMPTS - 1) * 20, 1200)
+            self.assertFalse((Path(work) / "verified").exists())
 
     # [utest->feat~C-776~1]
     def test_trial_cannot_target_production(self):

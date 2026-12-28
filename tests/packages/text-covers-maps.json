@@ -1,0 +1,9 @@
+{
+  "id": "trial/text-covers-maps",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "covers_maps": "trial/guide"
+}

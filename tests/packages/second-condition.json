@@ -1,0 +1,39 @@
+{
+  "id": "trial/second-condition",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/second-condition:a",
+      "shape": "text"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/second-condition:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/second-condition:a",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it."
+    },
+    {
+      "id": "trial/second-condition:b",
+      "type": "froga/base:product_description",
+      "field": "trial/second-condition:a",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it.",
+      "condition": {
+        "fact": "trial/second-condition:a",
+        "above": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "trial/no-force",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/no-force:fact",
+      "shape": "text"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/no-force:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/no-force:fact",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "citation": "No law requires it."
+    }
+  ]
+}

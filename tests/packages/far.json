@@ -1,0 +1,15 @@
+{
+  "id": "trial/far",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "fields": [
+    {
+      "type": "trial/guide:report",
+      "id": "trial/far:a",
+      "shape": "text"
+    }
+  ]
+}

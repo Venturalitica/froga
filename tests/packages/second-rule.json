@@ -1,0 +1,35 @@
+{
+  "id": "trial/second-rule",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/second-rule:a",
+      "shape": "text"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/second-rule:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/second-rule:a",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it."
+    },
+    {
+      "id": "trial/other:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/second-rule:a",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it."
+    }
+  ]
+}

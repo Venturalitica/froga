@@ -1,0 +1,81 @@
+# [utest->feat~C-72~1]
+{
+ "args": [
+  "init",
+  "init.json"
+ ],
+ "exit": 1,
+ "stdout": "{\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"rejection\":{\"code\":\"letter_without_forge_account\",\"missing\":[\"froga.yaml\",\"initial_raci\"]},\"state\":\"rejected\"}\n",
+ "files": {
+  "init.json": "{\"repository\": \"{forge}/acme/kiosk\", \"system\": \"kiosk\", \"organization\": {\"owner\": \"Ana\", \"segregation_of_duties\": false}, \"people\": {\"Ana\": {\"account\": \"ana-gh\"}, \"Luis\": {}}, \"raci\": {\"froga/base:raci_assignment\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"]}, \"froga/base:package_activation\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"]}, \"froga/base:product_description\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"], \"C\": [\"Ana\"]}}}"
+ },
+ "env": {
+  "GITHUB_TOKEN": "test"
+ },
+ "forge": [
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "id": 900,
+    "default_branch": "main",
+    "name": "kiosk",
+    "owner": {
+     "login": "acme"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/git/ref/heads/main",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "object": {
+     "sha": "c0"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/contents/froga.yaml?ref=c0",
+   "body": null,
+   "status": 404,
+   "answer": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/contents/.froga/raci.json?ref=c0",
+   "body": null,
+   "status": 404,
+   "answer": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/contents/.froga?ref=c0",
+   "body": null,
+   "status": 404,
+   "answer": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/repos/acme/kiosk/pulls?state=open&per_page=100&page=1",
+   "body": null,
+   "status": 200,
+   "answer": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/users/ana-gh",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "id": 11,
+    "login": "ana-gh",
+    "type": "User"
+   }
+  }
+ ]
+}

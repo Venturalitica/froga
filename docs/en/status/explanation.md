@@ -4,11 +4,11 @@ froga is a quality assurance tool for teams developing regulated products that u
 
 It is designed to guide teams from identifying risks to approving each release. At each step, froga shows which requirements apply, which tests are missing and who needs to decide. It blocks the next step if a required test or approval is missing.
 
-## Who decides and what the evidence record contains
+## Who decides and what the dossier contains
 
-The people responsible sign their decisions in Git. The **evidence record** for each release links those decisions to risks, requirements and tests. Anyone who receives the record can verify it without installing froga.
+The aim is for the people responsible to sign their decisions in Git, and for the **dossier** of each release to link them to risks, requirements and tests. Anyone who receives the dossier will be able to verify it without installing froga.
 
-The alpha only shows what is missing from the project setup. The example below illustrates the planned workflow for the full product.
+The alpha proposes who answers for what, the packages to use and the product description, and shows whether the dossier is admitted. The example below illustrates the planned process for the full product.
 
 ## From risk to test
 
@@ -17,10 +17,10 @@ Imagine an application that sends an alert when a reading reaches a threshold. I
 To justify that decision, the team needs to find three things for the same release.
 
 - The risk of a late alert and the reason for choosing the threshold.
-- The requirement to alert at 80 or above and the results of tests at 79, 80 and 81.
+- The requirement to alert at 80 or above and the outcomes of tests at 79, 80 and 81.
 - Who proposed the change and who approved it.
 
-If the threshold changes later, the previous release should retain its own rationale and results.
+If the threshold changes later, the previous release should retain its own reasons and outcomes.
 
 ## What the first command shows
 
@@ -28,18 +28,26 @@ Run `froga status` in an unconfigured directory and you will see `froga/base`. T
 
 The `missing` field lists two outstanding items. The `froga.yaml` file identifies the product configuration. The initial assignment of responsibilities, `initial_raci`, specifies who prepares each decision, who approves it, who is consulted and who is informed. In the example, this distinguishes the person proposing the threshold from the person authorising the change.
 
-Exit code 0 means the command could describe the starting state. The alert example illustrates the workflow in the [roadmap](https://github.com/Venturalitica/froga/issues/1). This preview cannot yet record or approve those decisions.
+Exit code 0 means the command could describe the starting state. The alert example illustrates the workflow in the [roadmap](https://github.com/Venturalitica/froga/issues/1). This version cannot yet record the threshold, its risk or its tests.
 
-The definition license, the need for a usage license and the need for attested approval are separate declarations. False is an explicit value. A missing declaration stops the build.
+The definition licence, the need for a usage licence and the need for attested approval are separate declarations. False is an explicit value. A missing declaration stops the compilation.
+
+## Why requirement rules come in packages
+
+Not every product has to meet the same requirement rules. froga keeps them out of the program, in packages. Adding a guidance document or a standard does not change the engine, and each requirement rule says where it comes from.
+
+A package counts only after an activation, which is an act that somebody proposes and somebody else can review. froga does not activate anything by itself, and it says no if the package is not well formed. That way, nobody finds out later that half of a guidance document was ignored.
+
+Each requirement rule declares its legal force. A recommendation from froga is guidance, and it must not look like a legal obligation. Without control plane, the merge on GitHub and its merge record are enough to activate a package, and `froga status` shows that this approval is not attested.
 
 ## What the installation proves
 
 TestPyPI is a rehearsal index. PyPI is the channel for installing a published version. Both are public. The same wheel goes through TestPyPI first and then PyPI.
 
-Validating the froga files lets you repeat tests of the tool. Verifying a product’s evidence record is a separate task that this version cannot perform yet.
+Validating the froga files lets you repeat tests of the tool. Verifying a product’s dossier is a separate task that this version cannot perform yet.
 
 ---
 
 [Get started](tutorial.md) · [Remove froga](how-to.md) · [Command reference](reference.md) · [Español](../../es/status/explanation.md)
 
-C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407
+C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1457

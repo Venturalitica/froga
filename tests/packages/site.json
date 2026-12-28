@@ -1,0 +1,62 @@
+{
+  "id": "trial/site",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "standard",
+  "applicability": {
+    "fact": "trial/site:outdoors",
+    "equals": true
+  },
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/site:outdoors",
+      "shape": "boolean"
+    },
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/site:country",
+      "shape": "text"
+    },
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/site:weather",
+      "shape": "text"
+    },
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/site:visits",
+      "shape": "items"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/site:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/site:weather",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it.",
+      "condition": {
+        "fact": "trial/site:outdoors",
+        "equals": true
+      }
+    },
+    {
+      "id": "trial/site:country",
+      "type": "froga/base:product_description",
+      "field": "trial/site:weather",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it.",
+      "condition": {
+        "fact": "trial/site:country",
+        "equals": "Norway"
+      }
+    }
+  ]
+}

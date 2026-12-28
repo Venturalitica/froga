@@ -1,0 +1,25 @@
+{
+  "id": "trial/standard-no-citation",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "standard",
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/standard-no-citation:a",
+      "shape": "text"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/standard-no-citation:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/standard-no-citation:a",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# [utest->feat~C-1429~1] [utest->feat~C-552~1]
+{
+ "args": [
+  "init",
+  "init.json"
+ ],
+ "exit": 4,
+ "stdout": "{\"format_version\":\"1.1\",\"missing\":[\"system\"],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"state\":\"requires_person\"}\n",
+ "files": {
+  "init.json": "{\"repository\": \"{forge}/acme/kiosk\", \"system\": \"kiosk`\\n@all\", \"organization\": {\"owner\": \"Ana\", \"segregation_of_duties\": false}, \"people\": {\"Ana\": {\"account\": \"ana-gh\"}, \"Luis\": {\"account\": \"luis-gh\"}}, \"raci\": {\"froga/base:raci_assignment\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"]}, \"froga/base:package_activation\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"]}, \"froga/base:product_description\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"], \"C\": [\"Ana\"]}}}"
+ },
+ "env": {
+  "GITHUB_TOKEN": "test"
+ },
+ "forge": []
+}

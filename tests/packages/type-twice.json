@@ -1,0 +1,18 @@
+{
+  "id": "trial/type-twice",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "types": [
+    {
+      "id": "trial/type-twice:a",
+      "class": "act"
+    },
+    {
+      "id": "trial/type-twice:a",
+      "class": "act"
+    }
+  ]
+}

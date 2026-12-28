@@ -1,0 +1,26 @@
+{
+  "id": "trial/empty-reason",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "standard",
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/empty-reason:a",
+      "shape": "text"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/empty-reason:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/empty-reason:a",
+      "origin": "froga",
+      "reason": "",
+      "legal_force": "guidance",
+      "citation": "No law requires it."
+    }
+  ]
+}

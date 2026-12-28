@@ -1,0 +1,20 @@
+{
+  "id": "trial/twice",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/twice:a",
+      "shape": "text"
+    },
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/twice:a",
+      "shape": "text"
+    }
+  ]
+}

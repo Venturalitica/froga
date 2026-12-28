@@ -1,0 +1,9 @@
+# [utest->feat~C-1427~1] [utest->feat~C-552~1]
+{
+ "args": [
+  "init",
+  "init.json"
+ ],
+ "exit": 2,
+ "stdout": "{\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"reason\":\"init_file_not_read\",\"state\":\"unavailable\"}\n"
+}

@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 name = "froga"
 dynamic = ["version"]
-description = "Inspect the initial assurance requirements of a project"
+description = "Describe a regulated product in its repository and record who approves it"
 license = "EUPL-1.2"
 license-files = ["LICENSE"]
 readme = "README.md"
