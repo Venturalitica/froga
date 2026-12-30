@@ -1,16 +1,32 @@
 <!DOCTYPE html>
+
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Changes and limits · 0.5.0a2 · froga</title><link href="../sistema.css" rel="stylesheet"/><link href="../froga.css" rel="stylesheet"/></head>
+<title>Changes and limits · 0.5.0a3 · froga</title><link href="../sistema.css" rel="stylesheet"/><link href="../froga.css" rel="stylesheet"/></head>
 <body class="template-page"><a class="skip" href="#main">Skip to content</a>
 <header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../en.html"><img alt="Venturalítica · froga" src="../venturalitica.svg"/></a>
 <nav aria-label="Main" class="toplinks"><a href="../en.html">froga</a><a href="../l0/en.html">Documentation</a><a href="../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="CAMBIOS.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../en.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/en.html">Documentation</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Changes and limits · 0.5.0a2</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../l0/docs/en/status/how-to.html">How-to guide</a><a href="../l0/docs/en/status/reference.html">Reference</a><a href="../l0/docs/en/status/explanation.html">Explanation</a></nav><article class="prose"><h2>What changed</h2>
-<p>The package page now works outside GitHub. Its links lead to the documents for this version, and it includes the installation command. The tutorial explains where to download each file. <code>froga status</code> gives the same response as 0.5.0a1, which was only published on TestPyPI.</p>
-<h2>Known issues and limits</h2>
-<p>No failures were observed in the recorded scenarios. If froga.yaml exists, the command returns 2 because it cannot yet read the configuration. A write failure may leave incomplete JSON. Discard partial output. This alpha cannot verify evidence records or establish conformity.</p>
-<p>The results in this file were measured on Linux x86-64 before the release was published.</p></article></div></div></main>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../en.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Changes and limits · 0.5.0a3</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../l0/docs/en/status/how-to.html">How-to guide</a><a href="../l0/docs/en/status/reference.html">Reference</a><a href="../l0/docs/en/status/explanation.html">Explanation</a><a href="../l0/docs/en/status/tutorial.html">froga status</a><a href="../l0/docs/en/init/tutorial.html">froga init</a><a href="../l0/docs/en/record/tutorial.html">froga record</a><a href="../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><h2 id="what-changed">What changed</h2>
+<ul>
+<li><strong><code>froga init</code></strong> proposes the first act of a system: who prepares, approves, is consulted and is informed about each decision.</li>
+<li><strong><code>froga record</code></strong> runs in continuous integration and writes in the repository who merged each act.</li>
+<li><strong><code>froga propose</code></strong> proposes the product description or the activation of a package. If something is missing, it names it and writes nothing on GitHub.</li>
+<li><strong><code>froga status</code></strong> reads the dossier: the acts, their approvals, the active packages and the approved description. <code>--catalog</code> shows what the active packages ask for.</li>
+<li><strong>The froga guidance package</strong>, <code>froga/guidance</code>, asks for the intended purpose and the reasonably foreseeable misuses. It is not active until somebody activates it.</li>
+</ul>
+<p>JSON answers move to format 1.1 and protocol 1. A program that reads the answers of 0.5.0a2 has to be adapted.</p>
+<h2 id="known-issues-and-limits">Known issues and limits</h2>
+<ul>
+<li>It works with GitHub only. The tests use a simulated forge on the same machine.</li>
+<li>The approval is the merge on GitHub, and always appears as not attested. Personal signatures are not verified.</li>
+<li>Different people are not required to propose and approve.</li>
+<li>Once the first act is approved, this version cannot change the RACI letters.</li>
+<li>A requirement rule that only applies under a condition is not checked.</li>
+<li>The alpha does not cover risks, requirements or tests, and does not establish conformity.</li>
+<li>If writing to standard output fails, the JSON can be missing. Discard partial output.</li>
+</ul>
+<p>The results in <code>results.json</code> were measured on Linux x86-64 before the release was published.</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../LICENSE.txt">EUPL-1.2</a><a href="../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>froga init reference · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/init/reference.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>froga init reference</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/init/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/init/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/init/reference.html">Reference</a><a href="../../../../l0/docs/en/init/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><!-- api -->
+<p><code>froga init FILE [--system FOLDER]</code> reads the file, checks the repository on GitHub and proposes the first act in one pull request. It never asks questions and does not write in the local folder.</p>
+<table>
+<thead>
+<tr>
+<th>Exit</th>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>proposed</code></td>
+<td>The branch and the pull request exist.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rejected</code></td>
+<td>The repository or the letters do not allow it. <code>rejection</code> gives the reason and what is missing. Nothing was written.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>unavailable</code></td>
+<td>The file could not be read or GitHub did not complete a request. <code>branch</code> appears if the branch can exist.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>error</code></td>
+<td>Invalid invocation. The <code>usage</code> field shows the syntax.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>No reliable JSON</td>
+<td>Writing to standard output failed. The pull request can exist.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>requires_person</code></td>
+<td>A person has to supply the data listed in <code>missing</code>. Nothing was written.</td>
+</tr>
+</tbody>
+</table>
+<p>The JSON format is <code>1.1</code>. The experimental protocol is <code>1</code>.
+This command does not return codes 3 or 5.</p>
+<!-- api -->
+<p><a href="../../../schemas/init-1.1.json">JSON response schema</a></p>
+<h2 id="the-file">The file</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>repository</code></td>
+<td><code>https://HOST/OWNER/NAME</code>. The host is <code>github.com</code> or the one in <code>GITHUB_SERVER_URL</code>.</td>
+</tr>
+<tr>
+<td><code>system</code></td>
+<td>Name of the product</td>
+</tr>
+<tr>
+<td><code>organization.owner</code></td>
+<td>Name of the organisation owner in froga</td>
+</tr>
+<tr>
+<td><code>organization.segregation_of_duties</code></td>
+<td>Boolean. True if the organisation requires different people to prepare and approve.</td>
+</tr>
+<tr>
+<td><code>people</code></td>
+<td>For each name, the GitHub account in <code>account</code></td>
+</tr>
+<tr>
+<td><code>raci</code></td>
+<td>For each act type, the letters <code>R</code>, <code>A</code>, <code>C</code> and <code>I</code> with their lists of names</td>
+</tr>
+</tbody>
+</table>
+<p><code>froga/base:raci_assignment</code> is required, with <code>R</code> and <code>A</code>. It governs later changes to the letters. Include <code>froga/base:package_activation</code> and <code>froga/base:product_description</code> too, each with its <code>R</code> and its <code>A</code>. Without them, nobody can propose or approve those acts, and this version cannot add letters later. The command does not check the names of the other types.</p>
+<p>The pull request shows the names and the accounts. The commit names neither of them, and froga appears as its author. The files of the dossier identify each person by an opaque identity and the GitHub account.</p>
+<h2 id="what-the-pull-request-contains">What the pull request contains</h2>
+<p>One commit with one act, in the branch <code>froga/act/IDENTITY</code>. All paths start at the folder of the system.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>froga.yaml</code></td>
+<td>Name of the system</td>
+</tr>
+<tr>
+<td><code>.froga/acts/IDENTITY.json</code></td>
+<td>The act, with its form version and its engine version</td>
+</tr>
+<tr>
+<td><code>.froga/engine.json</code></td>
+<td>Version of the engine</td>
+</tr>
+<tr>
+<td><code>.froga/keyring.json</code></td>
+<td>Each identity and its GitHub accounts, with their permanent numbers</td>
+</tr>
+<tr>
+<td><code>.froga/organization.json</code></td>
+<td>Owner and segregation of duties</td>
+</tr>
+<tr>
+<td><code>.froga/raci.json</code></td>
+<td>Letters of each act type</td>
+</tr>
+<tr>
+<td><code>.froga/repository.json</code></td>
+<td>The forge</td>
+</tr>
+</tbody>
+</table>
+<h2 id="environment">Environment</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GITHUB_TOKEN</code></td>
+<td>Required. froga only sends it to the server of <code>GITHUB_SERVER_URL</code>.</td>
+</tr>
+<tr>
+<td><code>GITHUB_SERVER_URL</code></td>
+<td>Optional. Address of your GitHub Enterprise Server. By default, <code>https://github.com</code>. The API must answer at <code>https://HOST/api/v3</code>.</td>
+</tr>
+<tr>
+<td><code>HTTPS_PROXY</code></td>
+<td>Optional. Proxy for the requests</td>
+</tr>
+<tr>
+<td><code>SSL_CERT_FILE</code></td>
+<td>Optional. PEM file with the certificate authorities to trust, instead of the built-in ones</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<p><a href="tutorial.html">Set up a repository</a> · <a href="how-to.html">Correct or repeat froga init</a> · <a href="explanation.html">Why the first act assigns responsibilities</a> · <a href="../../es/init/reference.html">Español</a></p>
+<p>C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

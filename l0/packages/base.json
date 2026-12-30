@@ -1,8 +1,34 @@
 {
   "id": "froga/base",
-  "version": "0.1.0-dev",
+  "version": "0.2.0-dev",
   "license": "EUPL-1.2",
   "requires_usage_license": false,
   "requires_attested_approval": false,
-  "requires": ["acts", "signatures", "raci"]
+  "requires": [
+    "acts",
+    "signatures",
+    "raci"
+  ],
+  "types": [
+    {
+      "id": "froga/base:raci_assignment",
+      "class": "act"
+    },
+    {
+      "id": "froga/base:package_activation",
+      "class": "act"
+    },
+    {
+      "id": "froga/base:product_description",
+      "class": "act"
+    }
+  ],
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "froga/base:contains_ai_system",
+      "shape": "boolean",
+      "required": true
+    }
+  ]
 }

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Referencia de froga record · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/record/reference.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Referencia de froga record</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/record/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/record/how-to.html">Guía práctica</a><a aria-current="page" href="../../../../l0/docs/es/record/reference.html">Referencia</a><a href="../../../../l0/docs/es/record/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><!-- api -->
+<p><code>froga record NUMBER [--system FOLDER]</code> lee en GitHub una petición ya fusionada y escribe quién fusionó su acto. Ejecútala en la rama principal actualizada del repositorio. Nunca hace preguntas y no escribe en la carpeta local.</p>
+<table>
+<thead>
+<tr>
+<th>Salida</th>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>recorded</code></td>
+<td>El registro de la fusión está en la rama principal. Aparece <code>pull_request</code> si lo ha añadido esta ejecución.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rejected</code></td>
+<td>froga no puede registrar esa fusión. <code>rejection</code> da el motivo. No se ha escrito nada.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>unavailable</code></td>
+<td>No se ha podido leer el expediente, fija otra versión del motor o GitHub no ha completado una petición.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>error</code></td>
+<td>La invocación es incorrecta. El campo <code>usage</code> muestra la sintaxis.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sin JSON fiable</td>
+<td>Falló la escritura en la salida estándar. El registro de fusión puede existir.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>requires_person</code></td>
+<td>Falta una variable, o una persona tiene que fusionar la petición de <code>pull_request</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Aparece <code>branch</code> siempre que la rama del registro de fusión existe o puede existir.</p>
+<p>El formato JSON es <code>1.1</code>. El protocolo experimental es <code>1</code>.
+La orden no devuelve los códigos 3 ni 5.</p>
+<!-- api -->
+<p><a href="../../../schemas/record-1.1.json">Esquema de las respuestas JSON</a></p>
+<h2 id="el-fichero-que-escribe">El fichero que escribe</h2>
+<p>Un fichero por fusión, <code>.froga/merges/NÚMERO.json</code>. Entra por la rama <code>froga/att/NÚMERO</code> y su propia petición de fusión.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forge_account</code></td>
+<td>La cuenta que fusionó: forja, servidor, número permanente y nombre en ese momento</td>
+</tr>
+<tr>
+<td><code>merged_head</code></td>
+<td>El commit que se fusionó</td>
+</tr>
+<tr>
+<td><code>node_id</code></td>
+<td>La identidad del acto</td>
+</tr>
+<tr>
+<td><code>request</code></td>
+<td>El número de la petición</td>
+</tr>
+</tbody>
+</table>
+<p>froga compara las cuentas por su número, porque un nombre puede cambiar de manos.</p>
+<h2 id="qué-comprueba-antes-de-escribir">Qué comprueba antes de escribir</h2>
+<ul>
+<li>La petición está fusionada en la rama por defecto.</li>
+<li>Su rama es de este repositorio y lleva el nombre de un acto.</li>
+<li>La propia petición añadió el fichero de ese acto.</li>
+<li>No cambió nada más de lo que el expediente ya tenía, ni trajo un registro de fusión.</li>
+<li>Si ya existe un registro de fusión con ese número, dice lo mismo que GitHub.</li>
+</ul>
+<p><code>packages</code> da los paquetes que están activos antes del registro nuevo. Si el acto activa un paquete, <code>froga status</code> lo muestra cuando se fusiona el registro.</p>
+<h2 id="quién-tiene-que-fusionar">Quién tiene que fusionar</h2>
+<p>El primer acto lo fusiona quien tiene la propiedad de la organización. Cada uno de los demás, la persona con la <code>A</code> de su tipo.</p>
+<h2 id="entorno">Entorno</h2>
+<p>GitHub Actions pone las dos primeras variables.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GITHUB_REPOSITORY</code></td>
+<td>Obligatoria. <code>OWNER/NAME</code> del repositorio.</td>
+</tr>
+<tr>
+<td><code>GITHUB_SERVER_URL</code></td>
+<td>Opcional. Si falta, <code>https://github.com</code>.</td>
+</tr>
+<tr>
+<td><code>GITHUB_TOKEN</code></td>
+<td>Obligatoria. Necesita escribir contenidos y peticiones de fusión.</td>
+</tr>
+<tr>
+<td><code>HTTPS_PROXY</code>, <code>SSL_CERT_FILE</code></td>
+<td>Opcionales. Las mismas que en <a href="../init/reference.html">froga init</a>.</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<p><a href="tutorial.html">Registrar quién fusiona</a> · <a href="how-to.html">Completar o corregir un registro</a> · <a href="explanation.html">Qué demuestra una fusión</a> · <a href="../../en/record/reference.html">English</a></p>
+<p>C-6 · C-278 · C-1422</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

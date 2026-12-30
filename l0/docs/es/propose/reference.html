@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Referencia de froga propose · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/propose/reference.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Referencia de froga propose</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/propose/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/propose/how-to.html">Guía práctica</a><a aria-current="page" href="../../../../l0/docs/es/propose/reference.html">Referencia</a><a href="../../../../l0/docs/es/propose/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a></nav><article class="prose"><!-- api -->
+<p><code>froga propose FILE [--system FOLDER]</code> lee un acto de un fichero JSON, lo comprueba y abre la petición de fusión que lo propone. Ejecútala en la raíz del repositorio y en la rama principal actualizada. Si el sistema está en una carpeta, dala con <code>--system</code>. Nunca hace preguntas y no escribe en la carpeta local.</p>
+<table>
+<thead>
+<tr>
+<th>Salida</th>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>proposed</code></td>
+<td>La petición de fusión está abierta. <code>revision</code> es la revisión propuesta: el commit que lleva el acto.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rejected</code></td>
+<td>froga no propone ese acto. <code>rejection</code> da el motivo. No se ha escrito nada.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>unavailable</code></td>
+<td>No se ha podido leer el fichero o el expediente, el expediente fija otra versión del motor o GitHub no ha completado una petición.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>error</code></td>
+<td>La invocación es incorrecta. El campo <code>usage</code> muestra la sintaxis.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sin JSON fiable</td>
+<td>Falló la escritura en la salida estándar. La petición de fusión puede existir.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>requires_person</code></td>
+<td>Una persona tiene que dar los datos de <code>missing</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Aparece <code>branch</code> siempre que la rama del acto existe o puede existir. <code>packages</code> da los paquetes que están activos antes del acto. Si froga no ha leído el expediente, no los enumera todos.</p>
+<p>El formato JSON es <code>1.1</code>. El protocolo experimental es <code>1</code>.
+La orden no devuelve los códigos 3 ni 5.</p>
+<!-- api -->
+<p><a href="../../../schemas/propose-1.1.json">Esquema de las respuestas JSON</a></p>
+<h2 id="el-fichero">El fichero</h2>
+<p>Un objeto JSON con el tipo del acto, <code>type</code>, y los campos de ese tipo. <code>froga status --catalog</code> da los tipos y los campos que declaran los paquetes activos.</p>
+<table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>Campos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>froga/base:product_description</code></td>
+<td><code>froga/base:contains_ai_system</code>, siempre. Los demás vienen de los paquetes activos, como <a href="../status/reference.html">el paquete de orientación de froga</a>.</td>
+</tr>
+<tr>
+<td><code>froga/base:package_activation</code></td>
+<td><code>package</code> y <code>version</code></td>
+</tr>
+</tbody>
+</table>
+<p>Si un campo aparece dos veces, cuenta el último. Otro paquete puede añadir tipos suyos. La asignación de letras la propone <code>froga init</code>.</p>
+<h2 id="qué-comprueba-antes-de-escribir">Qué comprueba antes de escribir</h2>
+<ul>
+<li>El expediente de la carpeta se admite, y cada uno de sus actos tiene su registro de fusión.</li>
+<li>El acto lleva cada campo que un paquete activo pide siempre, con la forma correcta, y ningún campo desconocido. froga aún no comprueba una exigencia que sólo se aplica con una condición.</li>
+<li>Una activación nombra un paquete que lleva este ejecutable, y están activos los paquetes de los que depende.</li>
+<li>La cuenta del token es de una persona con la <code>R</code> de ese tipo de acto, y alguien tiene la <code>A</code>.</li>
+<li>La carpeta y la rama principal en GitHub tienen las mismas letras, cuentas y versión del motor, y actos y registros de fusión con los mismos nombres.</li>
+<li>Ningún otro acto de este sistema espera en una petición abierta.</li>
+</ul>
+<h2 id="qué-escribe">Qué escribe</h2>
+<p>Un fichero, <code>.froga/acts/IDENTIDAD.json</code>, en la rama <code>froga/act/IDENTIDAD</code>. froga añade <code>form_version</code> y <code>engine_version</code> a tus datos. El commit no nombra a ninguna persona. La petición la abre la cuenta del token, y su texto enseña el acto. Si el acto tiene más de 30.000 caracteres, el texto da la ruta del fichero en su lugar.</p>
+<p>Los signos que nadie puede ver, como los que dan la vuelta al texto, aparecen con su número: <code>\u202e</code>.</p>
+<h2 id="entorno">Entorno</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GITHUB_TOKEN</code></td>
+<td>Obligatoria. El token de la persona que propone. Necesita escribir contenidos y peticiones de fusión.</td>
+</tr>
+<tr>
+<td><code>GITHUB_REPOSITORY</code></td>
+<td>Opcional. <code>OWNER/NAME</code>, si el repositorio ha cambiado de sitio. Si falta, la dirección del primer acto.</td>
+</tr>
+<tr>
+<td><code>GITHUB_SERVER_URL</code></td>
+<td>Opcional. Si falta, <code>https://github.com</code>.</td>
+</tr>
+<tr>
+<td><code>HTTPS_PROXY</code>, <code>SSL_CERT_FILE</code></td>
+<td>Opcionales. Las mismas que en <a href="../init/reference.html">froga init</a>.</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<p><a href="tutorial.html">Describir el producto</a> · <a href="how-to.html">Corregir o repetir una propuesta</a> · <a href="explanation.html">Por qué se describe primero el producto</a> · <a href="../../en/propose/reference.html">English</a></p>
+<p>C-277 · C-517 · C-541 · C-779 · C-1094 · C-1096 · C-1098 · C-1099 · C-1267 · C-1408 · C-1409 · C-1410 · C-1424 · C-1425 · C-1427 · C-1429</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Referencia de la orden · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
 <body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
@@ -6,10 +7,10 @@
 <nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/status/reference.html" lang="en">EN</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Referencia de la orden</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a aria-current="page" href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose"><p>Esta referencia cubre la consulta inicial de la alfa. Para conocer el proceso completo, consulta <a href="explanation.html">qué es froga y cómo se aprueba una versión</a>.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Referencia de la orden</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a aria-current="page" href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>Esta referencia cubre la orden <code>froga status</code> de la alfa. Para conocer el proceso completo, consulta <a href="explanation.html">qué es froga y cómo se aprueba una versión</a>.</p>
 <!-- api -->
-<p><code>froga status</code> lee el directorio actual. No acepta opciones ni argumentos adicionales.</p>
+<p><code>froga status [--catalog] [--system FOLDER]</code> lee el sistema del directorio actual o de la carpeta indicada.</p>
 <table>
 <thead>
 <tr>
@@ -25,9 +26,29 @@
 <td>Falta <code>froga.yaml</code>. Se muestra el paquete base y lo que hace falta para empezar.</td>
 </tr>
 <tr>
+<td>0</td>
+<td><code>incomplete</code></td>
+<td>Existe <code>froga.yaml</code> y no consta ningún acto, o falta <code>froga.yaml</code> en un expediente. <code>missing</code> dice cuál.</td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>awaiting_approval</code></td>
+<td>Se admite el contenido del expediente, y <code>awaiting</code> enumera los actos sin registro de fusión.</td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>recorded</code></td>
+<td>El motor admite el expediente. Según sus ficheros, cada acto lo fusionó la persona que tenía que aprobarlo.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>not_admitted</code></td>
+<td>El motor no admite el expediente. <code>rejection</code> da el motivo.</td>
+</tr>
+<tr>
 <td>2</td>
 <td><code>unavailable</code></td>
-<td>Existe la entrada de configuración o no se ha podido comprobar su ausencia.</td>
+<td>Existe la configuración o el expediente y no se ha podido leer, o el expediente fija otra versión del motor. En ese caso, <code>engine_version</code> la da.</td>
 </tr>
 <tr>
 <td>2</td>
@@ -41,11 +62,15 @@
 </tr>
 </tbody>
 </table>
-<p>El formato JSON es <code>1.0</code>. El protocolo experimental es <code>0</code>. El paquete base es <code>froga/base</code>, versión <code>0.1.0-dev</code>.
-La orden no devuelve los códigos 1, 3, 4 ni 5.</p>
+<p>El formato JSON es <code>1.1</code>. El protocolo experimental es <code>1</code>. El paquete base es <code>froga/base</code>, versión <code>0.2.0-dev</code>.</p>
+<p><code>control_plane</code> sólo es verdadero si <code>froga.yaml</code> tiene la línea <code>control_plane: true</code>, y falso si nada en él menciona <code>control_plane</code>. Escrito de otra forma, da <code>configuration_not_read</code>. <code>approvals</code> da cada fusión de un acto: la petición, el commit fusionado, la cuenta y la persona que el expediente liga a esa cuenta. <code>attested</code> siempre es falso, porque una fusión en GitHub no lleva atestación sellada.</p>
+<p><code>packages</code> da los paquetes activos con su versión. El paquete base siempre está activo. Otro paquete está activo cuando la persona que tenía que aprobar su activación la fusionó, y los registros de fusión de ese acto y del primero están en el expediente. También vale con <code>control_plane: true</code>, porque esta versión todavía no exige aprobaciones atestadas. Si no se admite el expediente, sólo está activo el paquete base.</p>
+<p><code>--catalog</code> añade <code>catalog</code>, que dice qué declaran juntos los paquetes activos: los tipos con sus campos, y las exigencias. Un campo es opcional, <code>optional</code>, si ningún paquete activo lo pide. <code>activations</code> da los demás paquetes de este ejecutable, activos o no. <code>needs</code> dice qué hecho debe tener la descripción del producto aprobada antes de la activación. froga aún no lo comprueba. <code>not_loaded</code> enumera los paquetes de este ejecutable que el motor no carga, con el <code>defect</code> de cada uno. froga sólo admite un acto si lleva los campos que un paquete activo pide siempre. Aún no comprueba una exigencia que sólo se aplica con una condición.</p>
+<p><code>product_description</code> da la última descripción aprobada: su acto y sus datos, <code>facts</code>. Un dato está reunido, <code>gathered</code>, con su valor en <code>value</code>, o no reunido, <code>not_gathered</code>. No aparece si no hay ninguna descripción aprobada.</p>
+<p>La orden no devuelve los códigos 3, 4 ni 5.</p>
 <!-- api -->
-<h2>Paquete base y salida</h2>
-<p>La <a href="../../../packages/base.json">definición de ejemplo</a> tiene licencia EUPL-1.2. Contiene seis campos obligatorios y no admite campos adicionales, anclas ni mapas de cobertura.</p>
+<h2 id="paquete-base-y-salida">Paquete base y salida</h2>
+<p>La <a href="../../../packages/base.json">definición de ejemplo</a> tiene licencia EUPL-1.2. Contiene ocho campos obligatorios y no admite campos adicionales, anclas ni mapas de cobertura.</p>
 <table>
 <thead>
 <tr>
@@ -78,11 +103,173 @@ La orden no devuelve los códigos 1, 3, 4 ni 5.</p>
 <td><code>requires</code></td>
 <td>Lista no vacía, sin duplicados, de <code>acts</code>, <code>signatures</code> o <code>raci</code>. Esta última exige <code>initial_raci</code>.</td>
 </tr>
+<tr>
+<td><code>types</code></td>
+<td>Los tipos de acto que tiene todo sistema: la asignación de letras, la activación de un paquete y la descripción del producto</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td>Los campos que tiene toda descripción del producto: si el producto contiene un sistema de IA. <code>required</code> dice que el campo no puede faltar</td>
+</tr>
 </tbody>
 </table>
-<p>La compilación verifica la firma SSH de los bytes del archivo con la identidad <code>froga-package</code> y el espacio de nombres <code>froga-base-v1</code>. El archivo de confianza de OpenSSH debe autorizar esa identidad con la clave del flujo de publicación. La consulta usa el paquete integrado.</p>
-<p><a href="../../../schemas/status-1.0.json">Esquema de las respuestas JSON</a></p>
-<h2>Instalación de la alfa</h2>
+<p>La compilación verifica la firma SSH de los bytes del archivo con la identidad <code>froga-package</code> y el espacio de nombres <code>froga-base-v1</code>. El archivo de confianza de OpenSSH debe autorizar esa identidad con la clave del flujo de publicación. Todos los paquetes se verifican igual. Un solo archivo lleva la firma de cada paquete de <code>packages/</code>, una detrás de otra y en el orden de los nombres de archivo. La consulta usa los paquetes integrados.</p>
+<p><a href="../../../schemas/status-1.1.json">Esquema de las respuestas JSON</a></p>
+<h2 id="paquete-de-orientación-de-froga">Paquete de orientación de froga</h2>
+<p>El paquete de orientación de froga, <code>froga/guidance</code>, contiene lo que froga recomienda. Esta edición trata de la descripción del producto. No está activo hasta que alguien lo activa. No necesita licencia de uso, aprobación atestada ni una descripción del producto anterior.</p>
+<table>
+<thead>
+<tr>
+<th>Campo de la descripción del producto</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>froga/guidance:intended_purpose</code></td>
+<td>Se pide. Para qué está hecho el producto.</td>
+</tr>
+<tr>
+<td><code>froga/guidance:foreseeable_misuses</code></td>
+<td>Se pide. Usos para los que no está hecho y que cabe esperar de la gente.</td>
+</tr>
+<tr>
+<td><code>froga/guidance:intended_input</code></td>
+<td>Opcional. Los datos que recibe el producto.</td>
+</tr>
+<tr>
+<td><code>froga/guidance:intended_user</code></td>
+<td>Opcional. Quién usa el producto.</td>
+</tr>
+<tr>
+<td><code>froga/guidance:population</code></td>
+<td>Opcional. Las personas a las que afecta el producto.</td>
+</tr>
+</tbody>
+</table>
+<p>También pide cada hecho que lee una condición de un paquete activo. Todas sus exigencias son orientación de froga. Este paquete no las convierte en obligaciones legales. Una ley que se aplique a tu producto puede exigir la misma información. Cada una da su origen, <code>origin</code>, su motivo, <code>reason</code>, y su cita, <code>citation</code>, en <a href="../../../packages/guidance.json">el paquete</a>. Rodrigo Cilla Ugarte hace la revisión experta y la firma. froga no publica el paquete sin esa firma, ni si el paquete cambia después.</p>
+<h2 id="otros-paquetes">Otros paquetes</h2>
+<p>Un paquete añade tipos, campos y exigencias sin cambiar el programa. Esta versión lleva el paquete base y el paquete de orientación de froga. Los <a href="https://github.com/Venturalitica/froga/tree/v0.5.0-alpha.3/tests/packages">paquetes de ensayo</a> enseñan el resto del formato, y sólo los usan las pruebas.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>version</code>, <code>license</code>, <code>requires_usage_license</code>, <code>requires_attested_approval</code></td>
+<td>Como en el paquete base. Cualquier licencia. froga carga y juzga un paquete que exige una licencia de uso aunque falte esa licencia. <code>requires_attested_approval</code> tiene que ser falso, porque esta versión no puede comprobarlo.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>guidance</code>, de orientación, o <code>standard</code>, de norma</td>
+</tr>
+<tr>
+<td><code>depends_on</code></td>
+<td>Los paquetes en los que se apoya, además del paquete base</td>
+</tr>
+<tr>
+<td><code>types</code></td>
+<td>Cada uno con su <code>id</code> y su <code>class</code>: <code>act</code> o <code>node</code></td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td>Cada uno con su <code>id</code>, el <code>type</code> al que añade el campo y su forma, <code>shape</code>: <code>text</code>, un texto, <code>boolean</code>, verdadero o falso, o <code>items</code>, una lista de entradas con un nombre cada una</td>
+</tr>
+<tr>
+<td><code>requirement_rules</code></td>
+<td>Cada una con <code>id</code>, <code>type</code>, <code>field</code>, <code>legal_force</code> y <code>citation</code>. Si es de orientación, también <code>origin</code> y <code>reason</code>. En vez de <code>field</code>, <code>fields</code> con el valor <code>condition_facts</code> pide cada hecho que lee una condición de un paquete activo.</td>
+</tr>
+<tr>
+<td><code>applicability</code></td>
+<td>Obligatorio en una norma: el hecho que hace aplicable el paquete a un producto, escrito como una <code>condition</code></td>
+</tr>
+<tr>
+<td><code>condition</code></td>
+<td>Opcional en una exigencia: el hecho, <code>fact</code>, que es un campo de la descripción del producto, y el valor que tiene que tener, <code>equals</code>: un texto, verdadero o falso</td>
+</tr>
+</tbody>
+</table>
+<p>Todo nombre que declara un paquete empieza por su identificador y dos puntos, por ejemplo <code>froga/base:product_description</code>. El orden de los paquetes es fijo: cada vez, el siguiente es el primero por identificador que ya tiene sus dependencias en la lista.</p>
+<p>Una activación es un acto de tipo <code>froga/base:package_activation</code> con el <code>package</code> y su <code>version</code>. La propone <a href="../propose/reference.html"><code>froga propose</code></a>. Sólo cuenta para los actos posteriores, según el orden de sus identificadores.</p>
+<p>El motor no carga un paquete con uno de estos defectos:</p>
+<table>
+<thead>
+<tr>
+<th><code>defect</code></th>
+<th>Qué falla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>form_not_known</code></td>
+<td>Lleva un dato, un valor de <code>kind</code> o de <code>class</code>, o un mapa de cobertura que este motor no sabe leer. O pide algo que este motor no puede comprobar: una aprobación atestada o el <code>requires</code> del paquete base.</td>
+</tr>
+<tr>
+<td><code>dependency_not_loaded</code></td>
+<td>Un paquete del que depende falta o no se carga, o dos paquetes dependen uno del otro.</td>
+</tr>
+<tr>
+<td><code>type_without_prefix</code></td>
+<td>Un tipo no empieza por el identificador del paquete.</td>
+</tr>
+<tr>
+<td><code>field_without_prefix</code></td>
+<td>Un campo no empieza por el identificador del paquete.</td>
+</tr>
+<tr>
+<td><code>rule_without_prefix</code></td>
+<td>Una exigencia no empieza por el identificador del paquete.</td>
+</tr>
+<tr>
+<td><code>repeated_definition</code></td>
+<td>Declara dos veces el mismo tipo, campo o exigencia.</td>
+</tr>
+<tr>
+<td><code>type_not_in_dependencies</code></td>
+<td>Añade un campo a un tipo que no es suyo, del paquete base ni de un paquete de su <code>depends_on</code>.</td>
+</tr>
+<tr>
+<td><code>rule_field_not_known</code></td>
+<td>Una exigencia pide un campo que el tipo no tiene.</td>
+</tr>
+<tr>
+<td><code>guidance_with_covers_map</code></td>
+<td>Es de orientación y trae un mapa de cobertura.</td>
+</tr>
+<tr>
+<td><code>rule_without_origin</code></td>
+<td>Una exigencia no dice de dónde sale. En una norma sólo se aplica si <code>origin</code> está presente.</td>
+</tr>
+<tr>
+<td><code>rule_without_reason</code></td>
+<td>Una exigencia no dice por qué. En una norma sólo se aplica si <code>reason</code> está presente.</td>
+</tr>
+<tr>
+<td><code>rule_without_legal_force</code></td>
+<td>Una exigencia no dice si es obligatoria (<code>mandatory</code>) u orientación (<code>guidance</code>).</td>
+</tr>
+<tr>
+<td><code>rule_without_citation</code></td>
+<td>Una exigencia no cita lo que le da esa fuerza legal.</td>
+</tr>
+<tr>
+<td><code>condition_not_known</code></td>
+<td>Una condición usa un operador distinto de <code>equals</code>, o su valor no es un texto, verdadero o falso. O su hecho no es un campo de la descripción del producto que venga de este paquete o de uno de su <code>depends_on</code>, o el valor no tiene la forma de ese campo.</td>
+</tr>
+<tr>
+<td><code>applicability_not_known</code></td>
+<td><code>applicability</code> tiene uno de los defectos de una condición.</td>
+</tr>
+<tr>
+<td><code>applicability_not_declared</code></td>
+<td>Es una norma y no dice qué hecho la hace aplicable.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="instalación-de-la-alfa">Instalación de la alfa</h2>
 <table>
 <thead>
 <tr>
@@ -93,7 +280,7 @@ La orden no devuelve los códigos 1, 3, 4 ni 5.</p>
 <tbody>
 <tr>
 <td>Ejecutable</td>
-<td><code>0.5.0a2</code></td>
+<td><code>0.5.0a3</code></td>
 </tr>
 <tr>
 <td>Sistema</td>
@@ -105,20 +292,22 @@ La orden no devuelve los códigos 1, 3, 4 ni 5.</p>
 </tr>
 <tr>
 <td>Pruebas desde fuentes</td>
-<td>Rust 1.95.0, Git, OpenSSH y jsonschema 4.x</td>
+<td>Rust 1.95.0, un compilador de C, Git, OpenSSH, OpenSSL y jsonschema 4.x. Cargo descarga las dependencias la primera vez</td>
 </tr>
 </tbody>
 </table>
 <p>El wheel contiene el ejecutable. El ZIP contiene fuentes, instrucciones, matriz de requisitos y resultados. SHA256SUMS identifica ambos archivos. La versión de la orden y la del paquete base son independientes.</p>
-<h2>Contrato comprobado</h2>
+<h2 id="contrato-de-esta-versión">Contrato de esta versión</h2>
 <ul>
-<li>CLI · <code>0.5.0a2</code></li>
-<li>JSON · <code>1.0</code></li>
-<li>Protocolo · <code>0</code></li>
+<li>CLI · <code>0.5.0a3</code></li>
+<li>JSON · <code>1.1</code></li>
+<li>Protocolo · <code>1</code></li>
 <li>ID · <code>froga/base</code></li>
-<li>Versión · <code>0.1.0-dev</code></li>
+<li>Versión · <code>0.2.0-dev</code></li>
+<li>Otro paquete · <code>froga/guidance</code> · <code>0.1.0-dev</code></li>
 </ul>
-<p>C-1274 · C-1275 · C-1292 · C-1383 · C-1407 · C-1427 · C-332 · C-493 · C-540 · C-541 · C-647 · C-779</p>
+<p>El paquete de validación da el resultado de cada requisito en <code>matrix.csv</code>. No todos están completos.</p>
+<p>C-1088 · C-1089 · C-1094 · C-1096 · C-1098 · C-1099 · C-1265 · C-1267 · C-1274 · C-1275 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1292 · C-1299 · C-1310 · C-1332 · C-1383 · C-1393 · C-1399 · C-1400 · C-1407 · C-1408 · C-1409 · C-1410 · C-1422 · C-1424 · C-1425 · C-1427 · C-1429 · C-1438 · C-1449 · C-1457 · C-1458 · C-1459 · C-191 · C-23 · C-277 · C-278 · C-282 · C-301 · C-332 · C-359 · C-493 · C-517 · C-518 · C-540 · C-541 · C-552 · C-569 · C-6 · C-647 · C-718 · C-72 · C-779</p>
 <hr/>
 <p><a href="tutorial.html">Primeros pasos</a> · <a href="how-to.html">Retirar froga</a> · <a href="explanation.html">Qué es froga y cómo se aprueba una versión</a> · <a href="../../en/status/reference.html">English</a></p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>

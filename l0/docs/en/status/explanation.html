@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>What froga is and how a release is approved · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
 <body class="template-page"><a class="skip" href="#main">Skip to content</a>
@@ -6,31 +7,35 @@
 <nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/status/explanation.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>What froga is and how a release is approved</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/status/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/status/reference.html">Reference</a><a aria-current="page" href="../../../../l0/docs/en/status/explanation.html">Explanation</a></nav><article class="prose"><p>froga is a quality assurance tool for teams developing regulated products that use high-risk artificial intelligence.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>What froga is and how a release is approved</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/status/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/status/reference.html">Reference</a><a aria-current="page" href="../../../../l0/docs/en/status/explanation.html">Explanation</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>froga is a quality assurance tool for teams developing regulated products that use high-risk artificial intelligence.</p>
 <p>It is designed to guide teams from identifying risks to approving each release. At each step, froga shows which requirements apply, which tests are missing and who needs to decide. It blocks the next step if a required test or approval is missing.</p>
-<h2>Who decides and what the evidence record contains</h2>
-<p>The people responsible sign their decisions in Git. The <strong>evidence record</strong> for each release links those decisions to risks, requirements and tests. Anyone who receives the record can verify it without installing froga.</p>
-<p>The alpha only shows what is missing from the project setup. The example below illustrates the planned workflow for the full product.</p>
-<h2>From risk to test</h2>
+<h2 id="who-decides-and-what-the-dossier-contains">Who decides and what the dossier contains</h2>
+<p>The aim is for the people responsible to sign their decisions in Git, and for the <strong>dossier</strong> of each release to link them to risks, requirements and tests. Anyone who receives the dossier will be able to verify it without installing froga.</p>
+<p>The alpha proposes who answers for what, the packages to use and the product description, and shows whether the dossier is admitted. The example below illustrates the planned process for the full product.</p>
+<h2 id="from-risk-to-test">From risk to test</h2>
 <p>Imagine an application that sends an alert when a reading reaches a threshold. If the threshold is too high, an important alert could arrive too late. The team decides that the application must send an alert at 80 units or above, including exactly 80.</p>
 <p>To justify that decision, the team needs to find three things for the same release.</p>
 <ul>
 <li>The risk of a late alert and the reason for choosing the threshold.</li>
-<li>The requirement to alert at 80 or above and the results of tests at 79, 80 and 81.</li>
+<li>The requirement to alert at 80 or above and the outcomes of tests at 79, 80 and 81.</li>
 <li>Who proposed the change and who approved it.</li>
 </ul>
-<p>If the threshold changes later, the previous release should retain its own rationale and results.</p>
-<h2>What the first command shows</h2>
+<p>If the threshold changes later, the previous release should retain its own reasons and outcomes.</p>
+<h2 id="what-the-first-command-shows">What the first command shows</h2>
 <p>Run <code>froga status</code> in an unconfigured directory and you will see <code>froga/base</code>. This <strong>base package</strong> contains the shared rules for recording decisions, signing them and assigning responsibilities. It does not select any legislation.</p>
 <p>The <code>missing</code> field lists two outstanding items. The <code>froga.yaml</code> file identifies the product configuration. The initial assignment of responsibilities, <code>initial_raci</code>, specifies who prepares each decision, who approves it, who is consulted and who is informed. In the example, this distinguishes the person proposing the threshold from the person authorising the change.</p>
-<p>Exit code 0 means the command could describe the starting state. The alert example illustrates the workflow in the <a href="https://github.com/Venturalitica/froga/issues/1">roadmap</a>. This preview cannot yet record or approve those decisions.</p>
-<p>The definition license, the need for a usage license and the need for attested approval are separate declarations. False is an explicit value. A missing declaration stops the build.</p>
-<h2>What the installation proves</h2>
+<p>Exit code 0 means the command could describe the starting state. The alert example illustrates the workflow in the <a href="https://github.com/Venturalitica/froga/issues/1">roadmap</a>. This version cannot yet record the threshold, its risk or its tests.</p>
+<p>The definition licence, the need for a usage licence and the need for attested approval are separate declarations. False is an explicit value. A missing declaration stops the compilation.</p>
+<h2 id="why-requirement-rules-come-in-packages">Why requirement rules come in packages</h2>
+<p>Not every product has to meet the same requirement rules. froga keeps them out of the program, in packages. Adding a guidance document or a standard does not change the engine, and each requirement rule says where it comes from.</p>
+<p>A package counts only after an activation, which is an act that somebody proposes and somebody else can review. froga does not activate anything by itself, and it says no if the package is not well formed. That way, nobody finds out later that half of a guidance document was ignored.</p>
+<p>Each requirement rule declares its legal force. A recommendation from froga is guidance, and it must not look like a legal obligation. Without control plane, the merge on GitHub and its merge record are enough to activate a package, and <code>froga status</code> shows that this approval is not attested.</p>
+<h2 id="what-the-installation-proves">What the installation proves</h2>
 <p>TestPyPI is a rehearsal index. PyPI is the channel for installing a published version. Both are public. The same wheel goes through TestPyPI first and then PyPI.</p>
-<p>Validating the froga files lets you repeat tests of the tool. Verifying a product’s evidence record is a separate task that this version cannot perform yet.</p>
+<p>Validating the froga files lets you repeat tests of the tool. Verifying a product’s dossier is a separate task that this version cannot perform yet.</p>
 <hr/>
 <p><a href="tutorial.html">Get started</a> · <a href="how-to.html">Remove froga</a> · <a href="reference.html">Command reference</a> · <a href="../../es/status/explanation.html">Español</a></p>
-<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407</p></article></div></div></main>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1457</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

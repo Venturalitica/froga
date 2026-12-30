@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Describe el producto y proponlo · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/propose/tutorial.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Describe el producto y proponlo</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a aria-current="page" href="../../../../l0/docs/es/propose/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/propose/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/propose/reference.html">Referencia</a><a href="../../../../l0/docs/es/propose/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a></nav><article class="prose"><p>En este tutorial vas a decir para qué sirve un producto y qué usos indebidos esperas. froga comprueba que no falta nada y abre la petición de fusión que otra persona revisará. El producto del ejemplo es un quiosco que orienta a quien visita un museo.</p>
+<p>Parte del repositorio del <a href="../record/tutorial.html">tutorial anterior</a>, cuando <code>froga status</code> dice <code>recorded</code>. También necesitas un token como el del <a href="../init/tutorial.html">primer acto</a>, en <code>GITHUB_TOKEN</code>. Esta vez su cuenta tiene que ser de una persona con la <code>R</code>: <code>Luis</code> en el ejemplo. Esta versión funciona con GitHub, y no con otras forjas. Esa cuenta necesita permiso de escritura en el repositorio.</p>
+<p>Si el repositorio es de una organización de GitHub, <code>Luis</code> tiene que ser miembro, y puede que la organización tenga que aprobar el token. Si es de la cuenta personal de otra persona, GitHub no acepta un token de permisos detallados: crea uno clásico con el permiso <code>repo</code>.</p>
+<h2 id="1-propón-activar-el-paquete-de-orientación-de-froga">1. Propón activar el paquete de orientación de froga</h2>
+<p>El paquete de orientación de froga dice qué lleva una buena descripción. Guarda este fichero como <code>act.json</code> fuera del repositorio, o no lo incluyas en ningún commit:</p>
+<pre><code class="language-json">{
+  "type": "froga/base:package_activation",
+  "package": "froga/guidance",
+  "version": "0.1.0-dev"
+}
+</code></pre>
+<p>Ejecuta la orden en la rama principal actualizada:</p>
+<pre><code class="language-console">$ froga propose act.json
+{"act":"019b5c8a-1f20-7001-a46c-7d1e90b3f258","branch":"froga/act/019b5c8a-1f20-7001-a46c-7d1e90b3f258","format_version":"1.1","packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.2.0-dev"}],"protocol_version":1,"pull_request":"https://github.com/acme/kiosk/pull/9","revision":"b2","state":"proposed"}
+</code></pre>
+<p>Si has guardado el fichero fuera del repositorio, escribe su ruta en lugar de <code>act.json</code>.</p>
+<p>Pide a la persona con la <code>A</code>, <code>Ana</code> en el ejemplo, que abra la dirección de <code>pull_request</code> y la fusione. El flujo añade el registro de fusión en unos minutos. Después actualiza tu copia con <code>git pull</code>.</p>
+<h2 id="2-describe-el-producto">2. Describe el producto</h2>
+<p>Cambia el contenido de <code>act.json</code> por la descripción:</p>
+<pre><code class="language-json">{
+  "type": "froga/base:product_description",
+  "froga/base:contains_ai_system": true,
+  "froga/guidance:intended_purpose": "Show visitors the way in a museum.",
+  "froga/guidance:foreseeable_misuses": [
+    {
+      "id": "emergency_exit",
+      "text": "A visitor follows it to leave the building in an emergency."
+    },
+    {
+      "id": "step_free_route",
+      "text": "Somebody trusts it to find a route without steps."
+    }
+  ]
+}
+</code></pre>
+<p>Da a cada uso indebido un nombre corto en <code>id</code>. Los riesgos que escribas más adelante podrán señalarlo.</p>
+<h2 id="3-propón-la-descripción">3. Propón la descripción</h2>
+<pre><code class="language-console">$ froga propose act.json
+{"act":"019b5d02-6b80-7001-8c97-2ea4f05d613b","branch":"froga/act/019b5d02-6b80-7001-8c97-2ea4f05d613b","format_version":"1.1","packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.2.0-dev"},{"id":"froga/guidance","requires":[],"version":"0.1.0-dev"}],"protocol_version":1,"pull_request":"https://github.com/acme/kiosk/pull/11","revision":"d2","state":"proposed"}
+</code></pre>
+<p>Si falta algo, froga dice <code>rejected</code>, nombra cada campo y no escribe nada en GitHub.</p>
+<p><code>revision</code> es el commit que lleva tu descripción. Abre la dirección de <code>pull_request</code>: su texto enseña lo que has escrito. La ha abierto tu cuenta.</p>
+<h2 id="4-mira-la-descripción-aprobada">4. Mira la descripción aprobada</h2>
+<p>Pide a la persona con la <code>A</code> que la fusione, espera al registro de fusión y ejecuta <code>git pull</code>. Después:</p>
+<pre><code class="language-console">$ froga status
+{"approvals":[{"account":{"id":11,"login":"ana-gh"},"act":"019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16","attested":false,"merged_head":"f7","person":"019b5c1e-7a40-7002-8e51-c4d7903ab2f8","request":"7"},{"account":{"id":11,"login":"ana-gh"},"act":"019b5c8a-1f20-7001-a46c-7d1e90b3f258","attested":false,"merged_head":"b2","person":"019b5c1e-7a40-7002-8e51-c4d7903ab2f8","request":"9"},{"account":{"id":11,"login":"ana-gh"},"act":"019b5d02-6b80-7001-8c97-2ea4f05d613b","attested":false,"merged_head":"d2","person":"019b5c1e-7a40-7002-8e51-c4d7903ab2f8","request":"11"}],"awaiting":[],"control_plane":false,"format_version":"1.1","missing":[],"packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.2.0-dev"},{"id":"froga/guidance","requires":[],"version":"0.1.0-dev"}],"product_description":{"act":"019b5d02-6b80-7001-8c97-2ea4f05d613b","facts":[{"id":"froga/base:contains_ai_system","state":"gathered","value":true},{"id":"froga/guidance:intended_purpose","state":"gathered","value":"Show visitors the way in a museum."},{"id":"froga/guidance:foreseeable_misuses","state":"gathered","value":[{"id":"emergency_exit","text":"A visitor follows it to leave the building in an emergency."},{"id":"step_free_route","text":"Somebody trusts it to find a route without steps."}]},{"id":"froga/guidance:intended_input","state":"not_gathered"},{"id":"froga/guidance:intended_user","state":"not_gathered"},{"id":"froga/guidance:population","state":"not_gathered"}]},"protocol_version":1,"state":"recorded","system":"kiosk"}
+</code></pre>
+<p><code>product_description</code> da la descripción aprobada. <code>not_gathered</code> marca los datos que nadie ha dado: la entrada, el usuario y la población son opcionales.</p>
+<hr/>
+<p><a href="how-to.html">Corregir o repetir una propuesta</a> · <a href="reference.html">Referencia de froga propose</a> · <a href="explanation.html">Por qué se describe primero el producto</a> · <a href="../../en/propose/tutorial.html">English</a></p>
+<p>C-277 · C-517 · C-541 · C-779 · C-1094 · C-1096 · C-1098 · C-1099 · C-1267 · C-1408 · C-1409 · C-1410 · C-1424 · C-1425 · C-1427 · C-1429</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

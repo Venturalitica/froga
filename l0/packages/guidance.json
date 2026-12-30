@@ -1,0 +1,64 @@
+{
+  "id": "froga/guidance",
+  "version": "0.1.0-dev",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "froga/guidance:intended_purpose",
+      "shape": "text"
+    },
+    {
+      "type": "froga/base:product_description",
+      "id": "froga/guidance:foreseeable_misuses",
+      "shape": "items"
+    },
+    {
+      "type": "froga/base:product_description",
+      "id": "froga/guidance:intended_input",
+      "shape": "text"
+    },
+    {
+      "type": "froga/base:product_description",
+      "id": "froga/guidance:intended_user",
+      "shape": "text"
+    },
+    {
+      "type": "froga/base:product_description",
+      "id": "froga/guidance:population",
+      "shape": "text"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "froga/guidance:state_the_intended_purpose",
+      "type": "froga/base:product_description",
+      "field": "froga/guidance:intended_purpose",
+      "origin": "froga",
+      "reason": "Risks, requirements and tests are judged against the use that the product is made for. Without it, nobody can tell whether a result is good enough.",
+      "legal_force": "guidance",
+      "citation": "Recommendation from froga. This package does not make it an obligation. Regulation (EU) 2024/1689, Article 3(12), defines the intended purpose of an AI system."
+    },
+    {
+      "id": "froga/guidance:state_the_foreseeable_misuses",
+      "type": "froga/base:product_description",
+      "field": "froga/guidance:foreseeable_misuses",
+      "origin": "froga",
+      "reason": "People also use a product in ways that it is not made for. Naming those uses early lets the risk analysis cover them.",
+      "legal_force": "guidance",
+      "citation": "Recommendation from froga. This package does not make it an obligation. Regulation (EU) 2024/1689, Article 3(13), defines reasonably foreseeable misuse."
+    },
+    {
+      "id": "froga/guidance:state_the_applicability_facts",
+      "type": "froga/base:product_description",
+      "fields": "condition_facts",
+      "origin": "froga",
+      "reason": "Some requirement rules apply only to certain products. Without the fact that decides it, froga cannot say whether the rule applies.",
+      "legal_force": "guidance",
+      "citation": "Recommendation from froga. This package does not make it an obligation. froga needs these facts to choose the requirement rules."
+    }
+  ]
+}

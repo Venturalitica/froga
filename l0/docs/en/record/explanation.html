@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>What a merge proves, and what it does not · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/record/explanation.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>What a merge proves, and what it does not</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/record/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/record/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/record/reference.html">Reference</a><a aria-current="page" href="../../../../l0/docs/en/record/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>In froga a person approves an act by merging its pull request. GitHub knows who did it, but the files of the repository do not. If the repository moved to another server, that answer would be lost. <code>froga record</code> writes it down next to the act.</p>
+<h2 id="why-a-program-writes-it">Why a program writes it</h2>
+<p>Nobody should have to remember it, and nobody should write their own approval by hand. The workflow asks GitHub who merged, and does not trust the message that started it. It also checks that the pull request added that act, so a branch with a borrowed name does not approve anything.</p>
+<h2 id="why-the-approval-says-it-is-not-attested">Why the approval says it is not attested</h2>
+<p>A merge shows that someone used an account. It does not show that its owner was there: a session can be left open, and a program can hold a token. An approval attestation adds a fresh check of the person at the moment of approval. The control plane, a separate service, will add it. Without it, froga works in the same way and says <code>attested: false</code>, so that nobody takes one approval for the other.</p>
+<h2 id="who-can-approve">Who can approve</h2>
+<p>No letters exist before the first act, so the organisation owner approves it. After that, the person with the <code>A</code> does. If someone else merges, froga writes that down too, and <code>froga status</code> does not admit the dossier. Hiding the mistake would be worse than showing it.</p>
+<h2 id="what-this-version-does-not-do">What this version does not do</h2>
+<ul>
+<li>Someone who can change the default branch without an act could edit any file under <code>.froga</code>: a merge record, the letters, the accounts or the owner. The files are not signed or chained, and <code>froga status</code> judges what it finds. Protect that branch.</li>
+<li>It does not separate accounts of people from accounts that a program uses.</li>
+<li>It does not check that whoever proposed and whoever merged are different people, or which protections GitHub required.</li>
+<li>It does not support a change of letters after the initial assignment.</li>
+<li>If <code>froga.yaml</code> declares the control plane, <code>froga status</code> says so, and does not require approval attestations yet.</li>
+</ul>
+<hr/>
+<p><a href="tutorial.html">Record who merges</a> · <a href="how-to.html">Complete or correct a merge record</a> · <a href="reference.html">froga record reference</a> · <a href="../../es/record/explanation.html">Español</a></p>
+<p>C-6 · C-278 · C-1422</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

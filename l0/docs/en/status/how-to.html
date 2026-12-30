@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Remove froga without changing your project · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
 <body class="template-page"><a class="skip" href="#main">Skip to content</a>
@@ -6,23 +7,57 @@
 <nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/status/how-to.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Remove froga without changing your project</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/status/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/en/status/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/status/reference.html">Reference</a><a href="../../../../l0/docs/en/status/explanation.html">Explanation</a></nav><article class="prose"><p>In the same shell as the <a href="tutorial.html">tutorial</a>, confirm that the tool directory still points to your temporary installation. If you closed that shell, avoid removing another copy of froga.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Remove froga without changing your project</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/status/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/en/status/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/status/reference.html">Reference</a><a href="../../../../l0/docs/en/status/explanation.html">Explanation</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>In the same shell as the <a href="tutorial.html">tutorial</a>, confirm that the tool directory still points to your temporary installation. If you closed that shell, avoid removing another copy of froga.</p>
 <pre><code class="language-sh">test -n "$UV_TOOL_DIR" &amp;&amp; test -n "$UV_TOOL_BIN_DIR" &amp;&amp;
 uv --offline tool uninstall froga
 </code></pre>
-<p>Close the shell to restore your usual paths. This command only removes the tool. The <a href="explanation.html">evidence record for each release</a> belongs in the product’s Git repository. The repository and downloaded files remain intact.</p>
-<h2>If verification fails</h2>
-<p>Check that the wheel, ZIP and SHA256SUMS belong to the same version. If a hash differs, keep the files for investigation and do not run the binary.</p>
-<h2>Detect an unconfigured directory</h2>
+<p>Close the shell to restore your usual paths. This command only removes the tool. The <a href="explanation.html">dossier for each release</a> belongs in the product’s Git repository. The repository and downloaded files remain intact.</p>
+<h2 id="if-verification-fails">If verification fails</h2>
+<p>Check that the wheel, ZIP and SHA256SUMS belong to the same version. If a digest differs, keep the files for investigation and do not run the binary.</p>
+<h2 id="detect-an-unconfigured-directory">Detect an unconfigured directory</h2>
 <p>Run <code>froga status</code> inside the directory in CI. With froga and jq on the PATH, this check only succeeds for the expected result.</p>
 <pre><code class="language-sh">result=$(froga status) || exit 2
-printf '%s\n' "$result" | jq -e '.format_version == "1.0" and .state == "unconfigured"'
+printf '%s\n' "$result" | jq -e '.format_version == "1.1" and .state == "unconfigured"'
 </code></pre>
-<p>If the result says <code>configuration_not_read</code>, keep the file and check its location. This preview cannot interpret the file. Do not remove it to get exit code 0.</p>
+<p>If the result says <code>configuration_not_read</code>, keep the file and check its location. The file must be readable text with a line that starts with <code>system:</code>. Write the name in double quotes if it has a colon or a number sign. If it mentions <code>control_plane</code>, that line must be exactly <code>control_plane: true</code> or <code>control_plane: false</code>, and appear once. The files in <code>.froga</code> must be readable JSON, and neither the files nor their folders can be links. Do not remove them to get exit code 0.</p>
+<h2 id="froga-does-not-admit-a-package">froga does not admit a package</h2>
+<p>The <code>rejection</code> names the act, and the package or the type.</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package_not_carried</code></td>
+<td>This executable does not contain that package in that version. Check both, or use the version of froga that contains it.</td>
+</tr>
+<tr>
+<td><code>package_not_loaded</code></td>
+<td>The package has a defect. Look up <code>defect</code> in the <a href="reference.html">reference</a> and tell whoever publishes the package.</td>
+</tr>
+<tr>
+<td><code>dependency_not_active</code></td>
+<td>If an earlier act already activates each package that it depends on and is merged, a merge record is missing: of that act or of the first one. <a href="../record/how-to.html">Complete it</a> and propose nothing again. Otherwise, activate first the packages that it depends on. Wait until their merge records are in the default branch. Then propose this activation again as a new act, because an activation only counts the earlier ones. If it is already merged, undo it first.</td>
+</tr>
+<tr>
+<td><code>act_content_not_valid</code></td>
+<td>The act lacks a field, or has one that is not valid or not known. <code>defects</code> names each one, and <a href="../propose/how-to.html">the guide to correct a proposal</a> says what to do. If a field is not known and the activation of its package is merged, a merge record is missing: <a href="../record/how-to.html">complete it</a> and propose nothing again. Otherwise, if the act is merged, undo it and propose it again.</td>
+</tr>
+<tr>
+<td><code>act_type_not_active</code></td>
+<td>No active package declares acts of that type. If an earlier act already activates its package and is merged, a merge record is missing: of that act or of the first one. <a href="../record/how-to.html">Complete it</a> and propose nothing again. Otherwise, activate its package first and propose the act again, or correct the <code>type</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>To undo an activation that is already merged, follow <a href="../record/how-to.html">the steps to undo an act</a>. Undo first the later acts that use that package, starting with the last one.</p>
+<h2 id="if-a-signature-is-not-valid">If a signature is not valid</h2>
 <p>If package verification fails, check that the signature covers the exact file and that your trusted list authorizes the signer. Never trust a key just because it came with an unverified package.</p>
 <hr/>
 <p><a href="tutorial.html">Get started</a> · <a href="reference.html">Command reference</a> · <a href="explanation.html">What froga is and how a release is approved</a> · <a href="../../es/status/how-to.html">Español</a></p>
-<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407</p></article></div></div></main>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1457</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Retira froga sin cambiar tu proyecto · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
 <body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
@@ -6,23 +7,57 @@
 <nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/status/how-to.html" lang="en">EN</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / L-0</div></div><section class="template-wrap template-reading-hero"><h1>Retira froga sin cambiar tu proyecto</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a></nav><article class="prose"><p>En la misma terminal del <a href="tutorial.html">tutorial</a>, confirma que la ruta de herramientas sigue apuntando a la instalación temporal. Si cerraste la sesión, no desinstales una copia distinta de froga.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Retira froga sin cambiar tu proyecto</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>En la misma terminal del <a href="tutorial.html">tutorial</a>, confirma que la ruta de herramientas sigue apuntando a la instalación temporal. Si cerraste la sesión, no desinstales una copia distinta de froga.</p>
 <pre><code class="language-sh">test -n "$UV_TOOL_DIR" &amp;&amp; test -n "$UV_TOOL_BIN_DIR" &amp;&amp;
 uv --offline tool uninstall froga
 </code></pre>
 <p>Cierra la terminal para recuperar las rutas habituales. Esta orden solo retira la herramienta. El <a href="explanation.html">expediente de cada versión</a> se guarda en el repositorio Git del producto. Tanto el repositorio como las descargas se conservan.</p>
-<h2>Si la verificación falla</h2>
+<h2 id="si-la-verificación-falla">Si la verificación falla</h2>
 <p>Comprueba que el wheel, el ZIP y SHA256SUMS proceden de la misma versión. Si una huella difiere, conserva los archivos para investigar y no ejecutes el binario.</p>
-<h2>Detecta un directorio sin preparar</h2>
+<h2 id="detecta-un-directorio-sin-preparar">Detecta un directorio sin preparar</h2>
 <p>Para comprobar un directorio en CI, ejecuta <code>froga status</code> dentro de él. Con el ejecutable y jq en el PATH, este ejemplo sólo continúa si reconoce el resultado esperado.</p>
 <pre><code class="language-sh">result=$(froga status) || exit 2
-printf '%s\n' "$result" | jq -e '.format_version == "1.0" and .state == "unconfigured"'
+printf '%s\n' "$result" | jq -e '.format_version == "1.1" and .state == "unconfigured"'
 </code></pre>
-<p>Si recibes <code>configuration_not_read</code>, conserva el fichero y comprueba su ubicación. Esta versión no lo interpreta. No lo borres para obtener una salida 0.</p>
+<p>Si recibes <code>configuration_not_read</code>, conserva el fichero y comprueba su ubicación. Tiene que ser texto legible con una línea que empiece por <code>system:</code>. Escribe el nombre entre comillas dobles si lleva dos puntos o una almohadilla. Si menciona <code>control_plane</code>, esa línea tiene que ser exactamente <code>control_plane: true</code> o <code>control_plane: false</code>, y aparecer una vez. Los ficheros de <code>.froga</code> tienen que ser JSON legible, y ni los ficheros ni sus carpetas pueden ser enlaces. No los borres para obtener una salida 0.</p>
+<h2 id="froga-no-admite-un-paquete">froga no admite un paquete</h2>
+<p><code>rejection</code> da el acto, y el paquete o el tipo.</p>
+<table>
+<thead>
+<tr>
+<th>Motivo</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package_not_carried</code></td>
+<td>Este ejecutable no lleva ese paquete en esa versión. Comprueba los dos datos o usa la versión de froga que lo lleva.</td>
+</tr>
+<tr>
+<td><code>package_not_loaded</code></td>
+<td>El paquete tiene un defecto. Busca <code>defect</code> en la <a href="reference.html">referencia</a> y avisa a quien publica el paquete.</td>
+</tr>
+<tr>
+<td><code>dependency_not_active</code></td>
+<td>Si un acto anterior ya activa cada paquete del que depende y está fusionado, falta un registro de fusión: el de ese acto o el del primero. <a href="../record/how-to.html">Complétalo</a> y no propongas nada de nuevo. Si no, activa antes los paquetes de los que depende. Espera a que sus registros de fusión estén en la rama principal. Después propón otra vez esta activación como un acto nuevo, porque froga sólo mira las activaciones anteriores. Si ya está fusionada, deshazla antes.</td>
+</tr>
+<tr>
+<td><code>act_content_not_valid</code></td>
+<td>Al acto le falta un campo, o lleva uno que no es válido o no se conoce. <code>defects</code> nombra cada uno, y <a href="../propose/how-to.html">la guía para corregir una propuesta</a> dice qué hacer. Si no se conoce un campo y la activación de su paquete está fusionada, falta un registro de fusión: <a href="../record/how-to.html">complétalo</a> y no propongas nada de nuevo. Si no, y el acto está fusionado, deshazlo y vuelve a proponerlo.</td>
+</tr>
+<tr>
+<td><code>act_type_not_active</code></td>
+<td>Ningún paquete activo declara actos de ese tipo. Si un acto anterior ya activa su paquete y está fusionado, falta un registro de fusión: el de ese acto o el del primero. <a href="../record/how-to.html">Complétalo</a> y no propongas nada de nuevo. Si no, activa antes su paquete y propón otra vez el acto, o corrige el <code>type</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Para deshacer una activación ya fusionada, sigue <a href="../record/how-to.html">los pasos para deshacer un acto</a>. Deshaz antes los actos posteriores que usan ese paquete, empezando por el último.</p>
+<h2 id="si-una-firma-no-es-válida">Si una firma no es válida</h2>
 <p>Si falla la verificación del paquete, comprueba que la firma corresponde al archivo exacto y que el firmante figura en tu lista de confianza. No añadas una clave que venga con un paquete sin verificar.</p>
 <hr/>
 <p><a href="tutorial.html">Primeros pasos</a> · <a href="reference.html">Referencia de la orden</a> · <a href="explanation.html">Qué es froga y cómo se aprueba una versión</a> · <a href="../../en/status/how-to.html">English</a></p>
-<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407</p></article></div></div></main>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1457</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

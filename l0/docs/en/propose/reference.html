@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>froga propose reference · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/propose/reference.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>froga propose reference</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/propose/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/propose/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/propose/reference.html">Reference</a><a href="../../../../l0/docs/en/propose/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a></nav><article class="prose"><!-- api -->
+<p><code>froga propose FILE [--system FOLDER]</code> reads an act from a JSON file, checks it and opens the pull request that proposes it. Run it at the root of the repository, in the updated default branch. If the system is in a folder, give it with <code>--system</code>. It never asks questions and does not write in the local folder.</p>
+<table>
+<thead>
+<tr>
+<th>Exit</th>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>proposed</code></td>
+<td>The pull request is open. <code>revision</code> is the proposed revision: the commit that contains the act.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rejected</code></td>
+<td>froga does not propose that act. <code>rejection</code> gives the reason. Nothing was written.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>unavailable</code></td>
+<td>The file or the dossier could not be read, the dossier fixes another engine version, or GitHub did not complete a request.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>error</code></td>
+<td>Invalid invocation. The <code>usage</code> field shows the syntax.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>No reliable JSON</td>
+<td>Writing to standard output failed. The pull request can exist.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>requires_person</code></td>
+<td>A person has to supply the data in <code>missing</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>branch</code> appears whenever the branch of the act exists or can exist. <code>packages</code> gives the packages that are active before the act. If froga did not read the dossier, it does not list them all.</p>
+<p>The JSON format is <code>1.1</code>. The experimental protocol is <code>1</code>.
+This command does not return codes 3 or 5.</p>
+<!-- api -->
+<p><a href="../../../schemas/propose-1.1.json">JSON response schema</a></p>
+<h2 id="the-file">The file</h2>
+<p>A JSON object with the <code>type</code> of the act and the fields of that type. <code>froga status --catalog</code> gives the types and fields that the active packages declare.</p>
+<table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>froga/base:product_description</code></td>
+<td><code>froga/base:contains_ai_system</code>, always. The rest come from the active packages, like <a href="../status/reference.html">the froga guidance package</a>.</td>
+</tr>
+<tr>
+<td><code>froga/base:package_activation</code></td>
+<td><code>package</code> and <code>version</code></td>
+</tr>
+</tbody>
+</table>
+<p>If a field appears twice, the last one counts. Another package can add types of its own. <code>froga init</code> proposes the assignment of letters.</p>
+<h2 id="what-froga-checks-before-writing">What froga checks before writing</h2>
+<ul>
+<li>The dossier in the folder is admitted, and each of its acts has its merge record.</li>
+<li>The act has each field that an active package always asks for, with the right shape, and no unknown field. froga does not check yet a requirement rule that only applies under a condition.</li>
+<li>An activation names a package that this executable contains, and each package that it depends on is active.</li>
+<li>The account of the token belongs to a person with the <code>R</code> for that act type, and somebody has the <code>A</code>.</li>
+<li>The folder and the default branch on GitHub have the same letters, accounts and engine version, and acts and merge records with the same names.</li>
+<li>No other act of this system waits in an open pull request.</li>
+</ul>
+<h2 id="what-froga-writes">What froga writes</h2>
+<p>One file, <code>.froga/acts/IDENTITY.json</code>, in the branch <code>froga/act/IDENTITY</code>. froga adds <code>form_version</code> and <code>engine_version</code> to your data. The commit names no person. The account of the token opens the pull request, and its text shows the act. If the act has more than 30,000 characters, the text gives the path of the file instead.</p>
+<p>Signs that nobody can see, like those that turn the text around, appear with their number: <code>\u202e</code>.</p>
+<h2 id="environment">Environment</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GITHUB_TOKEN</code></td>
+<td>Required. The token of the person who proposes. It needs to write contents and pull requests.</td>
+</tr>
+<tr>
+<td><code>GITHUB_REPOSITORY</code></td>
+<td>Optional. <code>OWNER/NAME</code>, if the repository has moved. By default, the address in the first act.</td>
+</tr>
+<tr>
+<td><code>GITHUB_SERVER_URL</code></td>
+<td>Optional. By default, <code>https://github.com</code>.</td>
+</tr>
+<tr>
+<td><code>HTTPS_PROXY</code>, <code>SSL_CERT_FILE</code></td>
+<td>Optional. The same as in <a href="../init/reference.html">froga init</a>.</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<p><a href="tutorial.html">Describe the product</a> · <a href="how-to.html">Correct or repeat a proposal</a> · <a href="explanation.html">Why the product is described first</a> · <a href="../../es/propose/reference.html">Español</a></p>
+<p>C-277 · C-517 · C-541 · C-779 · C-1094 · C-1096 · C-1098 · C-1099 · C-1267 · C-1408 · C-1409 · C-1410 · C-1424 · C-1425 · C-1427 · C-1429</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Correct or repeat froga init · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/init/how-to.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Correct or repeat froga init</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/init/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/en/init/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/init/reference.html">Reference</a><a href="../../../../l0/docs/en/init/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><p><code>froga init</code> answers with one line of JSON. Look at <code>state</code> first, and then at the reason.</p>
+<h2 id="data-is-missing">Data is missing</h2>
+<p>With <code>requires_person</code>, <code>missing</code> lists everything that a person has to supply. Correct the file and run the command again. Nothing was written.</p>
+<ul>
+<li><code>GITHUB_TOKEN</code> is a variable of the terminal, not a field of the file.</li>
+<li><code>first_commit</code> means that the repository is empty. Create a README on GitHub.</li>
+<li><code>repository</code> means that the address is incomplete, or that it is not on the server in <code>GITHUB_SERVER_URL</code>. Without that variable, the server is <code>https://github.com</code>.</li>
+<li><code>system</code> and <code>people</code> mean that a name is empty, is longer than 100 characters, or has a backtick, a vertical bar, a line break or an invisible sign.</li>
+<li><code>raci</code> means that a letter is not <code>R</code>, <code>A</code>, <code>C</code> or <code>I</code>, that it does not hold a list of names, or that the name of an act has one of those signs.</li>
+</ul>
+<h2 id="the-command-is-rejected">The command is rejected</h2>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>raci_exists</code></td>
+<td>The system already has its letters. Do not run the command again.</td>
+</tr>
+<tr>
+<td><code>configuration_exists</code></td>
+<td>There is a <code>froga.yaml</code> without letters. If nothing uses it, delete it with a pull request and repeat.</td>
+</tr>
+<tr>
+<td><code>record_exists</code></td>
+<td>There is a <code>.froga</code> folder without letters. If you undid the first act, <a href="../record/how-to.html">revert its merge record too</a>. Otherwise, find out who created the folder before you delete it.</td>
+</tr>
+<tr>
+<td><code>system_folder_is_not_a_folder</code></td>
+<td>A file or a link is in the place of the folder given with <code>--system</code>. Choose another folder.</td>
+</tr>
+<tr>
+<td><code>initial_raci_proposed</code></td>
+<td>An open pull request already proposes the letters. Merge it, or close it and repeat.</td>
+</tr>
+<tr>
+<td><code>letter_without_forge_account</code></td>
+<td>Someone with a letter has no GitHub account in the file, or the account does not exist or belongs to an organisation.</td>
+</tr>
+<tr>
+<td><code>person_without_forge_account</code></td>
+<td>The same happens to someone in <code>people</code> who has no letter. Correct the account or remove the person.</td>
+</tr>
+<tr>
+<td><code>owner_without_forge_account</code></td>
+<td>The same happens to the organisation owner.</td>
+</tr>
+<tr>
+<td><code>more_than_one_accountable</code></td>
+<td>An act has more than one <code>A</code>. Leave one.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="github-does-not-answer-as-expected">GitHub does not answer as expected</h2>
+<p>With <code>forge_refused</code>, look at <code>http_status</code>. 401 means that the token is not valid. 403 and 404 usually mean that it has no access to that repository. 301 means that the repository has a new name. Write the new address in the file. 422 can mean that the repository has a branch called <code>froga</code>. GitHub cannot create <code>froga/act/IDENTITY</code> next to it.</p>
+<p>With <code>forge_answer_not_valid</code>, GitHub sent an answer that froga cannot use. Repeat the command.</p>
+<p>If the answer includes <code>branch</code>, that branch can exist, and so can its pull request. Look on GitHub. If the pull request is there, use it. If there is only a branch, delete it and repeat.</p>
+<p>With <code>forge_unreachable</code>, check the network. If your company uses its own certificates, put the path of the PEM file in <code>SSL_CERT_FILE</code>. <code>certificates_not_read</code> means that the file has no readable certificate.</p>
+<p>With <code>init_file_not_read</code>, check the path of the file. With <code>init_file_not_valid</code>, check that it is JSON.</p>
+<h2 id="several-products-in-one-repository">Several products in one repository</h2>
+<p>Give each product its folder, and use the same folder with every command:</p>
+<pre><code class="language-sh">froga init kiosk.json --system products/kiosk
+froga status --system products/kiosk
+</code></pre>
+<hr/>
+<p><a href="tutorial.html">Set up a repository</a> · <a href="reference.html">froga init reference</a> · <a href="explanation.html">Why the first act assigns responsibilities</a> · <a href="../../es/init/how-to.html">Español</a></p>
+<p>C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

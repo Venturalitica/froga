@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Correct or repeat a proposal · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/propose/how-to.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Correct or repeat a proposal</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/propose/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/en/propose/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/propose/reference.html">Reference</a><a href="../../../../l0/docs/en/propose/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a></nav><article class="prose"><p><code>froga propose</code> answers with one line of JSON. Look at <code>state</code> first, and then at the reason.</p>
+<h2 id="the-content-of-the-act-is-not-valid">The content of the act is not valid</h2>
+<p>With <code>act_content_not_valid</code>, <code>defects</code> has one entry for each field. Correct them all and repeat. Nothing was written.</p>
+<table>
+<thead>
+<tr>
+<th><code>code</code> of the defect</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>field_missing</code></td>
+<td>An active package asks for that field, and it is absent or empty. Write it.</td>
+</tr>
+<tr>
+<td><code>field_not_valid</code></td>
+<td>The value does not have the shape of the field. <code>froga status --catalog</code> gives its <code>shape</code>.</td>
+</tr>
+<tr>
+<td><code>field_not_known</code></td>
+<td>No active package declares that field for this act type. Check the name, or activate its package first. froga writes <code>form_version</code> and <code>engine_version</code> itself.</td>
+</tr>
+</tbody>
+</table>
+<p>The shapes are <code>text</code>, <code>boolean</code> and <code>items</code>. A <code>text</code> cannot be empty. A <code>boolean</code> is <code>true</code> or <code>false</code>, without quotes. <code>items</code> is a list, and each entry has exactly an <code>id</code> and a <code>text</code>. Two entries cannot have the same <code>id</code>. If you do not have an optional fact, leave its field out.</p>
+<p><code>froga/base:contains_ai_system</code> is always necessary. Say <code>false</code> if the product contains no AI system.</p>
+<h2 id="the-command-is-rejected-for-another-reason">The command is rejected for another reason</h2>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initial_raci_not_recorded</code></td>
+<td>The folder has no acts. Check that you are in the default branch, and <code>--system</code>. If it is a new system, start with <a href="../init/tutorial.html">froga init</a>.</td>
+</tr>
+<tr>
+<td><code>record_not_admitted</code></td>
+<td>Run <code>froga status</code> and correct what it says.</td>
+</tr>
+<tr>
+<td><code>acts_awaiting_approval</code></td>
+<td>An act in your copy has no merge record. If you are in the branch of a proposal, go back to the default branch. Otherwise, wait for the workflow to finish, run <code>git pull</code> and repeat. If the merge record is still missing, <a href="../record/how-to.html">complete it</a>.</td>
+</tr>
+<tr>
+<td><code>copy_out_of_date</code></td>
+<td>Your copy and the default branch do not say the same: an act, a merge record, the letters, the accounts or the engine version. Go to the default branch, run <code>git pull</code> and repeat. If it still happens, check that you are at the root of the repository, that <code>--system</code> gives the folder of the system, and that <code>GITHUB_REPOSITORY</code> does not name another repository.</td>
+</tr>
+<tr>
+<td><code>act_already_proposed</code></td>
+<td>Another act of this system waits in an open pull request, and it could change what yours has to say. Merge it and wait for its merge record, or close it. Then repeat.</td>
+</tr>
+<tr>
+<td><code>proposer_without_identity</code></td>
+<td>The dossier does not link the account of the token to any person. Use the token of a person in the dossier.</td>
+</tr>
+<tr>
+<td><code>proposer_not_responsible</code></td>
+<td>That person does not have the <code>R</code> for this act type. Ask a person who has it to propose the act. If nobody has it, do what the next row says.</td>
+</tr>
+<tr>
+<td><code>act_without_accountable</code></td>
+<td>Nobody has the <code>A</code> for this act type, so nobody could approve it. This version cannot add letters. Close the open pull requests of other acts, <a href="../record/how-to.html">undo every act</a>, and repeat <code>froga init</code> with the letters of that type.</td>
+</tr>
+<tr>
+<td><code>raci_change_not_supported</code></td>
+<td>This version admits only the initial assignment of letters.</td>
+</tr>
+<tr>
+<td><code>act_type_not_active</code>, <code>package_not_carried</code>, <code>package_not_loaded</code>, <code>dependency_not_active</code></td>
+<td><a href="../status/how-to.html">See what to do</a> when froga does not admit a package or a type.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-is-missing">Data is missing</h2>
+<p>With <code>requires_person</code>, <code>missing</code> lists what to supply.</p>
+<ul>
+<li><code>act.json</code> means that you did not name a file.</li>
+<li><code>type</code> means that the file does not say the act type.</li>
+<li><code>froga.yaml</code> means that the file is absent, or that the name of the system cannot be shown. A name has at most 100 characters, and no backtick, vertical bar, line break or invisible sign.</li>
+<li><code>repository</code> means that the repository is not on the server in <code>GITHUB_SERVER_URL</code>, or that <code>GITHUB_REPOSITORY</code> is not valid.</li>
+<li><code>GITHUB_TOKEN</code> is a variable of the terminal.</li>
+</ul>
+<h2 id="the-repository-has-changed-its-name">The repository has changed its name</h2>
+<p>Give the new name. It must be the same repository:</p>
+<pre><code class="language-sh">export GITHUB_REPOSITORY=acme/new-name
+froga propose act.json
+</code></pre>
+<h2 id="prepare-a-standard">Prepare a standard</h2>
+<p>This version contains no standard yet. When one arrives, this is how it works.</p>
+<p>A standard says which fact makes it applicable to a product. <code>activations</code>, in <code>froga status --catalog</code>, gives that fact in <code>needs</code>. You can state it in the product description before you activate the standard. froga does not accept other fields of a package that is not active.</p>
+<h2 id="change-a-description">Change a description</h2>
+<p>Propose a complete description again. <code>froga status</code> shows the last approved one, and the history keeps the earlier ones.</p>
+<h2 id="github-does-not-answer-as-expected">GitHub does not answer as expected</h2>
+<p>With <code>forge_refused</code>, look at <code>http_status</code>. If the answer includes <code>branch</code>, look on GitHub for that branch and its pull request. If there is no pull request, delete the branch before you repeat.</p>
+<ul>
+<li>301 means that the repository has a new name. <a href="#the-repository-has-changed-its-name">Give it</a>.</li>
+<li>With <code>act_file_not_read</code>, check the path of the file. With <code>act_file_not_valid</code>, check that it is JSON.</li>
+<li>With <code>forge_answer_not_valid</code>, the answer lacks something. It also happens if a folder of the dossier has 1,000 files or more, because GitHub cuts the list.</li>
+<li><code>configuration_not_read</code> is explained in <a href="../status/how-to.html">froga status</a>, and <code>engine_version_mismatch</code> in <a href="../record/how-to.html">froga record</a>.</li>
+</ul>
+<p>The other reasons are the same as in <a href="../init/how-to.html">froga init</a>.</p>
+<hr/>
+<p><a href="tutorial.html">Describe the product</a> · <a href="reference.html">froga propose reference</a> · <a href="explanation.html">Why the product is described first</a> · <a href="../../es/propose/how-to.html">Español</a></p>
+<p>C-277 · C-517 · C-541 · C-779 · C-1094 · C-1096 · C-1098 · C-1099 · C-1267 · C-1408 · C-1409 · C-1410 · C-1424 · C-1425 · C-1427 · C-1429</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Record who merges each act · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/record/tutorial.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Record who merges each act</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a aria-current="page" href="../../../../l0/docs/en/record/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/record/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/record/reference.html">Reference</a><a href="../../../../l0/docs/en/record/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>When someone merges an act on GitHub, that merge is its approval. In this tutorial you will add a workflow that writes down who merged it, so that the repository itself says so. You will then see that approval with <code>froga status</code>.</p>
+<p>Start with the repository of <a href="../init/tutorial.html">the previous tutorial</a>, before you merge its pull request. If you have merged it already, do steps 1 and 2, and then <a href="how-to.html">record that merge by hand</a>.</p>
+<h2 id="1-let-the-workflow-open-pull-requests">1. Let the workflow open pull requests</h2>
+<p>On GitHub, open <strong>Settings</strong>, <strong>Actions</strong>, <strong>General</strong>. Under <strong>Workflow permissions</strong>, select <strong>Allow GitHub Actions to create and approve pull requests</strong> and click <strong>Save</strong>. If you cannot select it, the organisation on GitHub has to allow it first. froga needs it because everything it writes goes through a pull request.</p>
+<h2 id="2-add-the-workflow">2. Add the workflow</h2>
+<p>Save this file as <code>.github/workflows/froga.yml</code>. Replace <code>VERSION</code> with the version that you installed, as shown by <code>uv tool list</code>. Merge it into the default branch.</p>
+<pre><code class="language-yaml">name: froga
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  record:
+    if: github.event.pull_request.merged &amp;&amp; startsWith(github.head_ref, 'froga/act/')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4
+      - run: uvx --from froga==VERSION froga record "$NUMBER"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+</code></pre>
+<h2 id="3-merge-the-act">3. Merge the act</h2>
+<p>As the organisation owner, open the pull request that <code>froga init</code> proposed and merge it. The workflow starts on its own. In a few minutes you will see a second pull request, already merged, that adds one file under <code>.froga/merges</code>.</p>
+<h2 id="4-check-the-approval">4. Check the approval</h2>
+<p>Update your copy with <code>git pull</code> and check it:</p>
+<pre><code class="language-console">$ froga status
+{"approvals":[{"account":{"id":11,"login":"ana-gh"},"act":"019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16","attested":false,"merged_head":"f7","person":"019b5c1e-7a40-7002-8e51-c4d7903ab2f8","request":"7"}],"awaiting":[],"control_plane":false,"format_version":"1.1","missing":[],"packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.2.0-dev"}],"protocol_version":1,"state":"recorded","system":"kiosk"}
+</code></pre>
+<p><code>recorded</code> means that every act was merged by the person who had to approve it. <code>person</code> is the identity of that person in the dossier. <code>attested</code> is false: GitHub says which account merged, and nobody has checked who was using it. <a href="explanation.html">Read what this approval proves</a>. In <a href="../propose/tutorial.html">the next tutorial</a> you will describe the product.</p>
+<hr/>
+<p><a href="how-to.html">Complete or correct a merge record</a> · <a href="reference.html">froga record reference</a> · <a href="explanation.html">What a merge proves</a> · <a href="../../es/record/tutorial.html">Español</a></p>
+<p>C-6 · C-278 · C-1422</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

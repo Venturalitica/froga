@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>froga record reference · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/record/reference.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>froga record reference</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/record/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/record/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/record/reference.html">Reference</a><a href="../../../../l0/docs/en/record/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><!-- api -->
+<p><code>froga record NUMBER [--system FOLDER]</code> reads a merged pull request on GitHub and writes down who merged its act. Run it in the updated default branch of the repository. It never asks questions and does not write in the local folder.</p>
+<table>
+<thead>
+<tr>
+<th>Exit</th>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>recorded</code></td>
+<td>The merge record is in the default branch. <code>pull_request</code> appears if this run added it.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rejected</code></td>
+<td>froga cannot record that merge. <code>rejection</code> gives the reason. Nothing was written.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>unavailable</code></td>
+<td>The dossier could not be read, it fixes another engine version, or GitHub did not complete a request.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>error</code></td>
+<td>Invalid invocation. The <code>usage</code> field shows the syntax.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>No reliable JSON</td>
+<td>Writing to standard output failed. The merge record can exist.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>requires_person</code></td>
+<td>A variable is missing, or a person has to merge the request in <code>pull_request</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>branch</code> appears whenever the branch of the merge record exists or can exist.</p>
+<p>The JSON format is <code>1.1</code>. The experimental protocol is <code>1</code>.
+This command does not return codes 3 or 5.</p>
+<!-- api -->
+<p><a href="../../../schemas/record-1.1.json">JSON response schema</a></p>
+<h2 id="the-file-it-writes">The file it writes</h2>
+<p>One file for each merge, <code>.froga/merges/NUMBER.json</code>. It enters through the branch <code>froga/att/NUMBER</code> and its own pull request.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forge_account</code></td>
+<td>The account that merged: forge, server, permanent number and name at that moment</td>
+</tr>
+<tr>
+<td><code>merged_head</code></td>
+<td>The commit that was merged</td>
+</tr>
+<tr>
+<td><code>node_id</code></td>
+<td>The identity of the act</td>
+</tr>
+<tr>
+<td><code>request</code></td>
+<td>The number of the pull request</td>
+</tr>
+</tbody>
+</table>
+<p>froga compares accounts by their number, because a name can change hands.</p>
+<h2 id="what-froga-checks-before-writing">What froga checks before writing</h2>
+<ul>
+<li>The pull request is merged into the default branch.</li>
+<li>Its branch belongs to this repository and has the name of an act.</li>
+<li>The pull request itself added the file of that act.</li>
+<li>It changed nothing else that the dossier already had, and brought no merge record.</li>
+<li>If a merge record with that number exists, it says the same as GitHub.</li>
+</ul>
+<p><code>packages</code> gives the packages that are active before the new record. If the act activates a package, <code>froga status</code> shows it when the record is merged.</p>
+<h2 id="who-has-to-merge">Who has to merge</h2>
+<p>The organisation owner merges the first act. The person with the <code>A</code> of its type merges each of the others.</p>
+<h2 id="environment">Environment</h2>
+<p>GitHub Actions sets the first two variables.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GITHUB_REPOSITORY</code></td>
+<td>Required. <code>OWNER/NAME</code> of the repository.</td>
+</tr>
+<tr>
+<td><code>GITHUB_SERVER_URL</code></td>
+<td>Optional. By default, <code>https://github.com</code>.</td>
+</tr>
+<tr>
+<td><code>GITHUB_TOKEN</code></td>
+<td>Required. Needs to write contents and pull requests.</td>
+</tr>
+<tr>
+<td><code>HTTPS_PROXY</code>, <code>SSL_CERT_FILE</code></td>
+<td>Optional. The same as in <a href="../init/reference.html">froga init</a>.</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<p><a href="tutorial.html">Record who merges</a> · <a href="how-to.html">Complete or correct a merge record</a> · <a href="explanation.html">What a merge proves</a> · <a href="../../es/record/reference.html">Español</a></p>
+<p>C-6 · C-278 · C-1422</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

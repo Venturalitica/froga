@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Referencia de froga init · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/init/reference.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Referencia de froga init</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/init/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/init/how-to.html">Guía práctica</a><a aria-current="page" href="../../../../l0/docs/es/init/reference.html">Referencia</a><a href="../../../../l0/docs/es/init/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><!-- api -->
+<p><code>froga init FILE [--system FOLDER]</code> lee el fichero, comprueba el repositorio en GitHub y propone el primer acto en una petición de fusión. Nunca hace preguntas y no escribe en la carpeta local.</p>
+<table>
+<thead>
+<tr>
+<th>Salida</th>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>proposed</code></td>
+<td>Existen la rama y la petición de fusión.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rejected</code></td>
+<td>El repositorio o las letras no lo permiten. <code>rejection</code> da el motivo y lo que falta. No se ha escrito nada.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>unavailable</code></td>
+<td>No se ha podido leer el fichero o GitHub no ha completado una petición. Aparece <code>branch</code> si la rama puede existir.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>error</code></td>
+<td>La invocación es incorrecta. El campo <code>usage</code> muestra la sintaxis.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sin JSON fiable</td>
+<td>Falló la escritura en la salida estándar. La petición de fusión puede existir.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>requires_person</code></td>
+<td>Una persona tiene que aportar los datos que enumera <code>missing</code>. No se ha escrito nada.</td>
+</tr>
+</tbody>
+</table>
+<p>El formato JSON es <code>1.1</code>. El protocolo experimental es <code>1</code>.
+La orden no devuelve los códigos 3 ni 5.</p>
+<!-- api -->
+<p><a href="../../../schemas/init-1.1.json">Esquema de las respuestas JSON</a></p>
+<h2 id="el-fichero">El fichero</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>repository</code></td>
+<td><code>https://HOST/OWNER/NAME</code>. El servidor es <code>github.com</code> o el de <code>GITHUB_SERVER_URL</code>.</td>
+</tr>
+<tr>
+<td><code>system</code></td>
+<td>Nombre del producto</td>
+</tr>
+<tr>
+<td><code>organization.owner</code></td>
+<td>Nombre de quien tiene la propiedad de la organización en froga</td>
+</tr>
+<tr>
+<td><code>organization.segregation_of_duties</code></td>
+<td>Booleano. Verdadero si la organización exige que preparen y aprueben personas distintas.</td>
+</tr>
+<tr>
+<td><code>people</code></td>
+<td>Para cada nombre, su cuenta de GitHub en <code>account</code></td>
+</tr>
+<tr>
+<td><code>raci</code></td>
+<td>Para cada tipo de acto, las letras <code>R</code>, <code>A</code>, <code>C</code> e <code>I</code> con sus listas de nombres</td>
+</tr>
+</tbody>
+</table>
+<p><code>froga/base:raci_assignment</code> es obligatorio, con <code>R</code> y <code>A</code>. Rige los cambios posteriores de las letras. Incluye también <code>froga/base:package_activation</code> y <code>froga/base:product_description</code>, cada uno con su <code>R</code> y su <code>A</code>. Sin ellas nadie puede proponer ni aprobar esos actos, y esta versión no puede añadir letras más tarde. La orden no comprueba los nombres de los demás tipos.</p>
+<p>La petición de fusión muestra los nombres y las cuentas. El commit no nombra a nadie, y froga figura en su autoría. Los ficheros del expediente identifican a cada persona con una identidad opaca y su cuenta de GitHub.</p>
+<h2 id="qué-contiene-la-petición-de-fusión">Qué contiene la petición de fusión</h2>
+<p>Un commit con un acto, en la rama <code>froga/act/IDENTIDAD</code>. Todas las rutas parten de la carpeta del sistema.</p>
+<table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>froga.yaml</code></td>
+<td>Nombre del sistema</td>
+</tr>
+<tr>
+<td><code>.froga/acts/IDENTIDAD.json</code></td>
+<td>El acto, con las versiones de su forma y del motor</td>
+</tr>
+<tr>
+<td><code>.froga/engine.json</code></td>
+<td>Versión del motor</td>
+</tr>
+<tr>
+<td><code>.froga/keyring.json</code></td>
+<td>Cada identidad y sus cuentas de GitHub, con su número permanente</td>
+</tr>
+<tr>
+<td><code>.froga/organization.json</code></td>
+<td>Propiedad y separación de funciones</td>
+</tr>
+<tr>
+<td><code>.froga/raci.json</code></td>
+<td>Letras de cada tipo de acto</td>
+</tr>
+<tr>
+<td><code>.froga/repository.json</code></td>
+<td>La forja</td>
+</tr>
+</tbody>
+</table>
+<h2 id="entorno">Entorno</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GITHUB_TOKEN</code></td>
+<td>Obligatoria. froga sólo la envía al servidor de <code>GITHUB_SERVER_URL</code>.</td>
+</tr>
+<tr>
+<td><code>GITHUB_SERVER_URL</code></td>
+<td>Opcional. Dirección de tu GitHub Enterprise Server. Si falta, <code>https://github.com</code>. La API tiene que responder en <code>https://HOST/api/v3</code>.</td>
+</tr>
+<tr>
+<td><code>HTTPS_PROXY</code></td>
+<td>Opcional. Proxy para las peticiones</td>
+</tr>
+<tr>
+<td><code>SSL_CERT_FILE</code></td>
+<td>Opcional. Fichero PEM con las autoridades de confianza, en lugar de las incluidas</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<p><a href="tutorial.html">Preparar un repositorio</a> · <a href="how-to.html">Corregir o repetir froga init</a> · <a href="explanation.html">Por qué el primer acto asigna responsabilidades</a> · <a href="../../en/init/reference.html">English</a></p>
+<p>C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

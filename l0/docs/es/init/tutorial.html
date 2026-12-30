@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Prepara un repositorio y di quién responde · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/init/tutorial.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Prepara un repositorio y di quién responde</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a aria-current="page" href="../../../../l0/docs/es/init/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/init/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/init/reference.html">Referencia</a><a href="../../../../l0/docs/es/init/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><p><code>froga init</code> prepara el repositorio de un producto. Propone el primer acto: quién prepara cada decisión, quién la aprueba, a quién se consulta y a quién se informa. En este tutorial vas a escribir ese reparto en un fichero, proponerlo y comprobar la propuesta.</p>
+<h2 id="1-prepara-el-repositorio">1. Prepara el repositorio</h2>
+<p>Instala froga como en <a href="../status/tutorial.html">el primer tutorial</a>. Crea en GitHub un repositorio con un README, para que tenga un primer commit. En este tutorial se llama <code>acme/kiosk</code>. Clónalo y abre una terminal en él.</p>
+<h2 id="2-crea-un-token">2. Crea un token</h2>
+<p>Crea en GitHub un token personal de permisos detallados sólo para ese repositorio. Dale lectura y escritura en <strong>Contents</strong> y en <strong>Pull requests</strong>. Guárdalo en la terminal sin dejarlo en el historial:</p>
+<pre><code class="language-sh">read -rs GITHUB_TOKEN &amp;&amp; export GITHUB_TOKEN
+</code></pre>
+<h2 id="3-di-quién-hace-qué">3. Di quién hace qué</h2>
+<p>Guarda este fichero como <code>init.json</code> fuera del repositorio, o no lo incluyas en ningún commit. Cambia la dirección, los nombres y las cuentas de GitHub por los tuyos. <code>Ana</code> y <code>Luis</code> pueden tener la misma cuenta si trabajas en solitario.</p>
+<pre><code class="language-json">{
+  "repository": "https://github.com/acme/kiosk",
+  "system": "kiosk",
+  "organization": { "owner": "Ana", "segregation_of_duties": false },
+  "people": {
+    "Ana": { "account": "ana-gh" },
+    "Luis": { "account": "luis-gh" }
+  },
+  "raci": {
+    "froga/base:raci_assignment": { "R": ["Luis"], "A": ["Ana"] },
+    "froga/base:package_activation": { "R": ["Luis"], "A": ["Ana"] },
+    "froga/base:product_description": { "R": ["Luis"], "A": ["Ana"], "C": ["Ana"] }
+  }
+}
+</code></pre>
+<p><code>R</code> prepara el acto y <code>A</code> lo aprueba. Cada acto tiene una sola <code>A</code>. A <code>C</code> se le consulta y a <code>I</code> se le informa.</p>
+<h2 id="4-propón-el-primer-acto">4. Propón el primer acto</h2>
+<pre><code class="language-console">$ froga init init.json
+{"act":"019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16","branch":"froga/act/019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16","format_version":"1.1","packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.2.0-dev"}],"protocol_version":1,"pull_request":"https://github.com/acme/kiosk/pull/7","state":"proposed"}
+</code></pre>
+<p>Tus identidades, commits y números serán otros. froga ha escrito una rama y ha abierto una petición de fusión. Tu carpeta y la rama principal no han cambiado.</p>
+<h2 id="5-comprueba-la-propuesta">5. Comprueba la propuesta</h2>
+<p>Abre la dirección de <code>pull_request</code> y lee la tabla de letras y los siete ficheros. No la fusiones todavía. Mira la propuesta con froga, en la rama que te dio en <code>branch</code>:</p>
+<pre><code class="language-sh">git fetch
+git switch froga/act/019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16
+</code></pre>
+<pre><code class="language-console">$ froga status
+{"approvals":[],"awaiting":["019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16"],"control_plane":false,"format_version":"1.1","missing":[],"packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.2.0-dev"}],"protocol_version":1,"state":"awaiting_approval","system":"kiosk"}
+</code></pre>
+<p><code>awaiting_approval</code> significa que el contenido del expediente es correcto y que su acto aún no tiene aprobación. Vuelve a tu rama con <code>git switch -</code>. En <a href="../record/tutorial.html">el tutorial siguiente</a>, la persona con la propiedad de la organización fusiona el acto y el repositorio guarda constancia.</p>
+<hr/>
+<p><a href="how-to.html">Corregir o repetir froga init</a> · <a href="reference.html">Referencia de froga init</a> · <a href="explanation.html">Por qué el primer acto asigna responsabilidades</a> · <a href="../../en/init/tutorial.html">English</a></p>
+<p>C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>
