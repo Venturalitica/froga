@@ -1,0 +1,10 @@
+# [utest->feat~C-1427~1]
+{
+ "args": [
+  "approve",
+  "4d1f0c8e2b7a96530e1d4c8fb2a7065931ed8c42",
+  "--key"
+ ],
+ "exit": 2,
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[],\"protocol_version\":2,\"reason\":\"usage\",\"state\":\"error\",\"usage\":\"froga status [--catalog] [--system FOLDER] | froga init FILE [--system FOLDER] | froga propose FILE [--key KEY] [--system FOLDER] | froga approve REVISION --key KEY [--system FOLDER] | froga record NUMBER [--system FOLDER] | froga verify ACT --fingerprint FINGERPRINT [--system FOLDER]\"}\n"
+}

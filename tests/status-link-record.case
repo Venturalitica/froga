@@ -4,10 +4,11 @@
   "status"
  ],
  "exit": 2,
- "stdout": "{\"format_version\":\"1.1\",\"packages\":[],\"protocol_version\":1,\"reason\":\"configuration_not_read\",\"state\":\"unavailable\"}\n",
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[],\"protocol_version\":2,\"reason\":\"configuration_not_read\",\"state\":\"unavailable\"}\n",
  "files": {
   "real/froga.yaml": "system: \"kiosk\"\n",
-  "real/.froga/acts/0.json": "{\"type\":\"froga/base:raci_assignment\"}",
+  "real/.froga/engine.json": "{\"engine_version\":\"0.5.0-alpha.4\"}",
+  "real/.froga/acts/0.json": "{\"engine_version\":\"0.5.0-alpha.4\",\"type\":\"froga/base:raci_assignment\"}",
   "real/.froga/raci.json": "{\"froga/base:raci_assignment\":{\"A\":[\"p1\"],\"R\":[\"p2\"]}}",
   "real/.froga/organization.json": "{\"owner\":\"p1\",\"segregation_of_duties\":false}",
   "real/.froga/keyring.json": "{\"p1\":{\"accounts\":[{\"forge\":\"github\",\"id\":1,\"instance\":\"https://forge.example\",\"login\":\"p1\"}]},\"p2\":{\"accounts\":[{\"forge\":\"github\",\"id\":2,\"instance\":\"https://forge.example\",\"login\":\"p2\"}]}}",

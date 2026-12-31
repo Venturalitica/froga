@@ -6,8 +6,9 @@ use std::collections::BTreeMap;
 const PACKAGE: &[&str] = &[
     "id", "version", "license", "requires_usage_license", "requires_attested_approval", "requires", "kind",
     "depends_on", "types", "fields", "requirement_rules", "covers_maps",
-    "applicability",
+    "applicability", "regulated_product_legislation", "regulatory_classes",
 ];
+const CLASS: &[&str] = &["id", "text", "citation", "pending_activations"];
 /// What a field holds: words, yes or no, or a list of entries with a name each.
 const SHAPES: &[&str] = &["text", "boolean", "items"];
 /// The only type whose fields can be the fact of a condition.
@@ -39,6 +40,12 @@ pub fn needs(package: &Value) -> Vec<&str> {
     base.chain(declared).collect()
 }
 
+/// Whether a package brings the regulatory classes of a legislation.
+// [impl->feat~C-361~1] [impl->feat~C-1454~1]
+pub fn classifies(package: &Value) -> bool {
+    package["kind"] == "classification"
+}
+
 /// Only the members that the engine can read. It must not drop in silence what a package asks for.
 // [impl->feat~C-1288~1]
 fn known(entry: &Value, members: &[&str]) -> bool {
@@ -48,9 +55,9 @@ fn known(entry: &Value, members: &[&str]) -> bool {
 /// The build checks that a package says whether it needs a usage license. The engine loads it in both cases.
 // [impl->feat~C-1288~1]
 fn formed(package: &Value) -> bool {
-    let kinds = if is_base(package) { [None, None] } else { [Some("guidance"), Some("standard")] };
+    let kinds = if is_base(package) { [None; 3] } else { [Some("guidance"), Some("standard"), Some("classification")] };
     let kind = kinds.contains(&package["kind"].as_str());
-    let lists = ["depends_on", "types", "fields", "requirement_rules", "covers_maps", "requires"];
+    let lists = ["depends_on", "types", "fields", "requirement_rules", "covers_maps", "requires", "regulatory_classes"];
     let listed = lists.iter().all(|member| [package[*member].is_null(), package[*member].is_array()].contains(&true));
     let types = list(package, "types").iter().all(|entry| known(entry, &["id", "class"]));
     let classes = list(package, "types").iter().all(|entry| ["act", "node"].contains(&text(&entry["class"])));
@@ -64,9 +71,12 @@ fn formed(package: &Value) -> bool {
     let unattested = package["requires_attested_approval"] == false;
     // Only standards map their clauses to another package, and the engine cannot read those maps yet.
     let mapped = !list(package, "covers_maps").is_empty();
-    let unread = package["kind"] == "standard";
+    let unread = package["kind"] != "guidance";
     let maps = if mapped && unread { false } else { true };
-    [known(package, PACKAGE), kind, listed, types, classes, fields, shapes, rules, maps, asked, unattested].iter().all(|good| *good)
+    // Only a classification package has classes.
+    let classed = ["regulated_product_legislation", "regulatory_classes"].iter().any(|member| package.get(member).is_some());
+    let owned = [classifies(package), !classed].contains(&true);
+    [known(package, PACKAGE), owned, kind, listed, types, classes, fields, shapes, rules, maps, asked, unattested].iter().all(|good| *good)
 }
 
 /// Whether each entry has a name of its own after the name of its package.
@@ -79,7 +89,7 @@ fn prefixed(package: &Value, member: &str) -> bool {
 
 // [impl->feat~C-1284~1]
 fn unrepeated(package: &Value) -> bool {
-    ["types", "fields", "requirement_rules"].iter().all(|member| {
+    ["types", "fields", "requirement_rules", "regulatory_classes"].iter().all(|member| {
         let entries = list(package, member);
         // Two types can have the same field. A type or a requirement rule has its name to itself.
         let shared = *member == "fields";
@@ -130,8 +140,35 @@ fn aimed(rule: &Value, fields: &[&Value]) -> bool {
     if rule.get("fields").is_some() { [facts, rule.get("field").is_none()] == [true, true] } else { one }
 }
 
+/// Whether a text has the form of the identifier of a package, which the build also asks for: `froga/base`.
+// [impl->feat~C-361~1]
+fn identifies(id: &str) -> bool {
+    let parts: Vec<&str> = id.split('/').collect();
+    let written = |part: &&str| {
+        let plain = part.chars().all(|sign| [sign.is_ascii_lowercase(), sign.is_ascii_digit(), sign == '-'].contains(&true));
+        [plain, !part.is_empty()] == [true, true]
+    };
+    [parts.len() == 2, parts.iter().all(written)] == [true, true]
+}
+
+/// A class has a text, the citation that supports it and the packages that it leads to. A class that leads to none says
+/// so with an empty list.
+// [impl->feat~C-361~1]
+fn classed(package: &Value) -> bool {
+    let classes = list(package, "regulatory_classes");
+    let whole = classes.iter().all(|class| {
+        let written = [&class["text"], &class["citation"]].iter().all(|part| !text(part).trim().is_empty());
+        let leads = class["pending_activations"].as_array().is_some_and(|all| {
+            let alone = |id: &Value| all.iter().filter(|other| *other == id).count() == 1;
+            all.iter().all(|id| [identifies(text(id)), alone(id)] == [true, true])
+        });
+        [known(class, CLASS), written, leads] == [true, true, true]
+    });
+    [whole, !classes.is_empty()] == [true, true]
+}
+
 /// The first reason not to load a package, if there is one.
-// [impl->feat~C-1277~1] [impl->feat~C-1282~1] [impl->feat~C-1299~1] [impl->feat~C-1310~1] [impl->feat~C-1332~1] [impl->feat~C-1457~1]
+// [impl->feat~C-1277~1] [impl->feat~C-1282~1] [impl->feat~C-1299~1] [impl->feat~C-1310~1] [impl->feat~C-1332~1] [impl->feat~C-1457~1] [impl->feat~C-1454~1] [impl->feat~C-361~1]
 fn defect(package: &Value, shelf: &Shelf) -> Option<&'static str> {
     let reach = reach(package, shelf);
     let types: Vec<&Value> = reach.iter().flat_map(|one| list(one, "types")).map(|entry| &entry["id"]).collect();
@@ -140,9 +177,17 @@ fn defect(package: &Value, shelf: &Shelf) -> Option<&'static str> {
     let forces = ["mandatory", "guidance"];
     let guidance = package["kind"] == "guidance";
     let mapped = !list(package, "covers_maps").is_empty();
+    // What only a classification package has to meet.
+    let other = !classifies(package);
+    let single = [list(package, "types").len() == 1, package["types"][0]["class"] == "act"] == [true, true];
     let checks = [
         ("form_not_known", formed(package)),
         ("guidance_with_covers_map", if guidance && mapped { false } else { true }),
+        ("regulated_legislation_not_declared", [other, package["regulated_product_legislation"].is_boolean()].contains(&true)),
+        ("classification_with_requirement_rules", [other, rules.is_empty()].contains(&true)),
+        ("classification_without_one_act_type", [other, single].contains(&true)),
+        ("regulatory_class_not_valid", [other, classed(package)].contains(&true)),
+        ("class_without_prefix", prefixed(package, "regulatory_classes")),
         ("type_without_prefix", prefixed(package, "types")),
         ("field_without_prefix", prefixed(package, "fields")),
         ("rule_without_prefix", prefixed(package, "requirement_rules")),

@@ -8,7 +8,7 @@ Install froga as shown in [the first tutorial](../status/tutorial.md). On GitHub
 
 ## 2. Create a token
 
-On GitHub, create a fine-grained personal access token for that repository only. Give it read and write access to **Contents** and **Pull requests**. Save it in the terminal without leaving it in the history:
+`Luis` proposes this first act, and `Ana` will approve it. With the account of `Luis` on GitHub, create a fine-grained personal access token for that repository only. Give it read and write access to **Contents** and **Pull requests**. That account needs write access to the repository. If the repository belongs to the personal account of another person, create a classic token with the `repo` scope. Save it in the terminal without leaving it in the history:
 
 ```sh
 read -rs GITHUB_TOKEN && export GITHUB_TOKEN
@@ -41,7 +41,7 @@ Save this file as `init.json` outside the repository, or do not commit it. Repla
 
 ```console
 $ froga init init.json
-{"act":"019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16","branch":"froga/act/019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16","format_version":"1.1","packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.2.0-dev"}],"protocol_version":1,"pull_request":"https://github.com/acme/kiosk/pull/7","state":"proposed"}
+{"act":"019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16","branch":"froga/act/019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16","format_version":"1.2","packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.3.0-dev"}],"protocol_version":2,"pull_request":"https://github.com/acme/kiosk/pull/7","state":"proposed"}
 ```
 
 Your identities, commits and numbers will be different. froga wrote one branch and opened one pull request. Your folder and the default branch have not changed.
@@ -57,7 +57,7 @@ git switch froga/act/019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16
 
 ```console
 $ froga status
-{"approvals":[],"awaiting":["019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16"],"control_plane":false,"format_version":"1.1","missing":[],"packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.2.0-dev"}],"protocol_version":1,"state":"awaiting_approval","system":"kiosk"}
+{"approvals":[],"awaiting":["019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16"],"control_plane":false,"format_version":"1.2","keys":[],"missing":[],"packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.3.0-dev"}],"protocol_version":2,"signatures":[],"state":"awaiting_approval","system":"kiosk"}
 ```
 
 `awaiting_approval` means that the content of the dossier is right and that its act has no approval yet. Go back to your branch with `git switch -`. In [the next tutorial](../record/tutorial.md), the organisation owner merges the act and the repository keeps a record of it.
@@ -66,4 +66,4 @@ $ froga status
 
 [Correct or repeat froga init](how-to.md) · [froga init reference](reference.md) · [Why the first act assigns responsibilities](explanation.md) · [Español](../../es/init/tutorial.md)
 
-C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459
+C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459 · C-22 · C-1461 · C-1477

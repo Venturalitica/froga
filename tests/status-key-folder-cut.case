@@ -1,0 +1,39 @@
+# [utest->feat~C-11~1]
+{
+ "args": [
+  "status"
+ ],
+ "exit": 2,
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[],\"protocol_version\":2,\"reason\":\"history_altered\",\"state\":\"unavailable\"}\n",
+ "files": {
+  "froga.yaml": "system: \"kiosk\"\n",
+  ".froga/engine.json": "{\"engine_version\":\"0.5.0-alpha.4\"}",
+  ".froga/acts/0.json": "{\"engine_version\":\"0.5.0-alpha.4\",\"type\":\"froga/base:raci_assignment\"}",
+  ".froga/acts/1.json": "{\"account\":{\"forge\":\"github\",\"id\":1,\"instance\":\"https://forge.example\",\"login\":\"p1\"},\"engine_version\":\"0.5.0-alpha.4\",\"key\":\"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE88UAqRI30/VoJfveqrV47DPWMQIoCrkUbsUg/T0ey+\",\"person\":\"p1\",\"type\":\"froga/base:person_key\"}",
+  ".froga/acts/2.json": "{\"engine_version\":\"0.5.0-alpha.4\",\"froga/base:contains_ai_system\":false,\"type\":\"froga/base:product_description\"}",
+  ".froga/raci.json": "{\"froga/base:product_description\":{\"A\":[\"p1\"],\"R\":[\"p2\"]},\"froga/base:raci_assignment\":{\"A\":[\"p1\"],\"R\":[\"p2\"]}}",
+  ".froga/organization.json": "{\"owner\":\"p1\",\"segregation_of_duties\":false}",
+  ".froga/keyring.json": "{\"p1\":{\"accounts\":[{\"forge\":\"github\",\"id\":1,\"instance\":\"https://forge.example\",\"login\":\"p1\"}]},\"p2\":{\"accounts\":[{\"forge\":\"github\",\"id\":2,\"instance\":\"https://forge.example\",\"login\":\"p2\"}]},\"p3\":{\"accounts\":[{\"forge\":\"github\",\"id\":3,\"instance\":\"https://forge.example\",\"login\":\"p3\"}]}}",
+  ".froga/repository.json": "{\"forge\":\"github\",\"instance\":\"https://forge.example\"}",
+  ".froga/merges/1.json": "{\"forge_account\":{\"agent\":false,\"forge\":\"github\",\"id\":1,\"instance\":\"https://forge.example\",\"login\":\"p1\"},\"merged_at\":\"2026-12-01T10:00:00Z\",\"merged_head\":\"cea78b89ec4f8d3b0d93feeaa92e39d8bb343642\",\"node_id\":\"0\",\"opened_by\":{\"agent\":false,\"forge\":\"github\",\"id\":2,\"instance\":\"https://forge.example\",\"login\":\"p2\"},\"protections\":[],\"request\":\"1\"}",
+  ".froga/merges/2.json": "{\"forge_account\":{\"agent\":false,\"forge\":\"github\",\"id\":1,\"instance\":\"https://forge.example\",\"login\":\"p1\"},\"merged_at\":\"2026-12-01T10:00:01Z\",\"merged_head\":\"b79fd0ae89a2d40140941d7739185e6da9147507\",\"node_id\":\"1\",\"opened_by\":{\"agent\":false,\"forge\":\"github\",\"id\":2,\"instance\":\"https://forge.example\",\"login\":\"p2\"},\"protections\":[],\"request\":\"2\"}",
+  ".froga/merges/3.json": "{\"forge_account\":{\"agent\":false,\"forge\":\"github\",\"id\":1,\"instance\":\"https://forge.example\",\"login\":\"p1\"},\"merged_at\":\"2026-12-01T10:00:02Z\",\"merged_head\":\"fe031b1a6755e9be2ad0983a3fa8dd10105a5ea3\",\"node_id\":\"2\",\"opened_by\":{\"agent\":false,\"forge\":\"github\",\"id\":2,\"instance\":\"https://forge.example\",\"login\":\"p2\"},\"protections\":[],\"request\":\"3\"}"
+ },
+ "git": {
+  "head": "b79fd0ae89a2d40140941d7739185e6da9147507",
+  "objects": {
+   "3694a6c0e15f2d58c9ec143cbf29eb3879f8b568": [
+    "blob",
+    "eyJhY2NvdW50Ijp7ImZvcmdlIjoiZ2l0aHViIiwiaWQiOjEsImluc3RhbmNlIjoiaHR0cHM6Ly9mb3JnZS5leGFtcGxlIiwibG9naW4iOiJwMSJ9LCJlbmdpbmVfdmVyc2lvbiI6IjAuNS4wLWFscGhhLjQiLCJrZXkiOiJzc2gtZWQyNTUxOSBBQUFBQzNOemFDMWxaREkxTlRFNUFBQUFJRTg4VUFxUkkzMC9Wb0pmdmVxclY0N0RQV01RSW9DcmtVYnNVZy9UMGV5KyIsInBlcnNvbiI6InAxIiwidHlwZSI6ImZyb2dhL2Jhc2U6cGVyc29uX2tleSJ9"
+   ],
+   "117b0ed93b790d588438439aa5f0470c47ab7349": [
+    "tree",
+    "MTAwNjQ0IHgANpSmwOFfLVjJ"
+   ],
+   "b79fd0ae89a2d40140941d7739185e6da9147507": [
+    "commit",
+    "dHJlZSAxMTdiMGVkOTNiNzkwZDU4ODQzODQzOWFhNWYwNDcwYzQ3YWI3MzQ5CmF1dGhvciBBIDxhQGV4YW1wbGUuY29tPiAxNzY0NTgzMjYwICswMDAwCmNvbW1pdHRlciBBIDxhQGV4YW1wbGUuY29tPiAxNzY0NTgzMjYwICswMDAwCgpDaGFuZ2UK"
+   ]
+  }
+ }
+}

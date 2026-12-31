@@ -1,0 +1,15 @@
+{
+  "id": "trial/law-nothing",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "classification",
+  "applicability": {
+    "fact": "froga/base:contains_ai_system",
+    "equals": true
+  },
+  "types": [],
+  "regulated_product_legislation": true,
+  "regulatory_classes": []
+}

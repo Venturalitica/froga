@@ -6,8 +6,8 @@ use serde_json::Value;
 use std::io::Write;
 use std::process::ExitCode;
 
-const FORMAT_VERSION: &str = "1.1";
-const USAGE: &str = "froga status [--catalog] [--system FOLDER] | froga init FILE [--system FOLDER] | froga propose FILE [--system FOLDER] | froga record NUMBER [--system FOLDER]";
+const FORMAT_VERSION: &str = "1.2";
+const USAGE: &str = "froga status [--catalog] [--system FOLDER] | froga init FILE [--system FOLDER] | froga propose FILE [--key KEY] [--system FOLDER] | froga approve REVISION --key KEY [--system FOLDER] | froga record NUMBER [--system FOLDER] | froga verify ACT --fingerprint FINGERPRINT [--system FOLDER]";
 
 /// Why a command ends without doing what it was asked.
 pub struct Stop {

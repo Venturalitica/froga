@@ -4,7 +4,7 @@
   "status"
  ],
  "exit": 2,
- "stdout": "{\"engine_version\":\"0.6.0\",\"format_version\":\"1.1\",\"packages\":[],\"protocol_version\":1,\"reason\":\"engine_version_mismatch\",\"state\":\"unavailable\"}\n",
+ "stdout": "{\"engine_version\":\"0.6.0\",\"format_version\":\"1.2\",\"packages\":[],\"protocol_version\":2,\"reason\":\"engine_version_mismatch\",\"state\":\"unavailable\"}\n",
  "files": {
   "froga.yaml": "control_plane: true\nname: new\n",
   ".froga/acts/0194a000-0000-7001-8000-000000000001.json": "{",

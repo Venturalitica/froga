@@ -4,10 +4,11 @@
   "status"
  ],
  "exit": 0,
- "stdout": "{\"approvals\":[{\"account\":{\"id\":1,\"login\":\"p1\"},\"act\":\"0\",\"attested\":false,\"merged_head\":\"f0\",\"person\":\"p1\",\"request\":\"1\"}],\"awaiting\":[],\"control_plane\":false,\"format_version\":\"1.1\",\"missing\":[],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"state\":\"recorded\",\"system\":\"kiosk control_plane\"}\n",
+ "stdout": "{\"approvals\":[{\"account\":{\"id\":1,\"login\":\"p1\"},\"act\":\"0\",\"attested\":false,\"merged_head\":\"f0\",\"opened_by\":null,\"person\":\"p1\",\"personal_signature\":{\"state\":\"unsigned\"},\"request\":\"1\",\"self_approved\":null}],\"awaiting\":[],\"control_plane\":false,\"format_version\":\"1.2\",\"keys\":[],\"missing\":[],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"}],\"protocol_version\":2,\"signatures\":[],\"state\":\"recorded\",\"system\":\"kiosk control_plane\"}\n",
  "files": {
   "froga.yaml": "system: \"kiosk control_plane\"\n",
-  ".froga/acts/0.json": "{\"type\":\"froga/base:raci_assignment\"}",
+  ".froga/engine.json": "{\"engine_version\":\"0.5.0-alpha.4\"}",
+  ".froga/acts/0.json": "{\"engine_version\":\"0.5.0-alpha.4\",\"type\":\"froga/base:raci_assignment\"}",
   ".froga/raci.json": "{\"froga/base:raci_assignment\":{\"A\":[\"p1\"],\"R\":[\"p2\"]}}",
   ".froga/organization.json": "{\"owner\":\"p1\",\"segregation_of_duties\":false}",
   ".froga/keyring.json": "{\"p1\":{\"accounts\":[{\"forge\":\"github\",\"id\":1,\"instance\":\"https://forge.example\",\"login\":\"p1\"}]},\"p2\":{\"accounts\":[{\"forge\":\"github\",\"id\":2,\"instance\":\"https://forge.example\",\"login\":\"p2\"}]}}",

@@ -1,0 +1,11 @@
+# [utest->feat~C-1467~1]
+{
+ "args": [
+  "verify",
+  "2",
+  "--fingerprint",
+  "SHA256:MZrdZkXMY9wtvgjIcpsgXHwFbNhx90Fp7GrJMWI8quY"
+ ],
+ "exit": 1,
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"}],\"protocol_version\":2,\"rejection\":{\"code\":\"act_not_in_the_record\",\"missing\":[]},\"state\":\"rejected\"}\n"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "trial/law-declared-in-words",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "classification",
+  "applicability": {
+    "fact": "froga/base:contains_ai_system",
+    "equals": true
+  },
+  "types": [
+    {
+      "id": "trial/law-declared-in-words:classification",
+      "class": "act"
+    }
+  ],
+  "regulated_product_legislation": "yes",
+  "regulatory_classes": [
+    {
+      "id": "trial/law-declared-in-words:a",
+      "text": "Synthetic class a.",
+      "citation": "Synthetic Act, article 2",
+      "pending_activations": [
+        "trial/guide"
+      ]
+    }
+  ]
+}

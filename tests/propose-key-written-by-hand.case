@@ -1,0 +1,32 @@
+# [utest->feat~C-1424~1] [utest->feat~C-779~1] [utest->feat~C-517~1]
+{
+ "args": [
+  "propose",
+  "act.json",
+  "--key",
+  "{keys}/desk"
+ ],
+ "exit": 1,
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"}],\"protocol_version\":2,\"rejection\":{\"code\":\"act_content_not_valid\",\"defects\":[{\"code\":\"field_not_known\",\"field\":\"account\"},{\"code\":\"field_not_known\",\"field\":\"key\"},{\"code\":\"field_not_known\",\"field\":\"person\"}],\"missing\":[]},\"state\":\"rejected\"}\n",
+ "files": {
+  "froga.yaml": "system: \"kiosk\"\n",
+  ".froga/acts/0194a000-0000-7001-8000-000000000001.json": "{\"engine_version\":\"0.5.0-alpha.4\",\"form_version\":\"1.0\",\"repository\":\"{forge}/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}",
+  ".froga/engine.json": "{\"engine_version\":\"0.5.0-alpha.4\"}",
+  ".froga/keyring.json": "{\"0194a000-0000-7002-8000-000000000002\":{\"accounts\":[{\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"ana-gh\"}]},\"0194a000-0000-7003-8000-000000000003\":{\"accounts\":[{\"forge\":\"github\",\"id\":12,\"instance\":\"{forge}\",\"login\":\"luis-gh\"}]}}",
+  ".froga/organization.json": "{\"owner\":\"0194a000-0000-7002-8000-000000000002\",\"segregation_of_duties\":false}",
+  ".froga/raci.json": "{\"froga/base:package_activation\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]},\"froga/base:product_description\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"C\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]},\"froga/base:raci_assignment\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]}}",
+  ".froga/repository.json": "{\"forge\":\"github\",\"instance\":\"{forge}\"}",
+  ".froga/merges/7.json": "{\"forge_account\":{\"agent\":false,\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"ana-gh\"},\"merged_at\":\"2026-12-01T10:00:00Z\",\"merged_head\":\"f7\",\"node_id\":\"0194a000-0000-7001-8000-000000000001\",\"opened_by\":{\"agent\":false,\"forge\":\"github\",\"id\":12,\"instance\":\"{forge}\",\"login\":\"luis-gh\"},\"protections\":[],\"request\":\"7\"}",
+  "act.json": "{\"type\": \"froga/base:person_key\", \"person\": \"x\", \"key\": \"y\", \"account\": {}}"
+ },
+ "env": {
+  "GITHUB_TOKEN": "test"
+ },
+ "keys": {
+  "desk": [
+   "-t",
+   "ed25519"
+  ]
+ },
+ "forge": []
+}

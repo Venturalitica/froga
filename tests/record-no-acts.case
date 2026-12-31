@@ -5,7 +5,7 @@
   "7"
  ],
  "exit": 1,
- "stdout": "{\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"rejection\":{\"code\":\"not_an_act_of_this_system\",\"missing\":[]},\"state\":\"rejected\"}\n",
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"}],\"protocol_version\":2,\"rejection\":{\"code\":\"not_an_act_of_this_system\",\"missing\":[]},\"state\":\"rejected\"}\n",
  "files": {},
  "env": {
   "GITHUB_TOKEN": "test",
@@ -55,6 +55,7 @@
      "type": "User"
     },
     "merge_commit_sha": "m7",
+    "merged_at": "2026-12-01T10:00:00Z",
     "changed_files": 1
    }
   }

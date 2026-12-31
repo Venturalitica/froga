@@ -1,0 +1,11 @@
+# [utest->feat~C-1469~1] [utest->feat~C-1427~1]
+{
+ "args": [
+  "verify",
+  "2",
+  "--fingerprint",
+  "SHA256:MZrdZkXMY9wtvgjIcpsgXHwFbNhx90Fp7GrJMWI8qu"
+ ],
+ "exit": 2,
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[],\"protocol_version\":2,\"reason\":\"usage\",\"state\":\"error\",\"usage\":\"froga status [--catalog] [--system FOLDER] | froga init FILE [--system FOLDER] | froga propose FILE [--key KEY] [--system FOLDER] | froga approve REVISION --key KEY [--system FOLDER] | froga record NUMBER [--system FOLDER] | froga verify ACT --fingerprint FINGERPRINT [--system FOLDER]\"}\n"
+}

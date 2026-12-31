@@ -1,0 +1,9 @@
+{
+  "id": "trial/guide-null-law",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "regulated_product_legislation": null
+}

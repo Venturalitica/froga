@@ -1,10 +1,12 @@
 //! `froga init`: propose the first act of a system, the assignment of its RACI letters.
-use crate::engine::{Act, RACI_ASSIGNMENT, Record, assigned, filled, lettered, refusal};
+use crate::engine::{Act, RACI_ASSIGNMENT, Record, assigned, filled, lettered, person, refusal, separated};
 use crate::forge::{Address, Forge, address, escape, need, server, token};
 use crate::identity::Mint;
 use crate::output::{Stop, object, rejected, report, requires_person, unavailable, usage};
 use crate::proposal::{Proposal, open, pending, shown};
-use crate::record::{self, ACT_BRANCH, ENGINE_VERSION, FORM_VERSION, folder, missing};
+use crate::propose::mergeable;
+use crate::record::{self, ACT_BRANCH, FORM_VERSION, folder, missing};
+use crate::version::ENGINE_VERSION;
 use serde_json::Value;
 use std::collections::BTreeMap;
 use std::process::ExitCode;
@@ -15,8 +17,8 @@ fn named(value: &Value) -> bool {
     value.as_object().is_some_and(|all| all.keys().all(|name| shown(name)))
 }
 
-// [impl->feat~C-1429~1]
-fn letters(raci: &Value) -> bool {
+// [impl->feat~C-1429~1] [impl->feat~C-17~1]
+pub fn letters(raci: &Value) -> bool {
     let clear = named(raci);
     let formed = raci.as_object().into_iter().flatten().all(|(_, letters)| lettered(letters));
     if clear && formed { true } else { false }
@@ -64,43 +66,20 @@ struct People {
     keyring: Value,
 }
 
-// [impl->feat~C-72~1]
-fn allowed(sign: char) -> bool {
-    let plain = sign.is_ascii_alphanumeric();
-    let mark = "-_".contains(sign);
-    if plain || mark { true } else { false }
-}
-
-/// GitHub allows these signs only. Any other would ask for a different address.
-// [impl->feat~C-72~1]
-fn login(person: &Value) -> Option<String> {
-    let login = text(&person["account"]);
-    let allowed = login.chars().all(allowed);
-    let given = !login.is_empty();
-    if allowed && given { Some(login) } else { None }
-}
-
-/// Look up each account. An organization has an account too, but it cannot approve anything. Two names with one account are one person.
+/// Look up each account. Two names with one account are one person.
 // [impl->feat~C-72~1]
 fn identify(forge: &Forge, mint: &mut Mint, people: &Value) -> Result<People, Stop> {
     let mut known = People { names: BTreeMap::new(), keyring: object(&[]) };
     let mut accounts: BTreeMap<u64, String> = BTreeMap::new();
     for (name, person) in people.as_object().into_iter().flatten() {
-        let found = match login(person) {
-            None => None,
-            Some(login) => forge.find(&format!("/users/{login}"))?,
-        };
-        for account in found.into_iter().filter(|account| account["type"] == "User") {
-            let number = account["id"].as_u64().ok_or_else(|| unavailable("forge_answer_not_valid"))?;
-            let identity = accounts.entry(number).or_insert_with(|| mint.identity()).clone();
-            let linked = object(&[
-                ("forge", "github".into()),
-                ("instance", forge.address.instance.clone().into()),
-                ("id", number.into()),
-                ("login", need(&account, "/login")?.into()),
-            ]);
-            known.keyring[&identity] = object(&[("accounts", [linked].into_iter().collect())]);
-            known.names.insert(name.clone(), identity);
+        match forge.account(&text(&person["account"]))? {
+            None => {}
+            Some(linked) => {
+                let number = linked["id"].as_u64().unwrap_or_default();
+                let identity = accounts.entry(number).or_insert_with(|| mint.identity()).clone();
+                known.keyring[&identity] = object(&[("accounts", [linked].into_iter().collect())]);
+                known.names.insert(name.clone(), identity);
+            }
         }
     }
     Ok(known)
@@ -138,7 +117,11 @@ fn compose(data: &Value, identity: &str, people: People, address: &Address) -> R
     ]);
     Record {
         acts: Vec::from([Act { identity: identity.to_owned(), content: act }]),
+        engine: ENGINE_VERSION.into(),
+        history: BTreeMap::new(),
         merges: Vec::new(),
+        removed: Vec::new(),
+        altered: Vec::new(),
         organization: object(&[
             ("owner", people.identity(&organization["owner"])),
             ("segregation_of_duties", organization["segregation_of_duties"].clone()),
@@ -185,6 +168,20 @@ fn summary(data: &Value, people: &People) -> String {
     out
 }
 
+/// The account of the token opens the request that the owner merges. If the organization keeps the two apart, it has
+/// to be the one of another person of the file. Otherwise nobody could approve the first act.
+// [impl->feat~C-1461~1]
+fn alone(forge: &Forge, record: &Record) -> Result<Option<&'static str>, Stop> {
+    if !separated(record) {
+        return Ok(None);
+    }
+    let account = forge.user()?;
+    Ok(match person(&record.keyring, &record.repository, &account) {
+        None => Some("proposer_without_identity"),
+        Some(person) => if record.organization["owner"] == person { Some("proposer_is_the_approver") } else { None },
+    })
+}
+
 /// Nothing is written until every check has passed.
 // [impl->feat~C-191~1] [impl->feat~C-277~1] [impl->feat~C-282~1] [impl->feat~C-1458~1] [impl->feat~C-1459~1]
 fn propose(mut forge: Forge, data: &Value, folder: &str) -> Result<Value, Stop> {
@@ -213,6 +210,7 @@ fn propose(mut forge: Forge, data: &Value, folder: &str) -> Result<Value, Stop> 
     if proposed(forge, folder)? {
         return Err(rejected("initial_raci_proposed", missing));
     }
+    mergeable(&repository)?;
     let mut mint = Mint::new();
     let act = mint.identity();
     let people = identify(forge, &mut mint, &data["people"])?;
@@ -221,8 +219,11 @@ fn propose(mut forge: Forge, data: &Value, folder: &str) -> Result<Value, Stop> 
     let record = compose(data, &act, people, &forge.address);
     // Without this, the pull request would leave out a person of the file without saying so.
     let unknown = if known { None } else { Some("person_without_forge_account") };
-    match refusal(&record).or(unknown) {
+    let refused = refusal(&record).or(unknown);
+    let alone = if refused.is_none() { alone(forge, &record)? } else { None };
+    match refused.or(alone) {
         None => write(forge, &act, Proposal {
+            key: None,
             title: format!("Assign the initial RACI of {}", text(&data["system"])),
             branch: format!("{ACT_BRANCH}{act}"),
             base,

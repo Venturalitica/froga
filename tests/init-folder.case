@@ -7,7 +7,7 @@
   "a b"
  ],
  "exit": 0,
- "stdout": "{\"act\":\"{id1}\",\"branch\":\"froga/act/{id1}\",\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"pull_request\":\"https://github.com/acme/kiosk/pull/7\",\"state\":\"proposed\"}\n",
+ "stdout": "{\"act\":\"{id1}\",\"branch\":\"froga/act/{id1}\",\"format_version\":\"1.2\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"}],\"protocol_version\":2,\"pull_request\":\"https://github.com/acme/kiosk/pull/7\",\"state\":\"proposed\"}\n",
  "files": {
   "init.json": "{\"repository\": \"{forge}/ACME/Kiosk.git/\", \"system\": \"kiosk\", \"organization\": {\"owner\": \"Zoe\", \"segregation_of_duties\": true}, \"people\": {\"Ana\": {\"account\": \"ana-gh\"}, \"Luis\": {\"account\": \"luis-gh\"}, \"Zoe\": {\"account\": \"zoe-gh\"}}, \"raci\": {\"froga/base:raci_assignment\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"]}, \"froga/base:package_activation\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"]}, \"froga/base:product_description\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"], \"C\": [\"Ana\"]}}}"
  },
@@ -238,6 +238,17 @@
   },
   {
    "method": "GET",
+   "path": "/api/v3/user",
+   "body": null,
+   "status": 200,
+   "answer": {
+    "id": 12,
+    "login": "luis-gh",
+    "type": "User"
+   }
+  },
+  {
+   "method": "GET",
    "path": "/api/v3/repos/acme/kiosk/git/commits/c0",
    "body": null,
    "status": 200,
@@ -263,13 +274,13 @@
       "path": "a b/.froga/acts/{id1}.json",
       "mode": "100644",
       "type": "blob",
-      "content": "{\"engine_version\":\"0.5.0-alpha.3\",\"form_version\":\"1.0\",\"repository\":\"{forge}/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}"
+      "content": "{\"engine_version\":\"0.5.0-alpha.4\",\"form_version\":\"1.0\",\"repository\":\"{forge}/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}"
      },
      {
       "path": "a b/.froga/engine.json",
       "mode": "100644",
       "type": "blob",
-      "content": "{\"engine_version\":\"0.5.0-alpha.3\"}"
+      "content": "{\"engine_version\":\"0.5.0-alpha.4\"}"
      },
      {
       "path": "a b/.froga/keyring.json",

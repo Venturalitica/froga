@@ -16,15 +16,19 @@ With `requires_person`, `missing` lists everything that a person has to supply. 
 
 | Reason | What to do |
 |---|---|
-| `raci_exists` | The system already has its letters. Do not run the command again. |
+| `raci_exists` | The system already has its letters. Do not run the command again. To change them, [propose new ones](../propose/how-to.md#change-the-letters). |
 | `configuration_exists` | There is a `froga.yaml` without letters. If nothing uses it, delete it with a pull request and repeat. |
 | `record_exists` | There is a `.froga` folder without letters. If you undid the first act, [revert its merge record too](../record/how-to.md). Otherwise, find out who created the folder before you delete it. |
 | `system_folder_is_not_a_folder` | A file or a link is in the place of the folder given with `--system`. Choose another folder. |
 | `initial_raci_proposed` | An open pull request already proposes the letters. Merge it, or close it and repeat. |
+| `merge_commits_not_allowed` | The repository does not allow merge commits. [Allow them](../approve/how-to.md#allow-merge-commits). |
 | `letter_without_forge_account` | Someone with a letter has no GitHub account in the file, or the account does not exist or belongs to an organisation. |
 | `person_without_forge_account` | The same happens to someone in `people` who has no letter. Correct the account or remove the person. |
 | `owner_without_forge_account` | The same happens to the organisation owner. |
 | `more_than_one_accountable` | An act has more than one `A`. Leave one. |
+| `proposer_is_the_approver` | The organisation keeps the two duties apart, and the token belongs to the organisation owner, who has to approve this act. Use the token of another person. |
+| `proposer_without_identity` | The organisation keeps the two duties apart, and the account of the token belongs to nobody in `people`. Use the token of a person in the file. |
+| `nobody_can_change_the_letters` | The organisation keeps the two duties apart, and only the person with the `A` of `froga/base:raci_assignment` has its `R`. That person could not propose new letters. Give the `R` to another person too. |
 
 ## GitHub does not answer as expected
 
@@ -51,4 +55,4 @@ froga status --system products/kiosk
 
 [Set up a repository](tutorial.md) · [froga init reference](reference.md) · [Why the first act assigns responsibilities](explanation.md) · [Español](../../es/init/how-to.md)
 
-C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459
+C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459 · C-22 · C-1461 · C-1477

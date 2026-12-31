@@ -184,9 +184,11 @@ def smoke(folder, manifest):
         require(program.resolve().is_relative_to(tools) and digest(program.read_bytes()) == manifest["binary"],
                 "installed executable differs from the wheel")
         build.check(program)
-        # The wheel carries the guidance package of this revision.
-        carried = build.validate((ROOT / "packages/guidance.json").read_bytes())
-        require(json.dumps(carried, ensure_ascii=False).encode() in program.read_bytes(), "guidance package missing or changed")
+        # The wheel carries every package of this revision.
+        names = {path.stem for path in (ROOT / "packages").glob("*.json")} | {"base", "guidance", "ai-act"}
+        for name in sorted(names):
+            carried = build.validate((ROOT / f"packages/{name}.json").read_bytes())
+            require(json.dumps(carried, ensure_ascii=False).encode() in program.read_bytes(), f"{name} package missing or changed")
         for method in ("test_cases", "test_tutorial", "test_filesystem", "test_schema_rejects_bad_output"):
             case = product.Product(method)
             case.program = program

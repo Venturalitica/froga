@@ -1,0 +1,21 @@
+# [utest->feat~C-1462~1] [utest->feat~C-517~1]
+{
+ "args": [
+  "approve",
+  "4d1f0c8e2b7a96530e1d4c8fb2a7065931ed8c42",
+  "--key",
+  "{keys}/desk"
+ ],
+ "exit": 1,
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"}],\"protocol_version\":2,\"rejection\":{\"code\":\"initial_raci_not_recorded\",\"missing\":[]},\"state\":\"rejected\"}\n",
+ "files": {},
+ "env": {
+  "GITHUB_TOKEN": "test"
+ },
+ "keys": {
+  "desk": [
+   "-t",
+   "ed25519"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "trial/guide-with-classes",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "guidance",
+  "regulatory_classes": [
+    {
+      "id": "trial/guide-with-classes:a",
+      "text": "Synthetic class a.",
+      "citation": "Synthetic Act, article 2",
+      "pending_activations": []
+    }
+  ]
+}
