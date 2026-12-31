@@ -6,5 +6,5 @@
   "b"
  ],
  "exit": 2,
- "stdout": "{\"format_version\":\"1.1\",\"packages\":[],\"protocol_version\":1,\"reason\":\"usage\",\"state\":\"error\",\"usage\":\"froga status [--catalog] [--system FOLDER] | froga init FILE [--system FOLDER] | froga propose FILE [--system FOLDER] | froga record NUMBER [--system FOLDER]\"}\n"
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[],\"protocol_version\":2,\"reason\":\"usage\",\"state\":\"error\",\"usage\":\"froga status [--catalog] [--system FOLDER] | froga init FILE [--system FOLDER] | froga propose FILE [--key KEY] [--system FOLDER] | froga approve REVISION --key KEY [--system FOLDER] | froga record NUMBER [--system FOLDER] | froga verify ACT --fingerprint FINGERPRINT [--system FOLDER]\"}\n"
 }

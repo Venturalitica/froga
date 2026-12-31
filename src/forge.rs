@@ -157,6 +157,40 @@ impl Forge {
         })
     }
 
+    /// An answer that this token may not be allowed to see. Nothing says whether it is hidden or absent.
+    // [impl->feat~C-1433~1]
+    pub fn seen(&self, path: &str) -> Result<Value, Stop> {
+        let answer = self.ask("GET", path, String::new())?;
+        if [401, 403, 404].contains(&answer.0) { Ok(Value::Null) } else { Forge::settle(answer) }
+    }
+
+    /// The account of a person, as the record links it. An organization has an account too, but it cannot approve.
+    // [impl->feat~C-72~1]
+    pub fn account(&self, login: &str) -> Result<Option<Value>, Stop> {
+        // GitHub allows these signs only. Any other would ask for a different address.
+        let allowed = login.chars().all(|sign| [sign.is_ascii_alphanumeric(), "-_".contains(sign)].contains(&true));
+        let given = !login.is_empty();
+        let found = if allowed && given { self.find(&format!("/users/{login}"))? } else { None };
+        found.filter(|account| account["type"] == "User").map(|account| {
+            let number = account["id"].as_u64().ok_or_else(|| unavailable("forge_answer_not_valid"))?;
+            Ok(object(&[
+                ("forge", "github".into()),
+                ("instance", self.address.instance.clone().into()),
+                ("id", number.into()),
+                ("login", need(&account, "/login")?.into()),
+            ]))
+        }).transpose()
+    }
+
+    /// The account of this token. The one of a program has no number here, so it is of nobody: a program cannot answer for an act.
+    // [impl->feat~C-1425~1] [impl->feat~C-1462~1]
+    pub fn user(&self) -> Result<Value, Stop> {
+        let user = self.get("/user")?;
+        let number = user["id"].as_u64().ok_or_else(|| unavailable("forge_answer_not_valid"))?;
+        let own = Some(number).filter(|_| user["type"] != "Bot");
+        Ok(object(&[("forge", "github".into()), ("instance", self.address.instance.clone().into()), ("id", own.into()), ("login", user["login"].clone())]))
+    }
+
     /// The repository itself.
     // GitHub accepts any case in an address. Its own spelling is the one that its other answers use.
     // [impl->feat~C-191~1]
@@ -209,6 +243,11 @@ impl Forge {
         let path = self.repository(&format!("/pulls/{number}/merge"));
         let answer = self.ask("PUT", &path, body.to_string())?;
         if answer.0 == 405 { Ok(false) } else { Forge::settle(answer).map(|_| true) }
+    }
+
+    // [impl->feat~C-1462~1]
+    pub fn patch(&self, path: &str, body: &Value) -> Result<Value, Stop> {
+        self.ask("PATCH", &self.repository(path), body.to_string()).and_then(Forge::settle)
     }
 
     // [impl->feat~C-191~1]

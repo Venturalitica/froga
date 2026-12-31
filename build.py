@@ -12,6 +12,7 @@ IDENTITY = "froga-package"
 NAMESPACE = "froga-base-v1"
 BASE = "froga/base"
 GUIDANCE = "froga/guidance"
+AI_ACT = "froga/ai-act"
 
 
 # [impl->feat~C-1383~1]
@@ -24,7 +25,7 @@ def unique(pairs):
     return result
 
 
-# [impl->feat~C-1274~1] [impl->feat~C-1383~1] [impl->feat~C-1407~1]
+# [impl->feat~C-1274~1] [impl->feat~C-1383~1] [impl->feat~C-1407~1] [impl->feat~C-1455~1]
 def validate(data):
     """Check what every package declares about itself. The engine checks the rest when it loads the package."""
     package = json.loads(data.decode("utf-8"), object_pairs_hook=unique)
@@ -43,8 +44,10 @@ def validate(data):
         raise ValueError(f"{name}: invalid version")
     if name == BASE:
         governance(package)
-    if name == GUIDANCE:
-        guidance(package)
+    if name in (GUIDANCE, AI_ACT):
+        free(package)
+    if name == AI_ACT and package.get("regulated_product_legislation") is not True:
+        raise ValueError(f"{AI_ACT}: regulated_product_legislation must be true")
     return package
 
 
@@ -65,13 +68,13 @@ def governance(package):
 
 
 # [impl->feat~C-1393~1] [impl->feat~C-1438~1]
-def guidance(package):
-    """Anybody can use the guidance from froga, and without a control plane."""
+def free(package):
+    """Anybody can use the guidance from froga and the classes of a legislation, and without a control plane."""
     if package["license"] != "EUPL-1.2":
-        raise ValueError(f"{GUIDANCE}: invalid license")
+        raise ValueError(f"{package['id']}: invalid license")
     for field in ("requires_usage_license", "requires_attested_approval"):
         if package[field]:
-            raise ValueError(f"{GUIDANCE}: {field} must be false")
+            raise ValueError(f"{package['id']}: {field} must be false")
 
 
 # [impl->feat~C-647~1]

@@ -1,0 +1,29 @@
+{
+  "id": "trial/law-other-fact",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "classification",
+  "applicability": {
+    "fact": "trial/guide:audience",
+    "equals": "children"
+  },
+  "types": [
+    {
+      "id": "trial/law-other-fact:classification",
+      "class": "act"
+    }
+  ],
+  "regulated_product_legislation": true,
+  "regulatory_classes": [
+    {
+      "id": "trial/law-other-fact:a",
+      "text": "Synthetic class a.",
+      "citation": "Synthetic Act, article 2",
+      "pending_activations": [
+        "trial/guide"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "trial/class-no-citation",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "classification",
+  "applicability": {
+    "fact": "froga/base:contains_ai_system",
+    "equals": true
+  },
+  "types": [
+    {
+      "id": "trial/class-no-citation:classification",
+      "class": "act"
+    }
+  ],
+  "regulated_product_legislation": true,
+  "regulatory_classes": [
+    {
+      "id": "trial/class-no-citation:a",
+      "text": "Synthetic class a.",
+      "citation": "Synthetic Act, article 2",
+      "pending_activations": []
+    },
+    {
+      "id": "trial/class-no-citation:b",
+      "text": "Synthetic class b.",
+      "pending_activations": []
+    }
+  ]
+}

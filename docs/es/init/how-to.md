@@ -16,15 +16,19 @@ Con `requires_person`, `missing` enumera todo lo que tiene que aportar una perso
 
 | Motivo | Qué hacer |
 |---|---|
-| `raci_exists` | El sistema ya tiene sus letras. No repitas la orden. |
+| `raci_exists` | El sistema ya tiene sus letras. No repitas la orden. Para cambiarlas, [propón otras](../propose/how-to.md#cambia-las-letras). |
 | `configuration_exists` | Hay un `froga.yaml` sin letras. Si nada lo usa, bórralo con una petición de fusión y repite. |
 | `record_exists` | Hay una carpeta `.froga` sin letras. Si deshiciste el primer acto, [revierte también su registro de fusión](../record/how-to.md). Si no, averigua quién creó la carpeta antes de borrarla. |
 | `system_folder_is_not_a_folder` | Un fichero o un enlace ocupa el lugar de la carpeta de `--system`. Elige otra carpeta. |
 | `initial_raci_proposed` | Una petición abierta ya propone las letras. Fusiónala, o ciérrala y repite. |
+| `merge_commits_not_allowed` | El repositorio no permite los commits de fusión. [Permítelos](../approve/how-to.md#permite-los-commits-de-fusión). |
 | `letter_without_forge_account` | Alguien con una letra no tiene cuenta de GitHub en el fichero, o la cuenta no existe o es de una organización. |
 | `person_without_forge_account` | Lo mismo le ocurre a alguien de `people` que no tiene letra. Corrige la cuenta o quita a esa persona. |
 | `owner_without_forge_account` | Lo mismo le ocurre a quien tiene la propiedad de la organización. |
 | `more_than_one_accountable` | Un acto tiene más de una `A`. Deja una. |
+| `proposer_is_the_approver` | La organización separa las dos funciones, y el token es de quien tiene la propiedad, que tiene que aprobar este acto. Usa el token de otra persona. |
+| `proposer_without_identity` | La organización separa las dos funciones, y la cuenta del token no es de nadie de `people`. Usa el token de una persona del fichero. |
+| `nobody_can_change_the_letters` | La organización separa las dos funciones, y sólo la persona con la `A` de `froga/base:raci_assignment` tiene su `R`. Esa persona no podría proponer letras nuevas. Da la `R` también a otra persona. |
 
 ## GitHub no responde como se espera
 
@@ -51,4 +55,4 @@ froga status --system products/kiosk
 
 [Preparar un repositorio](tutorial.md) · [Referencia de froga init](reference.md) · [Por qué el primer acto asigna responsabilidades](explanation.md) · [English](../../en/init/how-to.md)
 
-C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459
+C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459 · C-22 · C-1461 · C-1477

@@ -4,5 +4,5 @@
     "status"
   ],
   "exit": 0,
-  "stdout": "{\"format_version\":\"1.1\",\"missing\":[\"froga.yaml\",\"initial_raci\"],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"state\":\"unconfigured\"}\n"
+  "stdout": "{\"format_version\":\"1.2\",\"missing\":[\"froga.yaml\",\"initial_raci\"],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"}],\"protocol_version\":2,\"state\":\"unconfigured\"}\n"
 }

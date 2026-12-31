@@ -114,15 +114,18 @@ class Distribution(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "changed"):
                 wheel.smoke(folder, MANIFEST)
 
-    # [stest->feat~C-1347~1]
+    # [stest->feat~C-1347~1] [itest->feat~C-1455~1] [itest->feat~C-1393~1]
     def test_smoke(self):
         """The installed wheel has to pass each check, the tutorials among them, or there is no release."""
-        guidance = json.dumps(wheel.build.validate((ROOT / "packages/guidance.json").read_bytes()), ensure_ascii=False).encode()
+        packages = {path.stem: json.dumps(wheel.build.validate(path.read_bytes()), ensure_ascii=False).encode()
+                    for path in (ROOT / "packages").glob("*.json")}
+        self.assertLessEqual({"base", "guidance", "ai-act"}, set(packages))
+        law = packages["ai-act"].replace(b'"regulated_product_legislation": true', b'"regulated_product_legislation": false')
         page = (ROOT / "docs/en/status/tutorial.md").read_text()
         answer = re.search(r"^\$ froga status\n([^\n]+\n)", page, re.M)[1].encode()
         checks = {"test_cases", "test_tutorial", "test_filesystem", "test_schema_rejects_bad_output"}
         # [stest->feat~C-1347~1]
-        def smoke(fails=None, said=answer, carried=guidance):
+        def smoke(fails=None, said=answer, carried=b"\0".join(packages.values())):
             seen = set()
             # [stest->feat~C-1347~1]
             def install(args, env, **_):
@@ -156,8 +159,11 @@ class Distribution(unittest.TestCase):
                 smoke(name)
         with self.assertRaisesRegex(ValueError, "tutorial mismatch"):
             smoke(said=b"{}\n")
-        with self.assertRaisesRegex(ValueError, "guidance package"):
-            smoke(carried=b"froga")
+        for name in packages:
+            with self.subTest(missing=name), self.assertRaisesRegex(ValueError, f"^{name} package"):
+                smoke(carried=b"\0".join(data for other, data in packages.items() if other != name))
+        with self.assertRaisesRegex(ValueError, "^ai-act package"):
+            smoke(carried=b"\0".join({**packages, "ai-act": law}.values()))
 
     # [utest->feat~C-776~1]
     def test_index(self):

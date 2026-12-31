@@ -18,16 +18,20 @@ Este primer acto lo fusiona quien tiene la propiedad de la organización. Antes 
 
 Una segunda asignación inicial cambiaría el origen de todas las decisiones posteriores sin decirlo. Por eso froga rechaza la orden si el repositorio tiene una configuración, un expediente o una petición abierta con sus letras. Dos personas que la ejecuten en el mismo momento aún pueden abrir dos peticiones. Fusiona una y cierra la otra.
 
+## Cuando una persona propone y aprueba
+
+Un equipo pequeño puede tener una sola persona para todo, así que froga permite que la misma tenga la `R` y la `A`. El expediente dice si una persona hizo las dos cosas. Una organización que quiere dos personas lo dice con `segregation_of_duties`, y entonces froga no admite un acto que abrió y fusionó la misma. Una misma persona aún puede tener las dos letras si otra tiene también la `R`, y es esa otra quien propone.
+
 ## Por qué nunca pregunta
 
 froga también se ejecuta en la CI y desde otros programas. Una orden que espera una respuesta los detendría. Cuando falta algo, froga lo enumera y termina con el código 4.
 
 ## Qué no hace esta versión
 
-Funciona con GitHub. Todavía no comprueba que `R` y `A` sean personas distintas cuando la organización lo exige. Tampoco permite cambiar las letras después de este acto.
+Sólo funciona con GitHub. Después de este acto no puede cambiar quién tiene la propiedad de la organización, ni si la organización separa las dos funciones.
 
 ---
 
 [Preparar un repositorio](tutorial.md) · [Corregir o repetir froga init](how-to.md) · [Referencia de froga init](reference.md) · [English](../../en/init/explanation.md)
 
-C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459
+C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459 · C-22 · C-1461 · C-1477

@@ -1,0 +1,27 @@
+{
+  "id": "trial/class-prefix",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "classification",
+  "applicability": {
+    "fact": "froga/base:contains_ai_system",
+    "equals": true
+  },
+  "types": [
+    {
+      "id": "trial/class-prefix:classification",
+      "class": "act"
+    }
+  ],
+  "regulated_product_legislation": true,
+  "regulatory_classes": [
+    {
+      "id": "trial/law:high",
+      "text": "Synthetic class high.",
+      "citation": "Synthetic Act, article 2",
+      "pending_activations": []
+    }
+  ]
+}

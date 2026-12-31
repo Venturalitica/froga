@@ -4,7 +4,7 @@
   "status"
  ],
  "exit": 0,
- "stdout": "{\"control_plane\":false,\"format_version\":\"1.1\",\"missing\":[\"initial_raci\"],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"state\":\"incomplete\",\"system\":\"kiosk\"}\n",
+ "stdout": "{\"control_plane\":false,\"format_version\":\"1.2\",\"missing\":[\"initial_raci\"],\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"}],\"protocol_version\":2,\"state\":\"incomplete\",\"system\":\"kiosk\"}\n",
  "files": {
   "froga.yaml": "system: kiosk\n"
  }

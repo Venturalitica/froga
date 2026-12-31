@@ -1,0 +1,18 @@
+{
+  "id": "trial/duty",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "standard",
+  "applicability": {
+    "fact": "froga/base:contains_ai_system",
+    "equals": true
+  },
+  "types": [
+    {
+      "id": "trial/duty:report",
+      "class": "act"
+    }
+  ]
+}

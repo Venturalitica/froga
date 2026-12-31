@@ -1,0 +1,47 @@
+{
+  "id": "trial/law-with-rules",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "classification",
+  "applicability": {
+    "fact": "froga/base:contains_ai_system",
+    "equals": true
+  },
+  "types": [
+    {
+      "id": "trial/law-with-rules:classification",
+      "class": "act"
+    }
+  ],
+  "regulated_product_legislation": true,
+  "regulatory_classes": [
+    {
+      "id": "trial/law-with-rules:a",
+      "text": "Synthetic class a.",
+      "citation": "Synthetic Act, article 2",
+      "pending_activations": [
+        "trial/guide"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "type": "froga/base:product_description",
+      "id": "trial/law-with-rules:a",
+      "shape": "text"
+    }
+  ],
+  "requirement_rules": [
+    {
+      "id": "trial/law-with-rules:rule",
+      "type": "froga/base:product_description",
+      "field": "trial/law-with-rules:a",
+      "origin": "froga",
+      "reason": "People need to know it.",
+      "legal_force": "guidance",
+      "citation": "No law requires it."
+    }
+  ]
+}

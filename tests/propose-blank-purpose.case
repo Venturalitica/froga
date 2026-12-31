@@ -5,18 +5,18 @@
   "act.json"
  ],
  "exit": 1,
- "stdout": "{\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"},{\"id\":\"froga/guidance\",\"requires\":[],\"version\":\"0.1.0-dev\"}],\"protocol_version\":1,\"rejection\":{\"code\":\"act_content_not_valid\",\"defects\":[{\"code\":\"field_missing\",\"field\":\"froga/guidance:intended_purpose\"}],\"missing\":[]},\"state\":\"rejected\"}\n",
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"},{\"id\":\"froga/guidance\",\"requires\":[],\"version\":\"0.1.0-dev\"}],\"protocol_version\":2,\"rejection\":{\"code\":\"act_content_not_valid\",\"defects\":[{\"code\":\"field_missing\",\"field\":\"froga/guidance:intended_purpose\"}],\"missing\":[]},\"state\":\"rejected\"}\n",
  "files": {
   "froga.yaml": "system: \"kiosk\"\n",
-  ".froga/acts/0194a000-0000-7001-8000-000000000001.json": "{\"engine_version\":\"0.5.0-alpha.3\",\"form_version\":\"1.0\",\"repository\":\"{forge}/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}",
-  ".froga/engine.json": "{\"engine_version\":\"0.5.0-alpha.3\"}",
+  ".froga/acts/0194a000-0000-7001-8000-000000000001.json": "{\"engine_version\":\"0.5.0-alpha.4\",\"form_version\":\"1.0\",\"repository\":\"{forge}/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}",
+  ".froga/engine.json": "{\"engine_version\":\"0.5.0-alpha.4\"}",
   ".froga/keyring.json": "{\"0194a000-0000-7002-8000-000000000002\":{\"accounts\":[{\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"ana-gh\"}]},\"0194a000-0000-7003-8000-000000000003\":{\"accounts\":[{\"forge\":\"github\",\"id\":12,\"instance\":\"{forge}\",\"login\":\"luis-gh\"}]}}",
   ".froga/organization.json": "{\"owner\":\"0194a000-0000-7002-8000-000000000002\",\"segregation_of_duties\":false}",
   ".froga/raci.json": "{\"froga/base:package_activation\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]},\"froga/base:product_description\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"C\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]},\"froga/base:raci_assignment\":{\"A\":[\"0194a000-0000-7002-8000-000000000002\"],\"R\":[\"0194a000-0000-7003-8000-000000000003\"]}}",
   ".froga/repository.json": "{\"forge\":\"github\",\"instance\":\"{forge}\"}",
-  ".froga/merges/7.json": "{\"forge_account\":{\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"ana-gh\"},\"merged_head\":\"f7\",\"node_id\":\"0194a000-0000-7001-8000-000000000001\",\"request\":\"7\"}",
-  ".froga/acts/0194a000-0000-7010-8000-000000000008.json": "{\"package\":\"froga/guidance\",\"type\":\"froga/base:package_activation\",\"version\":\"0.1.0-dev\"}",
-  ".froga/merges/9.json": "{\"forge_account\":{\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"ana-gh\"},\"merged_head\":\"b2\",\"node_id\":\"0194a000-0000-7010-8000-000000000008\",\"request\":\"9\"}",
+  ".froga/merges/7.json": "{\"forge_account\":{\"agent\":false,\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"ana-gh\"},\"merged_at\":\"2026-12-01T10:00:00Z\",\"merged_head\":\"f7\",\"node_id\":\"0194a000-0000-7001-8000-000000000001\",\"opened_by\":{\"agent\":false,\"forge\":\"github\",\"id\":12,\"instance\":\"{forge}\",\"login\":\"luis-gh\"},\"protections\":[],\"request\":\"7\"}",
+  ".froga/acts/0194a000-0000-7010-8000-000000000008.json": "{\"engine_version\":\"0.5.0-alpha.4\",\"package\":\"froga/guidance\",\"type\":\"froga/base:package_activation\",\"version\":\"0.1.0-dev\"}",
+  ".froga/merges/9.json": "{\"forge_account\":{\"agent\":false,\"forge\":\"github\",\"id\":11,\"instance\":\"{forge}\",\"login\":\"ana-gh\"},\"merged_at\":\"2026-12-01T10:00:00Z\",\"merged_head\":\"b2\",\"node_id\":\"0194a000-0000-7010-8000-000000000008\",\"opened_by\":{\"agent\":false,\"forge\":\"github\",\"id\":12,\"instance\":\"{forge}\",\"login\":\"luis-gh\"},\"protections\":[],\"request\":\"9\"}",
   "act.json": "{\"type\": \"froga/base:product_description\", \"froga/base:contains_ai_system\": true, \"froga/guidance:intended_purpose\": \" \\n\", \"froga/guidance:foreseeable_misuses\": [{\"id\": \"emergency_exit\", \"text\": \"A visitor follows it to leave the building in an emergency.\"}, {\"id\": \"step_free_route\", \"text\": \"Somebody trusts it to find a route without steps.\"}]}"
  },
  "env": {

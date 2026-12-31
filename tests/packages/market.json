@@ -1,0 +1,30 @@
+{
+  "id": "trial/market",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "classification",
+  "applicability": {
+    "fact": "froga/base:contains_ai_system",
+    "equals": true
+  },
+  "types": [
+    {
+      "id": "trial/market:classification",
+      "class": "act"
+    }
+  ],
+  "regulated_product_legislation": false,
+  "regulatory_classes": [
+    {
+      "id": "trial/market:open",
+      "text": "Synthetic class open.",
+      "citation": "Synthetic Act, article 2",
+      "pending_activations": [
+        "trial/site",
+        "trial/other"
+      ]
+    }
+  ]
+}

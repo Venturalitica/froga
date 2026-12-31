@@ -1,10 +1,13 @@
 //! One commit, one branch and one pull request. Every change that froga makes enters this way.
 use crate::forge::{Forge, need};
-use crate::output::{Stop, object};
+use crate::output::{Stop, object, unavailable};
 use crate::record::ACT_BRANCH;
+use crate::sign::{self, Local};
 use serde_json::Value;
 
 pub struct Proposal {
+    /// The key that signs the commit. Without it, nobody signs.
+    pub key: Option<Local>,
     pub title: String,
     pub branch: String,
     pub base: String,
@@ -23,6 +26,7 @@ const LONGEST_NAME: usize = 100;
 /// An act that an open pull request of this repository proposes.
 pub struct Pending {
     pub act: String,
+    pub number: Value,
     pub revision: String,
 }
 
@@ -33,7 +37,7 @@ pub fn pending(forge: &Forge) -> Result<Vec<Pending>, Stop> {
     let one = |pull: &Value| {
         let label = need(pull, "/head/label").ok()?;
         let act = label.strip_prefix(&ours)?.to_owned();
-        Some(need(pull, "/head/sha").map(|revision| Pending { act, revision }))
+        Some(need(pull, "/head/sha").map(|revision| Pending { act, number: pull["number"].clone(), revision }))
     };
     pulls.iter().filter_map(one).collect()
 }
@@ -94,21 +98,52 @@ fn entry(file: &(String, String)) -> Value {
     ])
 }
 
-// [impl->feat~C-191~1] [impl->feat~C-277~1] [impl->feat~C-282~1] [impl->feat~C-1422~1]
+/// A commit that no branch has yet, with the signature of the person if there is a key.
+// [impl->feat~C-191~1] [impl->feat~C-1422~1] [impl->feat~C-619~1] [impl->feat~C-1462~1]
+fn commit(forge: &Forge, key: Option<&Local>, tree: &str, parent: &str, message: &str) -> Result<String, Stop> {
+    // Git keeps this for ever, so it names no person. The pull request says who proposes, and the key says who signs.
+    let nobody = object(&[("name", "froga".into()), ("email", "noreply@froga.invalid".into())]);
+    let mut asked = object(&[
+        ("message", message.into()),
+        ("tree", tree.into()),
+        ("parents", [parent].into_iter().collect()),
+        ("author", nobody.clone()),
+        ("committer", nobody.clone()),
+    ]);
+    match key {
+        None => need(&forge.post("/git/commits", &asked)?, "/sha"),
+        Some(key) => {
+            let (signed, text) = sign::commit(key, tree, parent, message, &nobody)?;
+            asked["author"]["date"] = signed["date"].clone();
+            asked["committer"]["date"] = signed["date"].clone();
+            asked["signature"] = signed["signature"].clone();
+            let commit = forge.post("/git/commits", &asked)?;
+            // If GitHub kept other bytes, the signature is worth nothing. Nothing points to that commit yet.
+            if commit["verification"]["payload"] != text {
+                return Err(unavailable("commit_not_as_signed"));
+            }
+            need(&commit, "/sha")
+        }
+    }
+}
+
+/// Add to a branch a signed commit that changes nothing. If the branch has moved since, GitHub refuses it.
+// [impl->feat~C-1462~1] [impl->feat~C-1463~1] [impl->feat~C-1464~1]
+pub fn sign(forge: &Forge, key: &Local, branch: &str, revision: &str, message: &str) -> Result<String, Stop> {
+    let from = forge.get(&forge.repository(&format!("/git/commits/{revision}")))?;
+    let commit = commit(forge, Some(key), &need(&from, "/tree/sha")?, revision, message)?;
+    let moved = object(&[("sha", commit.clone().into()), ("force", false.into())]);
+    // If the answer is lost, the signature can be there.
+    forge.patch(&format!("/git/refs/heads/{branch}"), &moved).map(|_| commit).map_err(|stop| stop.on_branch(branch))
+}
+
+// [impl->feat~C-191~1] [impl->feat~C-277~1] [impl->feat~C-282~1] [impl->feat~C-1422~1] [impl->feat~C-619~1]
 pub fn open(forge: &Forge, proposal: &Proposal) -> Result<Opened, Stop> {
     let files = proposal.files.iter().map(entry).collect();
-    // Git keeps this for ever, so it names no person. The pull request says who proposes.
-    let nobody = object(&[("name", "froga".into()), ("email", "noreply@froga.invalid".into())]);
     let from = forge.get(&forge.repository(&format!("/git/commits/{}", proposal.parent)))?;
     let tree = forge.post("/git/trees", &object(&[("base_tree", need(&from, "/tree/sha")?.into()), ("tree", files)]))?;
-    let commit = forge.post("/git/commits", &object(&[
-        ("message", proposal.title.clone().into()),
-        ("tree", need(&tree, "/sha")?.into()),
-        ("parents", [proposal.parent.clone()].into_iter().collect()),
-        ("author", nobody.clone()),
-        ("committer", nobody),
-    ]))?;
-    let commit = need(&commit, "/sha")?;
+    let tree = need(&tree, "/sha")?;
+    let commit = commit(forge, proposal.key.as_ref(), &tree, &proposal.parent, &proposal.title)?;
     let reference = object(&[("ref", format!("refs/heads/{}", proposal.branch).into()), ("sha", commit.clone().into())]);
     let request = object(&[
         ("title", proposal.title.clone().into()),

@@ -38,7 +38,7 @@ jobs:
 
 ## 3. Fusiona el acto
 
-Como persona con la propiedad de la organización, abre la petición que propuso `froga init` y fusiónala. El flujo empieza solo. En unos minutos verás una segunda petición, ya fusionada, que añade un fichero en `.froga/merges`.
+Como persona con la propiedad de la organización, abre la petición que propuso `froga init` y fusiónala con **Create a merge commit**. froga no registra un *squash* ni un *rebase*, porque pierden los commits del acto. El flujo empieza solo. En unos minutos verás una segunda petición, ya fusionada, que añade un fichero en `.froga/merges`.
 
 ## 4. Comprueba la aprobación
 
@@ -46,13 +46,13 @@ Actualiza tu copia con `git pull` y compruébala:
 
 ```console
 $ froga status
-{"approvals":[{"account":{"id":11,"login":"ana-gh"},"act":"019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16","attested":false,"merged_head":"f7","person":"019b5c1e-7a40-7002-8e51-c4d7903ab2f8","request":"7"}],"awaiting":[],"control_plane":false,"format_version":"1.1","missing":[],"packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.2.0-dev"}],"protocol_version":1,"state":"recorded","system":"kiosk"}
+{"approvals":[{"account":{"id":11,"login":"ana-gh"},"act":"019b5c1e-7a40-7001-9d3b-5f0c2a7e4b16","attested":false,"merged_head":"f7","opened_by":{"id":12,"login":"luis-gh","person":"019b5c1e-7a40-7003-b126-90fae3d8472c"},"person":"019b5c1e-7a40-7002-8e51-c4d7903ab2f8","personal_signature":{"state":"unsigned"},"request":"7","self_approved":false}],"awaiting":[],"control_plane":false,"format_version":"1.2","keys":[],"missing":[],"packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.3.0-dev"}],"protocol_version":2,"signatures":[],"state":"recorded","system":"kiosk"}
 ```
 
-`recorded` significa que cada acto lo fusionó la persona que tenía que aprobarlo. `person` es la identidad de esa persona en el expediente. `attested` es falso: GitHub dice qué cuenta fusionó, y nadie ha comprobado quién la usaba. [Lee qué demuestra esta aprobación](explanation.md). En [el siguiente tutorial](../propose/tutorial.md) vas a describir el producto.
+`recorded` significa que cada acto lo fusionó la persona que tenía que aprobarlo. `person` es la identidad de esa persona en el expediente. `opened_by` dice quién lo propuso, y `self_approved` es falso porque fue otra persona. Si una sola hizo las dos cosas, es verdadero. `attested` es falso: GitHub dice qué cuenta fusionó, y nadie ha comprobado quién la usaba. [Lee qué demuestra esta aprobación](explanation.md). En [el siguiente tutorial](../propose/tutorial.md) vas a describir el producto.
 
 ---
 
 [Completar o corregir un registro](how-to.md) · [Referencia de froga record](reference.md) · [Qué demuestra una fusión](explanation.md) · [English](../../en/record/tutorial.md)
 
-C-6 · C-278 · C-1422
+C-6 · C-278 · C-1422 · C-15 · C-17 · C-1431 · C-1460 · C-1461 · C-1430 · C-1432 · C-1433 · C-518 · C-527 · C-530 · C-665 · C-678 · C-579

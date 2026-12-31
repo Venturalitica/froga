@@ -5,5 +5,5 @@
   "init.json"
  ],
  "exit": 2,
- "stdout": "{\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"reason\":\"init_file_not_read\",\"state\":\"unavailable\"}\n"
+ "stdout": "{\"format_version\":\"1.2\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"}],\"protocol_version\":2,\"reason\":\"init_file_not_read\",\"state\":\"unavailable\"}\n"
 }

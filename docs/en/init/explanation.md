@@ -18,16 +18,20 @@ The organisation owner merges this first act. No letters exist before it, so the
 
 A second initial assignment would replace the origin of all the later decisions without saying so. That is why froga rejects the command if the repository has a configuration, a dossier or an open pull request with its letters. Two people who run it at the same moment can still open two requests. Merge one and close the other.
 
+## When one person proposes and approves
+
+A small team can have one person for everything, so froga lets the same person have the `R` and the `A`. The dossier says whether one person did both. An organisation that wants two people says so with `segregation_of_duties`, and froga then does not admit an act that one person opened and merged. The same person can still have both letters if another person has the `R` too, and that other person proposes.
+
 ## Why it never asks
 
 froga also runs in CI and in the hands of other programs. A command that waits for an answer would stop them. When something is missing, froga lists it and ends with exit code 4.
 
 ## What this version does not do
 
-It works with GitHub. It does not check yet that `R` and `A` are different people when the organisation requires it. It cannot change the letters after this act.
+It works with GitHub only. It cannot change the organisation owner, or whether the organisation keeps the two duties apart, after this act.
 
 ---
 
 [Set up a repository](tutorial.md) · [Correct or repeat froga init](how-to.md) · [froga init reference](reference.md) · [Español](../../es/init/explanation.md)
 
-C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459
+C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459 · C-22 · C-1461 · C-1477

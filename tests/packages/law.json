@@ -1,0 +1,44 @@
+{
+  "id": "trial/law",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "requires_usage_license": false,
+  "requires_attested_approval": false,
+  "kind": "classification",
+  "applicability": {
+    "fact": "froga/base:contains_ai_system",
+    "equals": true
+  },
+  "types": [
+    {
+      "id": "trial/law:classification",
+      "class": "act"
+    }
+  ],
+  "regulated_product_legislation": true,
+  "regulatory_classes": [
+    {
+      "id": "trial/law:high",
+      "text": "Synthetic class high.",
+      "citation": "Synthetic Act, article 2",
+      "pending_activations": [
+        "trial/guide",
+        "trial/other",
+        "trial/absent"
+      ]
+    },
+    {
+      "id": "trial/law:low",
+      "text": "Synthetic class low.",
+      "citation": "Synthetic Act, article 2",
+      "pending_activations": []
+    }
+  ],
+  "fields": [
+    {
+      "type": "trial/law:classification",
+      "id": "trial/law:reason",
+      "shape": "text"
+    }
+  ]
+}

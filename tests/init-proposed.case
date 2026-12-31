@@ -5,7 +5,7 @@
   "init.json"
  ],
  "exit": 0,
- "stdout": "{\"act\":\"{id1}\",\"branch\":\"froga/act/{id1}\",\"format_version\":\"1.1\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.2.0-dev\"}],\"protocol_version\":1,\"pull_request\":\"https://github.com/acme/kiosk/pull/7\",\"state\":\"proposed\"}\n",
+ "stdout": "{\"act\":\"{id1}\",\"branch\":\"froga/act/{id1}\",\"format_version\":\"1.2\",\"packages\":[{\"id\":\"froga/base\",\"requires\":[\"acts\",\"signatures\",\"raci\"],\"version\":\"0.3.0-dev\"}],\"protocol_version\":2,\"pull_request\":\"https://github.com/acme/kiosk/pull/7\",\"state\":\"proposed\"}\n",
  "files": {
   "init.json": "{\"repository\": \"{forge}/acme/kiosk\", \"system\": \"kiosk\", \"organization\": {\"owner\": \"Ana\", \"segregation_of_duties\": false}, \"people\": {\"Ana\": {\"account\": \"ana-gh\"}, \"Luis\": {\"account\": \"luis-gh\"}}, \"raci\": {\"froga/base:raci_assignment\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"]}, \"froga/base:package_activation\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"]}, \"froga/base:product_description\": {\"R\": [\"Luis\"], \"A\": [\"Ana\"], \"C\": [\"Ana\"]}}}"
  },
@@ -115,13 +115,13 @@
       "path": ".froga/acts/{id1}.json",
       "mode": "100644",
       "type": "blob",
-      "content": "{\"engine_version\":\"0.5.0-alpha.3\",\"form_version\":\"1.0\",\"repository\":\"{forge}/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}"
+      "content": "{\"engine_version\":\"0.5.0-alpha.4\",\"form_version\":\"1.0\",\"repository\":\"{forge}/acme/kiosk\",\"type\":\"froga/base:raci_assignment\"}"
      },
      {
       "path": ".froga/engine.json",
       "mode": "100644",
       "type": "blob",
-      "content": "{\"engine_version\":\"0.5.0-alpha.3\"}"
+      "content": "{\"engine_version\":\"0.5.0-alpha.4\"}"
      },
      {
       "path": ".froga/keyring.json",
