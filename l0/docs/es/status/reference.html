@@ -7,8 +7,8 @@
 <nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/status/reference.html" lang="en">EN</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Referencia de la orden</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a aria-current="page" href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>Esta referencia cubre la orden <code>froga status</code> de la alfa. Para conocer el proceso completo, consulta <a href="explanation.html">qué es froga y cómo se aprueba una versión</a>.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Referencia de la orden</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a aria-current="page" href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/es/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/es/verify/tutorial.html">froga verify</a></nav><article class="prose"><p>Esta referencia cubre la orden <code>froga status</code> de la alfa. Para conocer el proceso completo, consulta <a href="explanation.html">qué es froga y cómo se aprueba una versión</a>.</p>
 <!-- api -->
 <p><code>froga status [--catalog] [--system FOLDER]</code> lee el sistema del directorio actual o de la carpeta indicada.</p>
 <table>
@@ -62,11 +62,65 @@
 </tr>
 </tbody>
 </table>
-<p>El formato JSON es <code>1.1</code>. El protocolo experimental es <code>1</code>. El paquete base es <code>froga/base</code>, versión <code>0.2.0-dev</code>.</p>
-<p><code>control_plane</code> sólo es verdadero si <code>froga.yaml</code> tiene la línea <code>control_plane: true</code>, y falso si nada en él menciona <code>control_plane</code>. Escrito de otra forma, da <code>configuration_not_read</code>. <code>approvals</code> da cada fusión de un acto: la petición, el commit fusionado, la cuenta y la persona que el expediente liga a esa cuenta. <code>attested</code> siempre es falso, porque una fusión en GitHub no lleva atestación sellada.</p>
-<p><code>packages</code> da los paquetes activos con su versión. El paquete base siempre está activo. Otro paquete está activo cuando la persona que tenía que aprobar su activación la fusionó, y los registros de fusión de ese acto y del primero están en el expediente. También vale con <code>control_plane: true</code>, porque esta versión todavía no exige aprobaciones atestadas. Si no se admite el expediente, sólo está activo el paquete base.</p>
-<p><code>--catalog</code> añade <code>catalog</code>, que dice qué declaran juntos los paquetes activos: los tipos con sus campos, y las exigencias. Un campo es opcional, <code>optional</code>, si ningún paquete activo lo pide. <code>activations</code> da los demás paquetes de este ejecutable, activos o no. <code>needs</code> dice qué hecho debe tener la descripción del producto aprobada antes de la activación. froga aún no lo comprueba. <code>not_loaded</code> enumera los paquetes de este ejecutable que el motor no carga, con el <code>defect</code> de cada uno. froga sólo admite un acto si lleva los campos que un paquete activo pide siempre. Aún no comprueba una exigencia que sólo se aplica con una condición.</p>
-<p><code>product_description</code> da la última descripción aprobada: su acto y sus datos, <code>facts</code>. Un dato está reunido, <code>gathered</code>, con su valor en <code>value</code>, o no reunido, <code>not_gathered</code>. No aparece si no hay ninguna descripción aprobada.</p>
+<p>El formato JSON es <code>1.2</code>. El protocolo experimental es <code>2</code>. El paquete base es <code>froga/base</code>, versión <code>0.3.0-dev</code>.</p>
+<p><code>control_plane</code> sólo es verdadero si <code>froga.yaml</code> tiene la línea <code>control_plane: true</code>, y falso si nada en él menciona <code>control_plane</code>. Escrito de otra forma, da <code>configuration_not_read</code>. <code>approvals</code> da cada fusión de un acto: la petición, el commit fusionado, la cuenta y la persona que el expediente liga a esa cuenta. <code>opened_by</code> dice lo mismo de quien abrió la petición. <code>self_approved</code> es verdadero si una misma persona la abrió y la fusionó, aunque usara dos cuentas, si el expediente liga las dos a esa persona. Es <code>null</code> si el registro de fusión no dice qué persona la abrió: no consta quién fue, el expediente no liga esa cuenta a nadie o la usa un programa. <code>opened_by</code> sólo es <code>null</code> si no consta quién la abrió. <code>personal_signature</code> es <code>signed</code> si el último commit de la rama del acto está vacío, dice que aprueba ese acto y lleva una firma de la persona que fusionó, con una clave que ya estaba en el expediente. Da la huella de esa clave en <code>fingerprint</code>, y en <code>proves</code> lo que prueba. Si no, es <code>unsigned</code>. Ese commit lo hace <a href="../approve/reference.html"><code>froga approve</code></a>. <code>attested</code> siempre es falso, porque ni una fusión en GitHub ni una firma personal son una atestación sellada.</p>
+<p><code>keys</code> da cada clave del expediente: su persona, su huella, el número y el nombre que tenía su cuenta, y el acto que la dio de alta. <code>signatures</code> da cada firma SSH sobre lo que un acto dice ahora, con la persona que tiene esa clave. <code>attribution</code> es <code>not_attributable</code> si el expediente aún no tenía ninguna clave cuando se fusionó el acto. <code>proves</code> es <code>presence</code> si la clave está en una llave de seguridad que alguien tuvo que tocar, y <code>possession</code> si no. froga cree lo que dicen de ello la clave y la firma. La lista está vacía mientras ningún acto da de alta una clave. froga deja fuera las firmas que hace el propio GitHub.</p>
+<p>froga usa <code>git</code> para comprobar que nadie <a href="how-to.html#alguien-cambió-el-expediente-a-mano">cambió el expediente a mano</a>. En cuanto un acto da de alta una clave, también lee toda la historia, y necesita una copia completa del repositorio.</p>
+<p><code>packages</code> da los paquetes activos con su versión. El paquete base siempre está activo. Otro paquete está activo cuando la persona que tenía que aprobar su activación la fusionó, y los registros de fusión de ese acto y del primero están en el expediente. Sigue activo hasta que alguien <a href="../propose/how-to.html#desactiva-un-paquete">lo desactiva</a>, diga lo que diga una descripción o una clasificación posterior. También vale con <code>control_plane: true</code>, porque esta versión todavía no exige aprobaciones atestadas. Si no se admite el expediente, sólo está activo el paquete base.</p>
+<p><code>--catalog</code> añade <code>catalog</code>, que dice qué declaran juntos los paquetes activos: los tipos con sus campos, y las exigencias. Un campo es opcional, <code>optional</code>, si ningún paquete activo lo pide, tampoco con una condición. <code>activations</code> da los demás paquetes de este ejecutable, activos o no. <code>needs</code> dice qué hecho debe tener la descripción del producto aprobada antes de la activación, y sin él froga no la admite. <code>classifications</code> da cada paquete de clasificación de este ejecutable, activo o no: el tipo de su acto, <code>type</code>, si es de una legislación de producto regulado, y sus clases regulatorias con los paquetes a los que lleva cada una. Ahí, <code>needs</code> dice qué necesita antes una clasificación: una descripción del producto aprobada con ese hecho. En cada exigencia, <code>applies</code> es falso si tiene una condición que la última descripción aprobada no cumple. Un hecho sin declarar no cumple ninguna condición. <code>signature_algorithms</code> es la lista cerrada de algoritmos que el motor admite en una firma. <code>use</code> es <code>sign</code> si una clave nueva puede ser de ese tipo, y <code>check</code> si froga sólo comprueba las firmas que ya existen. <code>not_loaded</code> enumera los paquetes de este ejecutable que el motor no carga, con el <code>defect</code> de cada uno. froga sólo admite un acto si lleva los campos que piden los paquetes activos. En una descripción del producto, froga comprueba las condiciones con sus propios hechos, porque es la vigente en cuanto se aprueba.</p>
+<p><code>product_description</code> da la última descripción aprobada que se fusionó: su acto y sus datos, <code>facts</code>. Un dato está reunido, <code>gathered</code>, con su valor en <code>value</code>, o no reunido, <code>not_gathered</code>. No aparece si no hay ninguna descripción aprobada.</p>
+<p><code>classifications</code> da la clasificación vigente de cada paquete de clasificación activo: su acto, su clase regulatoria en <code>regulatory_class</code> y si la legislación es una legislación de producto regulado. Si un paquete tiene varias aprobadas, la vigente es la última que se fusionó. Una clasificación mira la descripción que se fusionó antes que ella.</p>
+<p><code>pending_activations</code> da los paquetes que no están activos y que alguien tiene que activar o descartar todavía. froga no activa ninguno: alguien tiene que proponer cada activación. Cada entrada tiene estos campos:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package</code></td>
+<td>El identificador del paquete</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>La que lleva este ejecutable, o <code>null</code> si no lleva el paquete o no lo carga</td>
+</tr>
+<tr>
+<td><code>classifications</code></td>
+<td>Los actos que llevan ahora al paquete: clasificaciones vigentes de paquetes activos. Puede estar vacía.</td>
+</tr>
+<tr>
+<td><code>withheld_acts</code></td>
+<td>Los actos que quitarían el paquete de la lista, pero cuya aprobación no basta</td>
+</tr>
+</tbody>
+</table>
+<p>Un paquete de una <strong>legislación de producto regulado</strong> es el paquete de clasificación de una de ellas, un paquete al que lleva alguna de sus clases, o un paquete en el que se apoya cualquiera de éstos. Quitar uno de esos paquetes necesita una aprobación atestada, y esta versión de froga no puede atestar ninguna. Por eso, desde que una clase lleva a ese paquete, o alguien lo activa, está activo o está en esta lista. No lo saca de ella ni otra clase, ni otra descripción, ni un descarte, ni una desactivación. Los demás paquetes salen de la lista cuando ninguna clase vigente lleva a ellos, o cuando alguien los descarta.</p>
+<p><code>classifications</code> y <code>pending_activations</code> aparecen juntas, si alguna de las dos tiene algo. Estos tres campos sólo aparecen si tienen algo. Ninguno de los cinco aparece si el expediente no se admite.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué da</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dismissals</code></td>
+<td>Cada acto fusionado que descarta una activación: su <code>act</code>, su <code>package</code>, su motivo en <code>reason</code> y si está aprobado, en <code>approved</code>. No lo está si el paquete es de una legislación de producto regulado.</td>
+</tr>
+<tr>
+<td><code>insufficient_approvals</code></td>
+<td>Las fusiones de los descartes que no están aprobados, con la misma forma que <code>approvals</code>. No están en <code>approvals</code>.</td>
+</tr>
+<tr>
+<td><code>attestation_required</code></td>
+<td>Los actos cuya revisión necesita una aprobación atestada que falta: la última descripción del producto y la última clasificación de cada legislación de producto regulado. También si son las primeras.</td>
+</tr>
+</tbody>
+</table>
 <p>La orden no devuelve los códigos 3, 4 ni 5.</p>
 <!-- api -->
 <h2 id="paquete-base-y-salida">Paquete base y salida</h2>
@@ -105,7 +159,7 @@
 </tr>
 <tr>
 <td><code>types</code></td>
-<td>Los tipos de acto que tiene todo sistema: la asignación de letras, la activación de un paquete y la descripción del producto</td>
+<td>Los tipos de acto que tiene todo sistema: la asignación de letras, la activación de un paquete, el descarte de una activación, la descripción del producto, la clave de una persona y el cambio de versión</td>
 </tr>
 <tr>
 <td><code>fields</code></td>
@@ -114,7 +168,7 @@
 </tbody>
 </table>
 <p>La compilación verifica la firma SSH de los bytes del archivo con la identidad <code>froga-package</code> y el espacio de nombres <code>froga-base-v1</code>. El archivo de confianza de OpenSSH debe autorizar esa identidad con la clave del flujo de publicación. Todos los paquetes se verifican igual. Un solo archivo lleva la firma de cada paquete de <code>packages/</code>, una detrás de otra y en el orden de los nombres de archivo. La consulta usa los paquetes integrados.</p>
-<p><a href="../../../schemas/status-1.1.json">Esquema de las respuestas JSON</a></p>
+<p><a href="../../../schemas/status-1.2.json">Esquema de las respuestas JSON</a></p>
 <h2 id="paquete-de-orientación-de-froga">Paquete de orientación de froga</h2>
 <p>El paquete de orientación de froga, <code>froga/guidance</code>, contiene lo que froga recomienda. Esta edición trata de la descripción del producto. No está activo hasta que alguien lo activa. No necesita licencia de uso, aprobación atestada ni una descripción del producto anterior.</p>
 <table>
@@ -148,8 +202,185 @@
 </tbody>
 </table>
 <p>También pide cada hecho que lee una condición de un paquete activo. Todas sus exigencias son orientación de froga. Este paquete no las convierte en obligaciones legales. Una ley que se aplique a tu producto puede exigir la misma información. Cada una da su origen, <code>origin</code>, su motivo, <code>reason</code>, y su cita, <code>citation</code>, en <a href="../../../packages/guidance.json">el paquete</a>. Rodrigo Cilla Ugarte hace la revisión experta y la firma. froga no publica el paquete sin esa firma, ni si el paquete cambia después.</p>
+<h2 id="paquete-del-reglamento-de-ia">Paquete del Reglamento de IA</h2>
+<p>El paquete del Reglamento de IA, <code>froga/ai-act</code>, contiene las clases regulatorias de un sistema de IA según el Reglamento (UE) 2024/1689, modificado por el Reglamento (UE) 2026/1744. No está activo hasta que alguien lo activa, y sólo se aplica a un producto cuya descripción dice que contiene un sistema de IA. No necesita licencia de uso, y puedes activarlo sin una aprobación atestada. La legislación es de producto regulado. Por eso <code>froga status</code> muestra la última clasificación en <code>attestation_required</code>, y esta versión no puede sacar de la lista un paquete al que llevó una clase. Nada de eso te impide seguir.</p>
+<table>
+<thead>
+<tr>
+<th><code>regulatory_class</code></th>
+<th>Cuándo</th>
+<th>Lleva a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>froga/ai-act:high_risk_product_section_a</code></td>
+<td>Alto riesgo por el producto, como un juguete, un ascensor o un aparato de gas</td>
+<td><code>froga/ai-act-high-risk</code></td>
+</tr>
+<tr>
+<td><code>froga/ai-act:high_risk_product_section_b</code></td>
+<td>Alto riesgo por el producto, como un coche, un dron o una máquina</td>
+<td>Ningún paquete</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:high_risk_use</code></td>
+<td>Alto riesgo por el uso, como seleccionar candidatos a un empleo</td>
+<td><code>froga/ai-act-high-risk</code></td>
+</tr>
+<tr>
+<td><code>froga/ai-act:high_risk_product_section_a_and_use</code></td>
+<td>Alto riesgo por el producto, de la sección A, y por el uso</td>
+<td><code>froga/ai-act-high-risk</code></td>
+</tr>
+<tr>
+<td><code>froga/ai-act:annex_iii_exception</code></td>
+<td>El uso está en la lista del anexo III, pero se aplica una excepción y el producto no lo hace de alto riesgo</td>
+<td><code>froga/ai-act-exception</code></td>
+</tr>
+<tr>
+<td><code>froga/ai-act:not_high_risk</code></td>
+<td>El Reglamento se aplica y no prohíbe el sistema, y ni el producto ni el uso lo hacen de alto riesgo</td>
+<td>Ningún paquete</td>
+</tr>
+</tbody>
+</table>
+<p>Los ejemplos dan una idea de cada clase. Su texto completo tiene todas las condiciones.</p>
+<p>Esta versión no lleva ninguno de los dos paquetes a los que llevan las clases. <code>froga status</code> los muestra pendientes, con <code>version</code> igual a <code>null</code>.</p>
+<p>La clasificación admite además estos campos, todos opcionales. froga no comprueba que concuerden con la clase.</p>
+<table>
+<thead>
+<tr>
+<th>Campo de la clasificación</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>froga/ai-act:reasoning</code></td>
+<td>Por qué el producto tiene esa clase</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:prohibited_practices_check</code></td>
+<td>Cómo has comprobado que el artículo 5 no prohíbe el sistema</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:product_law</code></td>
+<td>El acto legislativo de la Unión del anexo I al que está sujeto el producto</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:annex_iii_use</code></td>
+<td>El uso que figura en el anexo III</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:exception_condition</code></td>
+<td>La condición del artículo 6, apartado 3, que cumple el sistema</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:interacts_with_people</code></td>
+<td>Booleano. El sistema interactúa directamente con personas.</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:generates_synthetic_content</code></td>
+<td>Booleano. El sistema genera audio, imágenes, vídeo o texto sintéticos.</td>
+</tr>
+</tbody>
+</table>
+<p>El paquete no cubre todo el Reglamento:</p>
+<ul>
+<li>No tiene clase para un sistema prohibido o fuera del ámbito de aplicación, ni para un modelo de IA de uso general.</li>
+<li>No tiene ninguna clase llamada «riesgo limitado» o «riesgo mínimo», porque el Reglamento no usa esos nombres.</li>
+<li>No tiene clase para un sistema que es de alto riesgo por un acto legislativo de la sección B si además lo es por uno de la sección A, o si su uso figura en el anexo III.</li>
+<li>No da una lista completa de obligaciones. El texto de algunas clases menciona unas pocas, como el registro, la transparencia o la alfabetización en materia de IA. Puede haber otras.</li>
+</ul>
+<p>Cada clase tiene su texto completo, <code>text</code>, y su cita, <code>citation</code>, en <a href="../../../packages/ai-act.json">el paquete</a>, en inglés. Abajo está traducido. Si algo no coincide, vale el texto del paquete. Rodrigo Cilla Ugarte hace la revisión experta y la firma. froga no publica el paquete sin esa firma, ni si el paquete cambia después.</p>
+<h3 id="texto-de-cada-clase-en-español">Texto de cada clase, en español</h3>
+<h4 id="alto-riesgo-por-el-producto">Alto riesgo por el producto</h4>
+<p><code>froga/ai-act:high_risk_product_section_a</code>. Elige esta clase si se cumple todo esto.</p>
+<ol>
+<li>El sistema de IA es un producto sujeto a una ley europea del anexo I, sección A, o un componente de seguridad de ese producto. Esas leyes tratan, por ejemplo, de juguetes, ascensores y aparatos de gas. Da igual si el sistema se suministra por separado, gratis o para uso propio.</li>
+<li>Según esa ley, un organismo externo e independiente tiene que evaluar el producto por los riesgos para la salud o la seguridad. Si el sistema de IA es un componente, mira el producto del que forma parte. La condición también se cumple si el fabricante puede prescindir de ese organismo al aplicar normas armonizadas.</li>
+<li>El uso no hace que el sistema sea de alto riesgo: no figura en el anexo III, o se aplica la excepción del artículo 6, apartado 3. Esa excepción nunca se aplica si el sistema elabora perfiles, es decir, si usa datos personales de forma automática para evaluar o predecir algo de una persona, como su rendimiento en el trabajo, su situación económica, su salud, sus intereses o su comportamiento.</li>
+<li>El artículo 5 no prohíbe el sistema.</li>
+</ol>
+<p>Además:</p>
+<ul>
+<li>Un sistema de IA es un componente de seguridad si su finalidad es proteger la salud y la seguridad de las personas o los bienes, o si puede ponerlos en peligro cuando falla.</li>
+<li>Mira la versión del anexo I vigente el día en que clasificas el sistema, porque una ley puede pasar de una sección a la otra.</li>
+<li>Detente y pregunta a una persona experta si una ley de la sección B también hace que el sistema sea de alto riesgo.</li>
+<li>Si te acoges a la excepción del artículo 6, apartado 3, comprueba si además tienes que documentarla y registrar el sistema (artículo 6, apartado 4, y artículo 49).</li>
+<li>También hay otras obligaciones, como la formación en IA (artículo 4) y, en algunos casos, la transparencia (artículo 50).</li>
+</ul>
+<h4 id="alto-riesgo-por-el-producto-con-reglas-propias">Alto riesgo por el producto, con reglas propias</h4>
+<p><code>froga/ai-act:high_risk_product_section_b</code>. Elige esta clase si se cumple todo esto.</p>
+<ol>
+<li>El sistema de IA es un producto sujeto a una ley europea del anexo I, sección B, o un componente de seguridad de ese producto. Esas leyes tratan, por ejemplo, de coches, drones y máquinas. Da igual si el sistema se suministra por separado, gratis o para uso propio.</li>
+<li>Según esa ley, un organismo externo e independiente tiene que evaluar el producto por los riesgos para la salud o la seguridad. Si el sistema de IA es un componente, mira el producto del que forma parte. La condición también se cumple si el fabricante puede prescindir de ese organismo al aplicar normas armonizadas.</li>
+</ol>
+<p>Además:</p>
+<ul>
+<li>Un sistema de IA es un componente de seguridad si su finalidad es proteger la salud y la seguridad de las personas o los bienes, o si puede ponerlos en peligro cuando falla.</li>
+<li>Mira la versión del anexo I vigente el día en que clasificas el sistema, porque una ley puede pasar de una sección a la otra.</li>
+<li>A estos sistemas sólo se les aplican unos pocos artículos de este Reglamento. Sus requisitos pueden venir en reglas europeas más detalladas, dictadas en aplicación de la ley de ese producto. froga no los enumera.</li>
+<li>Detente y pregunta a una persona experta si una ley de la sección A también hace que el sistema sea de alto riesgo, o si el uso figura en el anexo III.</li>
+</ul>
+<h4 id="alto-riesgo-por-el-uso">Alto riesgo por el uso</h4>
+<p><code>froga/ai-act:high_risk_use</code>. Elige esta clase si se cumple todo esto.</p>
+<ol>
+<li>El uso figura en el anexo III. Por ejemplo, seleccionar candidatos a un empleo, evaluar a estudiantes o valorar si una persona es solvente.</li>
+<li>No se aplica la excepción del artículo 6, apartado 3. Esa excepción nunca se aplica si el sistema elabora perfiles, es decir, si usa datos personales de forma automática para evaluar o predecir algo de una persona, como su rendimiento en el trabajo, su situación económica, su salud, sus intereses o su comportamiento.</li>
+<li>El producto no hace que el sistema sea de alto riesgo según el artículo 6, apartado 1.</li>
+<li>El artículo 5 no prohíbe el sistema.</li>
+</ol>
+<p>Además:</p>
+<ul>
+<li>También hay otras obligaciones, como el registro de la mayoría de los sistemas (artículo 49), la formación en IA (artículo 4) y, en algunos casos, la transparencia (artículo 50).</li>
+</ul>
+<h4 id="alto-riesgo-por-el-producto-y-por-el-uso">Alto riesgo por el producto y por el uso</h4>
+<p><code>froga/ai-act:high_risk_product_section_a_and_use</code>. Elige esta clase si se cumple todo esto.</p>
+<ol>
+<li>El sistema de IA es un producto sujeto a una ley europea del anexo I, sección A, o un componente de seguridad de ese producto. Esas leyes tratan, por ejemplo, de juguetes, ascensores y aparatos de gas. Da igual si el sistema se suministra por separado, gratis o para uso propio.</li>
+<li>Según esa ley, un organismo externo e independiente tiene que evaluar el producto por los riesgos para la salud o la seguridad. Si el sistema de IA es un componente, mira el producto del que forma parte. La condición también se cumple si el fabricante puede prescindir de ese organismo al aplicar normas armonizadas.</li>
+<li>El uso figura en el anexo III. Por ejemplo, seleccionar candidatos a un empleo, evaluar a estudiantes o valorar si una persona es solvente.</li>
+<li>No se aplica la excepción del artículo 6, apartado 3. Esa excepción nunca se aplica si el sistema elabora perfiles, es decir, si usa datos personales de forma automática para evaluar o predecir algo de una persona, como su rendimiento en el trabajo, su situación económica, su salud, sus intereses o su comportamiento.</li>
+<li>El artículo 5 no prohíbe el sistema.</li>
+</ol>
+<p>Además:</p>
+<ul>
+<li>Un sistema de IA es un componente de seguridad si su finalidad es proteger la salud y la seguridad de las personas o los bienes, o si puede ponerlos en peligro cuando falla.</li>
+<li>Mira la versión del anexo I vigente el día en que clasificas el sistema, porque una ley puede pasar de una sección a la otra.</li>
+<li>Detente y pregunta a una persona experta si una ley de la sección B también hace que el sistema sea de alto riesgo.</li>
+<li>El proveedor tiene que someter el sistema al procedimiento de evaluación de la ley de ese producto. Esa evaluación también tiene que cubrir los requisitos de alto riesgo de este Reglamento (artículo 43, apartado 3).</li>
+<li>También hay otras obligaciones, como el registro de la mayoría de los sistemas (artículo 49), la formación en IA (artículo 4) y, en algunos casos, la transparencia (artículo 50).</li>
+</ul>
+<h4 id="no-es-de-alto-riesgo-por-una-excepción">No es de alto riesgo, por una excepción</h4>
+<p><code>froga/ai-act:annex_iii_exception</code>. Elige esta clase si se cumple todo esto.</p>
+<ol>
+<li>El uso figura en el anexo III. Un uso de esa lista es de alto riesgo, salvo que se cumplan todas las condiciones siguientes.</li>
+<li>El proveedor concluye que el sistema no plantea un riesgo importante de causar un perjuicio a la salud, la seguridad o los derechos fundamentales de las personas, porque cumple una condición del artículo 6, apartado 3. Por ejemplo, sólo está pensado para una tarea de procedimiento limitada, como ordenar por tipo los documentos que llegan.</li>
+<li>El sistema no elabora perfiles, es decir, no usa datos personales de forma automática para evaluar o predecir algo de una persona, como su rendimiento en el trabajo, su situación económica, su salud, sus intereses o su comportamiento.</li>
+<li>El producto no hace que el sistema sea de alto riesgo según el artículo 6, apartado 1.</li>
+<li>El artículo 5 no prohíbe el sistema.</li>
+</ol>
+<p>Además:</p>
+<ul>
+<li>Antes de introducir el sistema en el mercado o ponerlo en servicio, el proveedor tiene que documentar esta evaluación, y registrarse y registrar el sistema en la base de datos de la UE (artículo 6, apartado 4, y artículo 49).</li>
+<li>También hay otras obligaciones, como la formación en IA (artículo 4) y, en algunos casos, la transparencia (artículo 50).</li>
+</ul>
+<h4 id="no-es-de-alto-riesgo">No es de alto riesgo</h4>
+<p><code>froga/ai-act:not_high_risk</code>. Elige esta clase si se cumple todo esto.</p>
+<ol>
+<li>El Reglamento se aplica al sistema.</li>
+<li>El producto no hace que el sistema sea de alto riesgo según el artículo 6, apartado 1.</li>
+<li>El uso no figura en el anexo III.</li>
+<li>El artículo 5 no prohíbe el sistema.</li>
+</ol>
+<p>Además:</p>
+<ul>
+<li>Aun así hay obligaciones, como la formación en IA (artículo 4) y, en algunos casos, la transparencia (artículo 50). froga todavía no las enumera.</li>
+</ul>
 <h2 id="otros-paquetes">Otros paquetes</h2>
-<p>Un paquete añade tipos, campos y exigencias sin cambiar el programa. Esta versión lleva el paquete base y el paquete de orientación de froga. Los <a href="https://github.com/Venturalitica/froga/tree/v0.5.0-alpha.3/tests/packages">paquetes de ensayo</a> enseñan el resto del formato, y sólo los usan las pruebas.</p>
+<p>Un paquete añade tipos, campos, exigencias o clases regulatorias sin cambiar el programa. Esta versión lleva el paquete base, el paquete de orientación de froga y el del Reglamento de IA. Los <a href="https://github.com/Venturalitica/froga/tree/v0.5.0-alpha.4/tests/packages">paquetes de ensayo</a> enseñan el resto del formato, y sólo los usan las pruebas.</p>
 <table>
 <thead>
 <tr>
@@ -164,7 +395,7 @@
 </tr>
 <tr>
 <td><code>kind</code></td>
-<td><code>guidance</code>, de orientación, o <code>standard</code>, de norma</td>
+<td><code>guidance</code>, de orientación, <code>standard</code>, de norma, o <code>classification</code>, de clasificación</td>
 </tr>
 <tr>
 <td><code>depends_on</code></td>
@@ -184,7 +415,7 @@
 </tr>
 <tr>
 <td><code>applicability</code></td>
-<td>Obligatorio en una norma: el hecho que hace aplicable el paquete a un producto, escrito como una <code>condition</code></td>
+<td>Obligatorio en una norma y en un paquete de clasificación: el hecho que hace aplicable el paquete a un producto, escrito como una <code>condition</code></td>
 </tr>
 <tr>
 <td><code>condition</code></td>
@@ -192,8 +423,28 @@
 </tr>
 </tbody>
 </table>
+<p>Un <strong>paquete de clasificación</strong> tiene las clases regulatorias de una legislación. Lleva los campos de la tabla anterior, menos <code>requirement_rules</code>. No tiene mapa de cobertura, y declara exactamente un tipo, de clase <code>act</code>: la clasificación. Lleva además estos:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regulated_product_legislation</code></td>
+<td>Booleano. Verdadero si la legislación exige demostrar la conformidad de un producto regulado.</td>
+</tr>
+<tr>
+<td><code>regulatory_classes</code></td>
+<td>Cada una con su <code>id</code>, su texto en <code>text</code>, la cita que la sostiene en <code>citation</code> y, en <code>pending_activations</code>, los paquetes a los que lleva esa clase. Una clase que no lleva a ninguno tiene la lista vacía.</td>
+</tr>
+</tbody>
+</table>
+<p>El <a href="#paquete-del-reglamento-de-ia">paquete del Reglamento de IA</a> es el único paquete de clasificación de esta versión. Dos de los <a href="https://github.com/Venturalitica/froga/tree/v0.5.0-alpha.4/tests/packages">paquetes de ensayo</a>, <code>trial/law</code> y <code>trial/market</code>, son de legislaciones que no existen.</p>
 <p>Todo nombre que declara un paquete empieza por su identificador y dos puntos, por ejemplo <code>froga/base:product_description</code>. El orden de los paquetes es fijo: cada vez, el siguiente es el primero por identificador que ya tiene sus dependencias en la lista.</p>
-<p>Una activación es un acto de tipo <code>froga/base:package_activation</code> con el <code>package</code> y su <code>version</code>. La propone <a href="../propose/reference.html"><code>froga propose</code></a>. Sólo cuenta para los actos posteriores, según el orden de sus identificadores.</p>
+<p>Una activación es un acto de tipo <code>froga/base:package_activation</code> con el <code>package</code> y su <code>version</code>. La propone <a href="../propose/reference.html"><code>froga propose</code></a>. Sólo cuenta para los actos que se fusionan después. Con <code>active</code> en <code>false</code>, el acto desactiva el paquete. Un acto de tipo <code>froga/base:activation_dismissal</code>, con el <code>package</code> y un motivo en <code>reason</code>, descarta una activación pendiente.</p>
 <p>El motor no carga un paquete con uno de estos defectos:</p>
 <table>
 <thead>
@@ -224,8 +475,12 @@
 <td>Una exigencia no empieza por el identificador del paquete.</td>
 </tr>
 <tr>
+<td><code>class_without_prefix</code></td>
+<td>Una clase regulatoria no empieza por el identificador del paquete.</td>
+</tr>
+<tr>
 <td><code>repeated_definition</code></td>
-<td>Declara dos veces el mismo tipo, campo o exigencia.</td>
+<td>Declara dos veces el mismo tipo, campo, exigencia o clase regulatoria.</td>
 </tr>
 <tr>
 <td><code>type_not_in_dependencies</code></td>
@@ -265,7 +520,23 @@
 </tr>
 <tr>
 <td><code>applicability_not_declared</code></td>
-<td>Es una norma y no dice qué hecho la hace aplicable.</td>
+<td>Es una norma o un paquete de clasificación y no dice qué hecho lo hace aplicable.</td>
+</tr>
+<tr>
+<td><code>regulated_legislation_not_declared</code></td>
+<td>Es un paquete de clasificación, y <code>regulated_product_legislation</code> falta o no es verdadero ni falso.</td>
+</tr>
+<tr>
+<td><code>classification_with_requirement_rules</code></td>
+<td>Es un paquete de clasificación y lleva exigencias.</td>
+</tr>
+<tr>
+<td><code>classification_without_one_act_type</code></td>
+<td>Es un paquete de clasificación y no declara exactamente un tipo, de clase <code>act</code>.</td>
+</tr>
+<tr>
+<td><code>regulatory_class_not_valid</code></td>
+<td>Es un paquete de clasificación sin clases regulatorias. O a alguna le falta su texto, su cita o su lista de paquetes, nombra un paquete dos veces o sin la forma de un identificador, o lleva un dato que el motor no sabe leer.</td>
 </tr>
 </tbody>
 </table>
@@ -280,7 +551,7 @@
 <tbody>
 <tr>
 <td>Ejecutable</td>
-<td><code>0.5.0a3</code></td>
+<td><code>0.5.0a4</code></td>
 </tr>
 <tr>
 <td>Sistema</td>
@@ -291,6 +562,10 @@
 <td>Python 3.11 o posterior y uv</td>
 </tr>
 <tr>
+<td>Para dar de alta y comprobar claves</td>
+<td>Git y OpenSSH 8.9 o posterior</td>
+</tr>
+<tr>
 <td>Pruebas desde fuentes</td>
 <td>Rust 1.95.0, un compilador de C, Git, OpenSSH, OpenSSL y jsonschema 4.x. Cargo descarga las dependencias la primera vez</td>
 </tr>
@@ -299,15 +574,16 @@
 <p>El wheel contiene el ejecutable. El ZIP contiene fuentes, instrucciones, matriz de requisitos y resultados. SHA256SUMS identifica ambos archivos. La versión de la orden y la del paquete base son independientes.</p>
 <h2 id="contrato-de-esta-versión">Contrato de esta versión</h2>
 <ul>
-<li>CLI · <code>0.5.0a3</code></li>
-<li>JSON · <code>1.1</code></li>
-<li>Protocolo · <code>1</code></li>
+<li>CLI · <code>0.5.0a4</code></li>
+<li>JSON · <code>1.2</code></li>
+<li>Protocolo · <code>2</code></li>
 <li>ID · <code>froga/base</code></li>
-<li>Versión · <code>0.2.0-dev</code></li>
+<li>Versión · <code>0.3.0-dev</code></li>
+<li>Otro paquete · <code>froga/ai-act</code> · <code>0.1.0-dev</code></li>
 <li>Otro paquete · <code>froga/guidance</code> · <code>0.1.0-dev</code></li>
 </ul>
 <p>El paquete de validación da el resultado de cada requisito en <code>matrix.csv</code>. No todos están completos.</p>
-<p>C-1088 · C-1089 · C-1094 · C-1096 · C-1098 · C-1099 · C-1265 · C-1267 · C-1274 · C-1275 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1292 · C-1299 · C-1310 · C-1332 · C-1383 · C-1393 · C-1399 · C-1400 · C-1407 · C-1408 · C-1409 · C-1410 · C-1422 · C-1424 · C-1425 · C-1427 · C-1429 · C-1438 · C-1449 · C-1457 · C-1458 · C-1459 · C-191 · C-23 · C-277 · C-278 · C-282 · C-301 · C-332 · C-359 · C-493 · C-517 · C-518 · C-540 · C-541 · C-552 · C-569 · C-6 · C-647 · C-718 · C-72 · C-779</p>
+<p>C-1041 · C-1088 · C-1089 · C-1094 · C-1096 · C-1098 · C-1099 · C-11 · C-1265 · C-1267 · C-1274 · C-1275 · C-1276 · C-1277 · C-1278 · C-1282 · C-1283 · C-1284 · C-1288 · C-1292 · C-1299 · C-1310 · C-1311 · C-1332 · C-1370 · C-1383 · C-1393 · C-1399 · C-1400 · C-1404 · C-1407 · C-1408 · C-1409 · C-1410 · C-1422 · C-1424 · C-1425 · C-1427 · C-1429 · C-1430 · C-1431 · C-1432 · C-1433 · C-1438 · C-1449 · C-1450 · C-1451 · C-1454 · C-1455 · C-1457 · C-1458 · C-1459 · C-1460 · C-1461 · C-1462 · C-1463 · C-1464 · C-1465 · C-1466 · C-1467 · C-1468 · C-1469 · C-1470 · C-1475 · C-1476 · C-1477 · C-15 · C-154 · C-16 · C-17 · C-191 · C-2 · C-22 · C-23 · C-277 · C-278 · C-279 · C-282 · C-301 · C-332 · C-343 · C-354 · C-357 · C-358 · C-359 · C-360 · C-361 · C-4 · C-493 · C-510 · C-511 · C-517 · C-518 · C-519 · C-527 · C-529 · C-530 · C-540 · C-541 · C-552 · C-56 · C-563 · C-569 · C-579 · C-6 · C-619 · C-621 · C-622 · C-647 · C-665 · C-676 · C-678 · C-709 · C-711 · C-718 · C-72 · C-779</p>
 <hr/>
 <p><a href="tutorial.html">Primeros pasos</a> · <a href="how-to.html">Retirar froga</a> · <a href="explanation.html">Qué es froga y cómo se aprueba una versión</a> · <a href="../../en/status/reference.html">English</a></p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>

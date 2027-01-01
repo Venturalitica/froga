@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Corrige o repite una aprobación · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/approve/how-to.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Corrige o repite una aprobación</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/approve/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/approve/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/approve/reference.html">Referencia</a><a href="../../../../l0/docs/es/approve/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/es/verify/tutorial.html">froga verify</a></nav><article class="prose"><p><code>froga approve</code> responde con una línea de JSON. Mira primero <code>state</code> y después el motivo. Si la respuesta no lleva <code>branch</code>, la rama del acto no ha cambiado.</p>
+<h2 id="la-orden-se-rechaza">La orden se rechaza</h2>
+<table>
+<thead>
+<tr>
+<th>Motivo</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>revision_not_proposed</code></td>
+<td>Ninguna petición abierta de este sistema propone ahora esa revisión. Puede que alguien haya añadido un commit. Lee otra vez el último commit y da su nombre.</td>
+</tr>
+<tr>
+<td><code>revision_proposed_more_than_once</code></td>
+<td>Dos peticiones abiertas proponen esa misma revisión, y froga no puede saber cuál leíste. Cierra una de las dos.</td>
+</tr>
+<tr>
+<td><code>approver_not_accountable</code></td>
+<td>No tienes la <code>A</code> de este tipo de acto. Pídeselo a quien la tiene.</td>
+</tr>
+<tr>
+<td><code>approver_without_identity</code></td>
+<td>El expediente no liga la cuenta del token a ninguna persona. Usa tu propio token.</td>
+</tr>
+<tr>
+<td><code>key_not_linked</code></td>
+<td>El expediente no tiene esa clave. <a href="../propose/how-to.html#da-de-alta-tu-clave">Dala de alta</a>, o da la que diste de alta.</td>
+</tr>
+<tr>
+<td><code>signer_is_not_the_key_holder</code></td>
+<td>La clave es de una persona y la cuenta del token es de otra. Usa la clave y el token de la misma persona.</td>
+</tr>
+<tr>
+<td><code>key_not_authorized</code></td>
+<td>El acto da de alta una clave, y tu firma no es la que necesita. <a href="../propose/how-to.html#da-de-alta-tu-clave">Mira quién tiene que firmar</a>.</td>
+</tr>
+<tr>
+<td><code>proposer_is_the_approver</code></td>
+<td>La organización separa las dos funciones, y tú abriste esta petición. Otra persona con la <code>R</code> tiene que proponer el acto.</td>
+</tr>
+<tr>
+<td><code>proposer_not_a_known_person</code></td>
+<td>La organización separa las dos funciones, y la petición la abrió un programa o una cuenta que el expediente no liga a nadie. Una persona con la <code>R</code> tiene que proponer el acto.</td>
+</tr>
+<tr>
+<td><code>copy_out_of_date</code></td>
+<td>Tu copia y la rama principal no dicen lo mismo. Ve a la rama principal, ejecuta <code>git pull</code> y repite.</td>
+</tr>
+<tr>
+<td><code>merge_commits_not_allowed</code></td>
+<td>El repositorio no permite los commits de fusión. <a href="#permite-los-commits-de-fusión">Permítelos</a>.</td>
+</tr>
+<tr>
+<td><code>not_an_act_of_this_system</code></td>
+<td>La petición no añade el fichero de su acto, o va a otra rama. No la apruebes.</td>
+</tr>
+<tr>
+<td><code>act_changes_the_record</code></td>
+<td>La petición también cambia o añade otros ficheros del expediente, o del expediente de otro sistema. No la apruebes.</td>
+</tr>
+<tr>
+<td><code>act_not_after_the_others</code></td>
+<td>El nombre del acto va antes que el del último del expediente, o es el mismo. Alguien lo hizo a mano. Proponlo otra vez con <code>froga propose</code>.</td>
+</tr>
+<tr>
+<td><code>acts_awaiting_approval</code></td>
+<td>Un acto de tu copia aún no tiene registro de fusión. Espera a que acabe el flujo, ejecuta <code>git pull</code> y repite.</td>
+</tr>
+<tr>
+<td><code>key_not_attributable</code>, <code>signature_not_valid</code>, <code>signature_algorithm_not_admitted</code>, <code>presence_not_proven</code>, <code>key_not_proven</code></td>
+<td>Un commit que ya está en la petición lleva una firma que froga no admite, o le falta una que necesita. Hay que proponer el acto otra vez. <a href="../status/how-to.html#froga-no-admite-una-firma">Mira qué significa cada motivo</a>.</td>
+</tr>
+<tr>
+<td><code>engine_version_not_known</code>, <code>engine_version_not_later</code></td>
+<td>En un cambio de versión, instala la versión de froga que nombra la petición y repite. En cualquier otro acto, no lo apruebes.</td>
+</tr>
+<tr>
+<td><code>initial_raci_not_recorded</code></td>
+<td>La carpeta no tiene actos. Comprueba que estás en la rama principal, y <code>--system</code>. El primer acto no puede llevar firma personal, porque el expediente aún no tiene ninguna clave.</td>
+</tr>
+<tr>
+<td><code>record_not_admitted</code></td>
+<td>Tu copia del expediente tiene un problema. Ejecuta <code>froga status</code> y corrige lo que diga.</td>
+</tr>
+</tbody>
+</table>
+<p>Con cualquier otro motivo, froga no admitiría el acto después de la fusión. No lo apruebes. La guía para <a href="../propose/how-to.html">corregir una propuesta</a> explica cada motivo a quien lo propuso.</p>
+<h2 id="permite-los-commits-de-fusión">Permite los commits de fusión</h2>
+<p>Las formas <em>squash</em> y <em>rebase</em> crean commits nuevos y dejan los firmados fuera de la rama principal. froga no registra un acto que se fusionó así.</p>
+<p>En GitHub, abre <strong>Settings</strong>, <strong>General</strong>. En <strong>Pull requests</strong>, marca <strong>Allow merge commits</strong>. Para evitar errores, desmarca las otras dos. Si una regla de la rama pide una historia lineal, GitHub no puede crear ahí commits de fusión. Quien administra tiene que quitar esa regla.</p>
+<p>Si una regla de la rama tiene <strong>Require signed commits</strong>, GitHub sólo acepta commits que pueda verificar él mismo. Los que crea froga <a href="explanation.html#por-qué-github-dice-unverified">aparecen como Unverified</a>, y GitHub puede impedir la fusión. Quien administra tiene que quitar esa regla.</p>
+<h2 id="usa-una-llave-de-seguridad">Usa una llave de seguridad</h2>
+<p>Una llave de seguridad te pide que la toques cada vez, y por eso su firma prueba más. <code>proves</code> dice <code>presence</code>, presencia. Con una clave en un fichero dice <code>possession</code>, posesión.</p>
+<ol>
+<li>Crea la clave con <code>ssh-keygen -t ed25519-sk</code>. Si tu llave no lo admite, usa <code>ecdsa-sk</code>.</li>
+<li><a href="../propose/how-to.html#da-de-alta-tu-clave">Dala de alta</a> como cualquier otra clave.</li>
+<li>Da su fichero en <code>--key</code>, y toca la llave cuando parpadee.</li>
+</ol>
+<p>No crees la clave con la opción <code>no-touch-required</code>. froga no firma sin un toque, y responde <code>key_not_usable</code>. Si firmas con git, <code>froga status</code> responde <code>presence_not_proven</code>, y hay que proponer el acto otra vez.</p>
+<h2 id="la-aprobación-no-aparece-como-firmada">La aprobación no aparece como firmada</h2>
+<p>Si <code>personal_signature</code> dice <code>unsigned</code> después de la fusión, ha pasado una de estas cosas:</p>
+<ul>
+<li><strong>Hay un commit después de la firma.</strong> La firma no cubre lo que vino después.</li>
+<li><strong>Fusionó otra persona.</strong> La firma tiene que ser de quien fusionó.</li>
+<li><strong>El commit firmado cambia ficheros.</strong> Sólo un commit vacío es una aprobación.</li>
+<li><strong>El commit lleva otro mensaje.</strong> Con git, tiene que ser justo el de <a href="reference.html#qué-escribe">la referencia</a>.</li>
+<li><strong>Es el primer acto, o uno anterior a tu clave.</strong> El expediente aún no la tenía.</li>
+</ul>
+<p>La aprobación sigue valiendo, porque esta versión no exige una firma. Si la necesitas firmada, <a href="../record/how-to.html">deshaz el acto</a> y proponlo otra vez.</p>
+<h2 id="la-clave-o-github-no-responden-como-se-espera">La clave o GitHub no responden como se espera</h2>
+<ul>
+<li><strong><code>key_file_not_read</code>.</strong> No hay ningún fichero con ese nombre y <code>.pub</code>. <code>--key</code> lleva el nombre sin <code>.pub</code>.</li>
+<li><strong><code>key_not_valid</code> o <code>key_algorithm_not_admitted</code>.</strong> Ese fichero no tiene una clave pública que froga admita. <code>signature_algorithms</code>, en <code>froga status --catalog</code>, enumera los tipos.</li>
+<li><strong><code>key_not_usable</code>.</strong> OpenSSH no ha firmado, o nadie tocó la llave de seguridad. Si falló OpenSSH, su propio mensaje dice por qué.</li>
+<li><strong><code>commit_not_as_signed</code>.</strong> GitHub guardó un commit que no es el que firmaste. froga no lo ha puesto en la rama. Repite, y si vuelve a pasar, avisa al proyecto froga.</li>
+<li><strong><code>forge_refused</code> con 422.</strong> Alguien añadió un commit mientras firmabas. Lee otra vez el último commit.</li>
+<li><strong><code>forge_refused</code> con 403 o 404.</strong> La cuenta del token no puede escribir en el repositorio.</li>
+<li><strong><code>forge_unreachable</code> o <code>forge_answer_not_valid</code>.</strong> Mira la rama del acto antes de repetir: puede que tu firma ya esté.</li>
+</ul>
+<p>Los demás motivos son los de <a href="../propose/how-to.html">froga propose</a>.</p>
+<hr/>
+<p><a href="tutorial.html">Clasificar el producto y firmar la clase</a> · <a href="reference.html">Referencia de froga approve</a> · <a href="explanation.html">Qué prueba tu firma</a> · <a href="../../en/approve/how-to.html">English</a></p>
+<p>C-4 · C-279 · C-519 · C-563 · C-1427 · C-1429 · C-1461 · C-1462 · C-1463 · C-1464 · C-1465 · C-1466 · C-343 · C-358 · C-1278</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Classify the product and sign the class · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/approve/tutorial.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Classify the product and sign the class</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a aria-current="page" href="../../../../l0/docs/en/approve/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/approve/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/approve/reference.html">Reference</a><a href="../../../../l0/docs/en/approve/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><p>In this tutorial you will write down which class the museum kiosk has under the AI Act, the European law on artificial intelligence. <code>Luis</code> proposes the class. <code>Ana</code> reads it, signs it with her own key and merges it. At the end, the dossier says which class the product has, why, and that the key of <code>Ana</code> signed exactly that.</p>
+<p><strong>The class on this page is only an example.</strong> It is not legal advice, and your product can have another one. froga keeps the class that the team decides, and does not check whether it is the right one.</p>
+<p>Start from the repository of <a href="../propose/tutorial.html">the previous tutorial</a>, when <code>froga status</code> says <code>recorded</code>. You need two terminals, each with its own copy of the repository and with the token of one person in <code>GITHUB_TOKEN</code>: one for <code>Luis</code> and one for <code>Ana</code>. Do not use the token of another person.</p>
+<p>After each proposal, <code>Ana</code> merges it with <strong>Create a merge commit</strong>. Wait for the merge record, and both run <code>git pull</code> on the default branch before the next step.</p>
+<h2 id="1-luis-gives-the-letters-for-the-classification">1. Luis gives the letters for the classification</h2>
+<p>Classification is an act type that has no letters yet: nobody can propose it or approve it. Save this file as <code>act.json</code>, outside the repository. It has all the letters, because it replaces the previous ones. Change the names to your GitHub accounts.</p>
+<pre><code class="language-json">{
+  "type": "froga/base:raci_assignment",
+  "raci": {
+    "froga/base:raci_assignment": { "R": ["luis-gh"], "A": ["ana-gh"] },
+    "froga/base:package_activation": { "R": ["luis-gh"], "A": ["ana-gh"] },
+    "froga/base:product_description": { "R": ["luis-gh"], "A": ["ana-gh"], "C": ["ana-gh"] },
+    "froga/ai-act:classification": { "R": ["luis-gh"], "A": ["ana-gh"] }
+  }
+}
+</code></pre>
+<p>Propose the change:</p>
+<pre><code class="language-sh">froga propose act.json
+</code></pre>
+<h2 id="2-ana-links-her-key">2. Ana links her key</h2>
+<p>Follow the steps in <a href="../propose/how-to.html#link-your-key">Link your key</a>, with your account and your token. In the example, <code>Ana</code> is the organisation owner, so her first key does not need the signature of anybody else.</p>
+<h2 id="3-check-that-the-ai-act-applies">3. Check that the AI Act applies</h2>
+<p>Do it before you activate the package of the AI Act, because this version of froga cannot take it out completely afterwards. Read the first two steps of <a href="../propose/how-to.html#choose-a-class-of-the-ai-act">Choose a class</a>:</p>
+<ul>
+<li><strong>Scope.</strong> If the AI Act does not apply to the product, stop.</li>
+<li><strong>Prohibited practices.</strong> If Article 5 prohibits the system, stop. No class makes it lawful.</li>
+</ul>
+<h2 id="4-luis-writes-the-class">4. Luis writes the class</h2>
+<p>Save this file as <code>class.json</code>, outside the repository. It says the class, how the prohibited practices were checked, whether the system deals with people or generates content, and why this class was chosen:</p>
+<pre><code class="language-json">{
+  "type": "froga/ai-act:classification",
+  "regulatory_class": "froga/ai-act:not_high_risk",
+  "froga/ai-act:prohibited_practices_check": "We read each point of Article 5. The kiosk does none of those things.",
+  "froga/ai-act:interacts_with_people": true,
+  "froga/ai-act:generates_synthetic_content": false,
+  "froga/ai-act:reasoning": "The Regulation applies: the museum offers the kiosk to its visitors. The kiosk only shows the way. No law of Annex I asks an external body to assess it, and nobody's safety depends on it: the museum has its own emergency signs. Annex III does not list this use."
+}
+</code></pre>
+<p>Propose it now, before you activate the package, to see what happens when a step is missing:</p>
+<pre><code class="language-console">$ froga propose class.json
+{"format_version":"1.2","packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.3.0-dev"},{"id":"froga/guidance","requires":[],"version":"0.1.0-dev"}],"protocol_version":2,"rejection":{"code":"act_type_not_active","missing":[],"needs":[{"act":null,"lacks":"approval","package":"froga/ai-act","type":"froga/base:package_activation"}],"type":"froga/ai-act:classification"},"state":"rejected"}
+</code></pre>
+<p><code>needs</code> names what is missing: the approved activation of the package <code>froga/ai-act</code>. froga has written nothing on GitHub. If somebody opened the pull request by hand, <code>froga approve</code> would not sign it either, for the same reason.</p>
+<h2 id="5-luis-activates-the-package">5. Luis activates the package</h2>
+<p>Change the content of <code>act.json</code>:</p>
+<pre><code class="language-json">{
+  "type": "froga/base:package_activation",
+  "package": "froga/ai-act",
+  "version": "0.1.0-dev"
+}
+</code></pre>
+<pre><code class="language-console">$ froga propose act.json
+{"act":"019b5e10-5d38-7001-8af3-1c62d97e04b5","branch":"froga/act/019b5e10-5d38-7001-8af3-1c62d97e04b5","format_version":"1.2","packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.3.0-dev"},{"id":"froga/guidance","requires":[],"version":"0.1.0-dev"}],"protocol_version":2,"pull_request":"https://github.com/acme/kiosk/pull/17","revision":"26f1b0fbf37adc788ed8090a7568caded44c261b","state":"proposed"}
+</code></pre>
+<p><code>Ana</code> merges the pull request. Wait for its merge record and run <code>git pull</code>.</p>
+<h2 id="6-luis-proposes-the-class">6. Luis proposes the class</h2>
+<pre><code class="language-console">$ froga propose class.json
+{"act":"019b5e47-2c10-7001-b3a9-61f0d84e72c5","branch":"froga/act/019b5e47-2c10-7001-b3a9-61f0d84e72c5","format_version":"1.2","packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.3.0-dev"},{"id":"froga/ai-act","requires":[],"version":"0.1.0-dev"},{"id":"froga/guidance","requires":[],"version":"0.1.0-dev"}],"protocol_version":2,"pull_request":"https://github.com/acme/kiosk/pull/19","revision":"46d05f0fdab4e83d7c7464af0bb54642cec39713","state":"proposed"}
+</code></pre>
+<h2 id="7-ana-reads-the-class-and-signs-it">7. Ana reads the class and signs it</h2>
+<p>Open the pull request on GitHub. Under <strong>Commits</strong>, open the last one and read the file of the act. Its address ends with the full name of the commit, which has 40 signs. Copy it: that is the revision that you will sign. If you do not agree with the class, do not sign it, and close the pull request.</p>
+<p>In your copy of the default branch, write that revision and the path of your private key:</p>
+<pre><code class="language-console">$ froga approve 46d05f0fdab4e83d7c7464af0bb54642cec39713 --key ~/.ssh/id_ed25519
+{"act":"019b5e47-2c10-7001-b3a9-61f0d84e72c5","approved_revision":"46d05f0fdab4e83d7c7464af0bb54642cec39713","branch":"froga/act/019b5e47-2c10-7001-b3a9-61f0d84e72c5","content":{"engine_version":"0.5.0-alpha.4","form_version":"1.0","froga/ai-act:generates_synthetic_content":false,"froga/ai-act:interacts_with_people":true,"froga/ai-act:prohibited_practices_check":"We read each point of Article 5. The kiosk does none of those things.","froga/ai-act:reasoning":"The Regulation applies: the museum offers the kiosk to its visitors. The kiosk only shows the way. No law of Annex I asks an external body to assess it, and nobody's safety depends on it: the museum has its own emergency signs. Annex III does not list this use.","regulatory_class":"froga/ai-act:not_high_risk","type":"froga/ai-act:classification"},"fingerprint":"SHA256:MZrdZkXMY9wtvgjIcpsgXHwFbNhx90Fp7GrJMWI8quY","format_version":"1.2","packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.3.0-dev"},{"id":"froga/ai-act","requires":[],"version":"0.1.0-dev"},{"id":"froga/guidance","requires":[],"version":"0.1.0-dev"}],"person":"019b5c1e-7a40-7002-8e51-c4d7903ab2f8","protocol_version":2,"proves":"possession","pull_request":"https://github.com/acme/kiosk/pull/19","revision":"cb4efe99d7267747e13ac13d126f71d8bc4bbce4","state":"signed"}
+</code></pre>
+<p>If your key has a passphrase, OpenSSH asks you for it. froga does not see it. <code>content</code> shows what you signed. Check that it is what you read. froga added one empty commit to the branch of the act: <code>revision</code>, with your signature. It has not merged anything.</p>
+<p>If somebody changes the proposal while you read it, froga says <code>revision_not_proposed</code> and signs nothing. Read the new revision.</p>
+<h2 id="8-ana-merges-the-class">8. Ana merges the class</h2>
+<p>Open the address in <code>pull_request</code>. Check that the last commit is the one in <code>revision</code>, and merge with <strong>Create a merge commit</strong>. Your signature has to be the last commit. If there is another one after it, sign again. GitHub shows it as <strong>Unverified</strong>. That is expected, and <a href="explanation.html#why-github-says-unverified">the explanation</a> says why.</p>
+<h2 id="9-see-the-signed-class">9. See the signed class</h2>
+<p>Wait for the merge record, and run <code>git pull</code> and <code>froga status</code>. The answer contains this, among other things:</p>
+<pre><code class="language-json">{
+  "approvals": [
+    {
+      "account": {
+        "id": 11,
+        "login": "ana-gh"
+      },
+      "act": "019b5e47-2c10-7001-b3a9-61f0d84e72c5",
+      "attested": false,
+      "merged_head": "cb4efe99d7267747e13ac13d126f71d8bc4bbce4",
+      "opened_by": {
+        "id": 12,
+        "login": "luis-gh",
+        "person": "019b5c1e-7a40-7003-b126-90fae3d8472c"
+      },
+      "person": "019b5c1e-7a40-7002-8e51-c4d7903ab2f8",
+      "personal_signature": {
+        "fingerprint": "SHA256:MZrdZkXMY9wtvgjIcpsgXHwFbNhx90Fp7GrJMWI8quY",
+        "proves": "possession",
+        "state": "signed"
+      },
+      "request": "19",
+      "self_approved": false
+    }
+  ],
+  "classifications": [
+    {
+      "act": "019b5e47-2c10-7001-b3a9-61f0d84e72c5",
+      "package": "froga/ai-act",
+      "regulated_product_legislation": true,
+      "regulatory_class": "froga/ai-act:not_high_risk"
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li><strong><code>classifications</code></strong> gives the class in force and the act that approved it.</li>
+<li><strong><code>personal_signature</code></strong> says that the key with that fingerprint signed the approval.</li>
+<li><strong><code>attested</code></strong> is false: no separate service has checked who approved. This version cannot do that yet. <a href="explanation.html">Read what each one proves</a>.</li>
+</ul>
+<p>If a system is not high risk, it can still have duties. For example, this kiosk deals with people, and Article 50 can require you to tell them. froga does not list those duties yet.</p>
+<p>In <a href="../verify/tutorial.html">the next tutorial</a>, somebody from outside checks the signature without asking GitHub for anything.</p>
+<hr/>
+<p><a href="how-to.html">Correct or repeat an approval</a> · <a href="reference.html">froga approve reference</a> · <a href="explanation.html">What your signature proves</a> · <a href="../../es/approve/tutorial.html">Español</a></p>
+<p>C-4 · C-279 · C-519 · C-563 · C-1427 · C-1429 · C-1461 · C-1462 · C-1463 · C-1464 · C-1465 · C-1466 · C-343 · C-358 · C-1278</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

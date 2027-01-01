@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Solve a check that fails · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/verify/how-to.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Solve a check that fails</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/verify/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/en/verify/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/verify/reference.html">Reference</a><a href="../../../../l0/docs/en/verify/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/approve/tutorial.html">froga approve</a></nav><article class="prose"><p>If froga does not say <code>verified</code>, the check does not prove that the person approved the act. The reason tells you what to ask for.</p>
+<h2 id="the-check-is-rejected">The check is rejected</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fingerprint_does_not_match</code></td>
+<td>Check first that you typed it well. If you did, another key signed the approval. Ask for the fingerprint again, in a way that does not go through whoever gave you the copy. If it is the same, do not accept the approval. Do not take the fingerprint from the dossier itself: it always matches.</td>
+</tr>
+<tr>
+<td><code>approval_not_signed</code></td>
+<td>The person who merged did not sign. The approval has the merge on GitHub and nothing more. It also happens if another person signed, if somebody added a commit after the signature, or if that person had no key in the dossier yet. The first act is always like that.</td>
+</tr>
+<tr>
+<td><code>act_not_approved</code></td>
+<td>The act is in the dossier, and its merge record is not. Ask for a more recent copy.</td>
+</tr>
+<tr>
+<td><code>act_not_in_the_record</code></td>
+<td>No act has that identity. Look for it in <code>froga status</code>. Check that you are at the root of the copy. If the system is in a folder, give <code>--system</code>.</td>
+</tr>
+<tr>
+<td>Another code, such as <code>act_changed_after_its_merge</code></td>
+<td>froga does not admit the dossier. Tell the organisation the code and ask them to correct it. These guides explain the codes: <a href="../status/how-to.html">status</a>, <a href="../record/how-to.html">record</a> and <a href="../propose/how-to.html">propose</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-copy-cannot-be-read">The copy cannot be read</h2>
+<ul>
+<li><strong><code>history_altered</code>.</strong> What an object of the history holds does not match its name. The copy is damaged, or somebody changed it. Ask for another one, and do not accept this one.</li>
+<li><strong><code>history_incomplete</code>.</strong> The copy does not have all the commits. Ask for a complete one.</li>
+<li><strong><code>history_not_read</code>.</strong> <code>git</code> is not installed, the folder is not a repository of git, or something is missing in it. Git also refuses a folder that belongs to another user. Do not copy it, and do not tell git to trust it: ask for the address of the repository or for a file made with <code>git bundle</code>, and use <code>git clone</code>.</li>
+<li><strong><code>configuration_not_read</code>.</strong> A file of the dossier is damaged or missing. Ask for another copy.</li>
+<li><strong><code>engine_version_mismatch</code>.</strong> Install the version of froga in <code>engine_version</code>.</li>
+<li><strong><code>usage</code>.</strong> Look at the order: the act, <code>--fingerprint</code> with the whole fingerprint, and then <code>--system</code>.</li>
+</ul>
+<h2 id="prepare-the-copy-for-somebody-else">Prepare the copy for somebody else</h2>
+<p>If your organisation gives the dossier, do this:</p>
+<ol>
+<li>Make a file with the whole history: <code>git bundle create kiosk.bundle HEAD main</code>. If your default branch has another name, write it in the place of <code>main</code>.</li>
+<li>Look for the act in <code>approvals</code>, in the answer of <code>froga status</code>, and give its identity.</li>
+<li>Get the fingerprint from the key of the person, and not from the dossier: <code>ssh-keygen -l -f KEY.pub</code>.</li>
+<li>Send the fingerprint through another channel, not with the file.</li>
+</ol>
+<hr/>
+<p><a href="tutorial.html">Check who signed an approval</a> · <a href="reference.html">froga verify reference</a> · <a href="explanation.html">What the check proves</a> · <a href="../../es/verify/how-to.html">Español</a></p>
+<p>C-1404 · C-1427 · C-1467 · C-1468 · C-1469 · C-1470</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

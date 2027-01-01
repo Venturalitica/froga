@@ -7,8 +7,8 @@
 <nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/init/how-to.html" lang="en">EN</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Corrige o repite froga init</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/init/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/init/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/init/reference.html">Referencia</a><a href="../../../../l0/docs/es/init/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><p><code>froga init</code> contesta con una línea de JSON. Mira primero <code>state</code> y después el motivo.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Corrige o repite froga init</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/init/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/init/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/init/reference.html">Referencia</a><a href="../../../../l0/docs/es/init/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/es/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/es/verify/tutorial.html">froga verify</a></nav><article class="prose"><p><code>froga init</code> contesta con una línea de JSON. Mira primero <code>state</code> y después el motivo.</p>
 <h2 id="faltan-datos">Faltan datos</h2>
 <p>Con <code>requires_person</code>, <code>missing</code> enumera todo lo que tiene que aportar una persona. Corrige el fichero y repite la orden. No se ha escrito nada.</p>
 <ul>
@@ -29,7 +29,7 @@
 <tbody>
 <tr>
 <td><code>raci_exists</code></td>
-<td>El sistema ya tiene sus letras. No repitas la orden.</td>
+<td>El sistema ya tiene sus letras. No repitas la orden. Para cambiarlas, <a href="../propose/how-to.html#cambia-las-letras">propón otras</a>.</td>
 </tr>
 <tr>
 <td><code>configuration_exists</code></td>
@@ -48,6 +48,10 @@
 <td>Una petición abierta ya propone las letras. Fusiónala, o ciérrala y repite.</td>
 </tr>
 <tr>
+<td><code>merge_commits_not_allowed</code></td>
+<td>El repositorio no permite los commits de fusión. <a href="../approve/how-to.html#permite-los-commits-de-fusión">Permítelos</a>.</td>
+</tr>
+<tr>
 <td><code>letter_without_forge_account</code></td>
 <td>Alguien con una letra no tiene cuenta de GitHub en el fichero, o la cuenta no existe o es de una organización.</td>
 </tr>
@@ -62,6 +66,18 @@
 <tr>
 <td><code>more_than_one_accountable</code></td>
 <td>Un acto tiene más de una <code>A</code>. Deja una.</td>
+</tr>
+<tr>
+<td><code>proposer_is_the_approver</code></td>
+<td>La organización separa las dos funciones, y el token es de quien tiene la propiedad, que tiene que aprobar este acto. Usa el token de otra persona.</td>
+</tr>
+<tr>
+<td><code>proposer_without_identity</code></td>
+<td>La organización separa las dos funciones, y la cuenta del token no es de nadie de <code>people</code>. Usa el token de una persona del fichero.</td>
+</tr>
+<tr>
+<td><code>nobody_can_change_the_letters</code></td>
+<td>La organización separa las dos funciones, y sólo la persona con la <code>A</code> de <code>froga/base:raci_assignment</code> tiene su <code>R</code>. Esa persona no podría proponer letras nuevas. Da la <code>R</code> también a otra persona.</td>
 </tr>
 </tbody>
 </table>
@@ -78,6 +94,6 @@ froga status --system products/kiosk
 </code></pre>
 <hr/>
 <p><a href="tutorial.html">Preparar un repositorio</a> · <a href="reference.html">Referencia de froga init</a> · <a href="explanation.html">Por qué el primer acto asigna responsabilidades</a> · <a href="../../en/init/how-to.html">English</a></p>
-<p>C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459</p></article></div></div></main>
+<p>C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459 · C-22 · C-1461 · C-1477</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

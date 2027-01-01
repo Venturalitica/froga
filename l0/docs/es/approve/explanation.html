@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Qué prueba tu firma, y qué no · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/approve/explanation.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Qué prueba tu firma, y qué no</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/approve/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/approve/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/approve/reference.html">Referencia</a><a aria-current="page" href="../../../../l0/docs/es/approve/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/es/verify/tutorial.html">froga verify</a></nav><article class="prose"><p>En GitHub, una fusión dice qué cuenta aprobó. La firma añade algo que no depende de GitHub: alguien con tu clave firmó ese acto, con esas palabras.</p>
+<h2 id="por-qué-firmas-y-además-fusionas">Por qué firmas y además fusionas</h2>
+<p>Cada cosa responde a una pregunta. La firma une tu clave a lo que leíste. La fusión lleva el acto a la rama principal, y GitHub dice qué cuenta la hizo. froga las muestra por separado, y ninguna sustituye a la otra. Una aprobación sólo cuenta como firmada si quien la fusionó es también quien la firmó.</p>
+<h2 id="por-qué-tu-firma-tiene-que-ser-el-último-commit">Por qué tu firma tiene que ser el último commit</h2>
+<p>Una firma cubre todo lo que va antes, y nada de lo que viene después. Si alguien añade luego un commit, tú no lo has visto. Por eso froga sólo mira el último commit de la rama. Tiene que estar vacío, para que nadie apruebe y cambie el acto en un mismo paso.</p>
+<h2 id="por-qué-das-la-revisión">Por qué das la revisión</h2>
+<p>Lees la propuesta en una pantalla y la firmas en otro sitio. Entre las dos cosas, alguien podría cambiarla. Si dices qué commit leíste, froga firma ese o ninguno.</p>
+<h2 id="por-qué-tiene-que-ser-un-commit-de-fusión">Por qué tiene que ser un commit de fusión</h2>
+<p>GitHub también puede unir una rama con <em>squash</em> o con <em>rebase</em>. Las dos formas escriben commits nuevos, sin tu firma. El acto llegaría, y la prueba se quedaría atrás. Por eso froga no propone, ni firma, ni registra de esa manera.</p>
+<h2 id="por-qué-github-dice-unverified">Por qué GitHub dice Unverified</h2>
+<p>GitHub enseña como <strong>Unverified</strong>, sin verificar, los commits que firma froga. Busca una cuenta con la dirección de correo del commit, y no la encuentra. froga no escribe ahí tu dirección, porque se quedaría para siempre en la historia.</p>
+<p>Esa etiqueta no dice que la firma esté mal, y froga no la usa. <code>froga status</code> compara tu firma con la clave que el expediente liga a ti. <code>froga verify</code> permite que otra persona repita esa comprobación.</p>
+<h2 id="una-clave-en-un-fichero-y-una-llave-de-seguridad">Una clave en un fichero y una llave de seguridad</h2>
+<p>Una clave en un fichero prueba que alguien pudo usarla. También podría usarla un programa que funciona con tu sesión, sobre todo si la clave no tiene contraseña o tu agente la tiene abierta. Una llave de seguridad no firma hasta que alguien la toca. Por eso froga dice <code>possession</code>, posesión, en el primer caso, y <code>presence</code>, presencia, en el segundo. El toque no dice de quién era el dedo.</p>
+<h2 id="por-qué-sigue-diciendo-que-la-aprobación-no-está-atestada">Por qué sigue diciendo que la aprobación no está atestada</h2>
+<p><code>attested</code> habla de otra cosa: un servicio aparte que comprueba quién eres en el momento de aprobar. Esta versión no lo tiene. Una firma con tu clave no lo sustituye, y por eso <code>attested</code> sigue siendo falso.</p>
+<h2 id="qué-no-hace-esta-versión">Qué no hace esta versión</h2>
+<ul>
+<li>No exige una firma. Una aprobación que no la lleva dice <code>unsigned</code>, y sigue contando.</li>
+<li>No prueba cuándo firmaste. La fecha del commit la pone tu ordenador.</li>
+<li>Sólo sabe que dos cuentas son de la misma persona si el expediente liga las dos. Una sola persona con dos cuentas y dos claves podría proponer y aprobar.</li>
+<li>No sabe si leíste el acto, ni con qué cuidado.</li>
+<li>No comprueba que una llave de seguridad sea un dispositivo de verdad. Cree el tipo de la clave y lo que dice la firma. Alguien podría fabricarse una falsa.</li>
+<li>No sabe si una clave en un fichero está protegida, ni si alguien ha robado una clave. No puede quitar una clave del expediente.</li>
+<li>No dice qué clase de firma electrónica es esta según la ley.</li>
+<li>Sólo funciona con GitHub.</li>
+</ul>
+<hr/>
+<p><a href="tutorial.html">Clasificar el producto y firmar la clase</a> · <a href="how-to.html">Corregir o repetir una aprobación</a> · <a href="reference.html">Referencia de froga approve</a> · <a href="../../en/approve/explanation.html">English</a></p>
+<p>C-4 · C-279 · C-519 · C-563 · C-1427 · C-1429 · C-1461 · C-1462 · C-1463 · C-1464 · C-1465 · C-1466 · C-343 · C-358 · C-1278</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

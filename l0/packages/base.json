@@ -1,6 +1,6 @@
 {
   "id": "froga/base",
-  "version": "0.2.0-dev",
+  "version": "0.3.0-dev",
   "license": "EUPL-1.2",
   "requires_usage_license": false,
   "requires_attested_approval": false,
@@ -19,7 +19,19 @@
       "class": "act"
     },
     {
+      "id": "froga/base:activation_dismissal",
+      "class": "act"
+    },
+    {
       "id": "froga/base:product_description",
+      "class": "act"
+    },
+    {
+      "id": "froga/base:person_key",
+      "class": "act"
+    },
+    {
+      "id": "froga/base:version_change",
       "class": "act"
     }
   ],

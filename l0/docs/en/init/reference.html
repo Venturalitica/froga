@@ -7,8 +7,8 @@
 <nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/init/reference.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>froga init reference</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/init/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/init/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/init/reference.html">Reference</a><a href="../../../../l0/docs/en/init/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><!-- api -->
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>froga init reference</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/init/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/init/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/init/reference.html">Reference</a><a href="../../../../l0/docs/en/init/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><!-- api -->
 <p><code>froga init FILE [--system FOLDER]</code> reads the file, checks the repository on GitHub and proposes the first act in one pull request. It never asks questions and does not write in the local folder.</p>
 <table>
 <thead>
@@ -51,10 +51,10 @@
 </tr>
 </tbody>
 </table>
-<p>The JSON format is <code>1.1</code>. The experimental protocol is <code>1</code>.
+<p>The JSON format is <code>1.2</code>. The experimental protocol is <code>2</code>.
 This command does not return codes 3 or 5.</p>
 <!-- api -->
-<p><a href="../../../schemas/init-1.1.json">JSON response schema</a></p>
+<p><a href="../../../schemas/init-1.2.json">JSON response schema</a></p>
 <h2 id="the-file">The file</h2>
 <table>
 <thead>
@@ -78,7 +78,7 @@ This command does not return codes 3 or 5.</p>
 </tr>
 <tr>
 <td><code>organization.segregation_of_duties</code></td>
-<td>Boolean. True if the organisation requires different people to prepare and approve.</td>
+<td>Boolean. True if the organisation requires one person to propose each act and another to approve it. froga then admits an act only if its merge record names two different people of the dossier. The letters need somebody with the <code>R</code> of <code>froga/base:raci_assignment</code> who does not have its <code>A</code>.</td>
 </tr>
 <tr>
 <td><code>people</code></td>
@@ -90,7 +90,7 @@ This command does not return codes 3 or 5.</p>
 </tr>
 </tbody>
 </table>
-<p><code>froga/base:raci_assignment</code> is required, with <code>R</code> and <code>A</code>. It governs later changes to the letters. Include <code>froga/base:package_activation</code> and <code>froga/base:product_description</code> too, each with its <code>R</code> and its <code>A</code>. Without them, nobody can propose or approve those acts, and this version cannot add letters later. The command does not check the names of the other types.</p>
+<p><code>froga/base:raci_assignment</code> is required, with <code>R</code> and <code>A</code>. It governs later changes to the letters. Include <code>froga/base:package_activation</code> and <code>froga/base:product_description</code> too, each with its <code>R</code> and its <code>A</code>. Without them, nobody can propose or approve those acts until <a href="../propose/how-to.html#change-the-letters">the letters change</a>. <code>froga/base:version_change</code> is optional: without its letters, froga looks at the ones of <code>froga/base:raci_assignment</code>. The command does not check the names of the other types.</p>
 <p>The pull request shows the names and the accounts. The commit names neither of them, and froga appears as its author. The files of the dossier identify each person by an opaque identity and the GitHub account.</p>
 <h2 id="what-the-pull-request-contains">What the pull request contains</h2>
 <p>One commit with one act, in the branch <code>froga/act/IDENTITY</code>. All paths start at the folder of the system.</p>
@@ -124,7 +124,7 @@ This command does not return codes 3 or 5.</p>
 </tr>
 <tr>
 <td><code>.froga/raci.json</code></td>
-<td>Letters of each act type</td>
+<td>First letters of each act type</td>
 </tr>
 <tr>
 <td><code>.froga/repository.json</code></td>
@@ -161,6 +161,6 @@ This command does not return codes 3 or 5.</p>
 </table>
 <hr/>
 <p><a href="tutorial.html">Set up a repository</a> · <a href="how-to.html">Correct or repeat froga init</a> · <a href="explanation.html">Why the first act assigns responsibilities</a> · <a href="../../es/init/reference.html">Español</a></p>
-<p>C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459</p></article></div></div></main>
+<p>C-23 · C-72 · C-191 · C-277 · C-282 · C-552 · C-1429 · C-1458 · C-1459 · C-22 · C-1461 · C-1477</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

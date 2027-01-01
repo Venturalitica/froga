@@ -7,8 +7,8 @@
 <nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/status/reference.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Command reference</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/status/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/status/reference.html">Reference</a><a href="../../../../l0/docs/en/status/explanation.html">Explanation</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>This reference covers the <code>froga status</code> command of the alpha. For the full process, see <a href="explanation.html">what froga is and how a release is approved</a>.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Command reference</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/status/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/status/reference.html">Reference</a><a href="../../../../l0/docs/en/status/explanation.html">Explanation</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><p>This reference covers the <code>froga status</code> command of the alpha. For the full process, see <a href="explanation.html">what froga is and how a release is approved</a>.</p>
 <!-- api -->
 <p><code>froga status [--catalog] [--system FOLDER]</code> reads the system in the current directory, or in the given folder.</p>
 <table>
@@ -62,11 +62,65 @@
 </tr>
 </tbody>
 </table>
-<p>The JSON format is <code>1.1</code>. The experimental protocol is <code>1</code>. The base package is <code>froga/base</code>, version <code>0.2.0-dev</code>.</p>
-<p><code>control_plane</code> is true only if <code>froga.yaml</code> has the line <code>control_plane: true</code>, and false if nothing in it mentions <code>control_plane</code>. Any other way to write it gives <code>configuration_not_read</code>. <code>approvals</code> gives each merge of an act: the pull request, the merged commit, the account and the person that the dossier links to that account. <code>attested</code> is always false, because a merge on GitHub carries no approval attestation.</p>
-<p><code>packages</code> gives the active packages with their versions. The base package is always active. Another package is active when the person who had to approve its activation merged it, and the merge records of that act and of the first act are in the dossier. This also applies with <code>control_plane: true</code>, because this version does not require attested approvals yet. If the dossier is not admitted, only the base package is active.</p>
-<p><code>--catalog</code> adds <code>catalog</code>, which says what the active packages declare together: the types with their fields, and the requirement rules. A field is <code>optional</code> if no active package asks for it. <code>activations</code> gives the other packages of this executable, active or not. <code>needs</code> says which fact the approved product description must have before the activation. froga does not check it yet. <code>not_loaded</code> lists the packages of this executable that the engine does not load, with the <code>defect</code> of each one. froga admits an act only if it has the fields that an active package always asks for. It does not check yet a requirement rule that only applies under a condition.</p>
-<p><code>product_description</code> gives the last approved description: its act and its <code>facts</code>. A fact is <code>gathered</code>, with its <code>value</code>, or <code>not_gathered</code>. It does not appear if no description is approved.</p>
+<p>The JSON format is <code>1.2</code>. The experimental protocol is <code>2</code>. The base package is <code>froga/base</code>, version <code>0.3.0-dev</code>.</p>
+<p><code>control_plane</code> is true only if <code>froga.yaml</code> has the line <code>control_plane: true</code>, and false if nothing in it mentions <code>control_plane</code>. Any other way to write it gives <code>configuration_not_read</code>. <code>approvals</code> gives each merge of an act: the pull request, the merged commit, the account and the person that the dossier links to that account. <code>opened_by</code> gives the same about whoever opened the pull request. <code>self_approved</code> is true if one person opened it and merged it, even with two accounts, if the dossier links both to that person. It is <code>null</code> if the merge record does not say which person opened it: the record has no opener, the dossier links that account to nobody, or a program uses it. <code>opened_by</code> is <code>null</code> only if the record has no opener. <code>personal_signature</code> is <code>signed</code> if the last commit of the branch of the act is empty, says that it approves that act and has a signature of the person who merged, with a key that was already in the dossier. It gives the <code>fingerprint</code> of that key and what it <code>proves</code>. Otherwise it is <code>unsigned</code>. <a href="../approve/reference.html"><code>froga approve</code></a> makes that commit. <code>attested</code> is always false, because neither a merge on GitHub nor a personal signature is an approval attestation.</p>
+<p><code>keys</code> gives each key of the dossier: its person, its fingerprint, the number and the name that its account had, and the act that linked it. <code>signatures</code> gives each SSH signature on what an act says now, with the person who has that key. <code>attribution</code> is <code>not_attributable</code> if the dossier had no key yet when the act was merged. <code>proves</code> is <code>presence</code> if the key is in a security key that somebody had to touch, and <code>possession</code> if not. froga believes what the key and the signature say about it. The list is empty while no act links a key. froga leaves out the signatures that GitHub makes itself.</p>
+<p>froga uses <code>git</code> to check that nobody <a href="how-to.html#somebody-changed-the-dossier-by-hand">changed the dossier by hand</a>. As soon as an act links a key, it also reads the whole history, and needs a complete copy of the repository.</p>
+<p><code>packages</code> gives the active packages with their versions. The base package is always active. Another package is active when the person who had to approve its activation merged it, and the merge records of that act and of the first act are in the dossier. It stays active until somebody <a href="../propose/how-to.html#deactivate-a-package">deactivates it</a>, whatever a later description or classification says. This also applies with <code>control_plane: true</code>, because this version does not require attested approvals yet. If the dossier is not admitted, only the base package is active.</p>
+<p><code>--catalog</code> adds <code>catalog</code>, which says what the active packages declare together: the types with their fields, and the requirement rules. A field is <code>optional</code> if no active package asks for it, not even under a condition. <code>activations</code> gives the other packages of this executable, active or not. <code>needs</code> says which fact the approved product description must have before the activation, and froga does not admit the activation without it. <code>classifications</code> gives each classification package of this executable, active or not: the <code>type</code> of its act, whether it is of a regulated product legislation, and its regulatory classes with the packages that each one leads to. In it, <code>needs</code> says what a classification needs first: an approved product description with that fact. In each requirement rule, <code>applies</code> is false if it has a condition that the last approved description does not meet. A fact that is not stated meets no condition. <code>signature_algorithms</code> is the closed list of algorithms that the engine admits in a signature. <code>use</code> is <code>sign</code> if a new key can be of that type, and <code>check</code> if froga only checks the signatures that already exist. <code>not_loaded</code> lists the packages of this executable that the engine does not load, with the <code>defect</code> of each one. froga admits an act only if it has the fields that the active packages ask for. For a product description, froga checks the conditions with its own facts, because it is the one in force as soon as it is approved.</p>
+<p><code>product_description</code> gives the approved description that was merged last: its act and its <code>facts</code>. A fact is <code>gathered</code>, with its <code>value</code>, or <code>not_gathered</code>. It does not appear if no description is approved.</p>
+<p><code>classifications</code> gives the classification in force under each active classification package: its act, its <code>regulatory_class</code> and whether the legislation is a regulated product legislation. If several are approved under one package, the one in force is the last to be merged. A classification looks at the description that was merged before it.</p>
+<p><code>pending_activations</code> gives the packages that are not active and that somebody still has to activate or dismiss. froga does not activate any of them: somebody has to propose each activation. Each entry has these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package</code></td>
+<td>The identifier of the package</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>The one that this executable has, or <code>null</code> if it does not have the package or does not load it</td>
+</tr>
+<tr>
+<td><code>classifications</code></td>
+<td>The acts that lead to the package now: classifications in force of active packages. It can be empty.</td>
+</tr>
+<tr>
+<td><code>withheld_acts</code></td>
+<td>The acts that would take the package off the list, but whose approval is not enough</td>
+</tr>
+</tbody>
+</table>
+<p>A package of a <strong>regulated product legislation</strong> is the classification package of one, a package that one of its classes leads to, or a package that any of these builds on. Taking away one of those packages needs an attested approval, and this version of froga cannot attest any. So once a class leads to that package, or somebody has activated it, it is either active or on this list. A new class, a new description, a dismissal or a deactivation does not take it off. The other packages leave the list when no class in force leads to them, or when somebody dismisses them.</p>
+<p><code>classifications</code> and <code>pending_activations</code> appear together, if either has something to say. These three appear only if they have something to say. None of the five appears if the dossier is not admitted.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dismissals</code></td>
+<td>Each merged act that dismisses an activation: its <code>act</code>, its <code>package</code>, its <code>reason</code> and whether it is <code>approved</code>. It is not if the package is one of a regulated product legislation.</td>
+</tr>
+<tr>
+<td><code>insufficient_approvals</code></td>
+<td>The merges of the dismissals that are not approved, in the same form as <code>approvals</code>. They are not in <code>approvals</code>.</td>
+</tr>
+<tr>
+<td><code>attestation_required</code></td>
+<td>The acts whose review needs an attested approval that is missing: the last product description, and the last classification under each regulated product legislation. This is so even if they are the first ones.</td>
+</tr>
+</tbody>
+</table>
 <p>This command does not return codes 3, 4 or 5.</p>
 <!-- api -->
 <h2 id="base-package-and-output">Base package and output</h2>
@@ -105,7 +159,7 @@
 </tr>
 <tr>
 <td><code>types</code></td>
-<td>The act types that every system has: the assignment of letters, the activation of a package and the product description</td>
+<td>The act types that every system has: the assignment of letters, the activation of a package, the dismissal of an activation, the product description, the key of a person and the version change</td>
 </tr>
 <tr>
 <td><code>fields</code></td>
@@ -114,7 +168,7 @@
 </tbody>
 </table>
 <p>The compilation verifies an SSH signature over the exact file bytes for identity <code>froga-package</code> and namespace <code>froga-base-v1</code>. The trusted OpenSSH allowed signers file must authorize that identity with the key of the publication workflow. Every package is verified in the same way. One file holds the signature of each package in <code>packages/</code>, one after another in the order of the file names. The command uses the embedded packages.</p>
-<p><a href="../../../schemas/status-1.1.json">JSON response schema</a></p>
+<p><a href="../../../schemas/status-1.2.json">JSON response schema</a></p>
 <h2 id="froga-guidance-package">Froga guidance package</h2>
 <p>The froga guidance package, <code>froga/guidance</code>, contains what froga recommends. This edition covers the product description. It is not active until somebody activates it. It needs no usage licence, no attested approval and no earlier product description.</p>
 <table>
@@ -148,8 +202,100 @@
 </tbody>
 </table>
 <p>It also asks for each fact that a condition of an active package reads. All its requirement rules are guidance from froga. This package does not make them legal obligations. A law that applies to your product can still require the same information. Each one gives its origin (<code>origin</code>), its reason (<code>reason</code>) and its citation (<code>citation</code>) in <a href="../../../packages/guidance.json">the package</a>. Rodrigo Cilla Ugarte does the expert review and signs it. froga does not publish the package without that signature, or if the package changes after it.</p>
+<h2 id="ai-act-package">AI Act package</h2>
+<p>The AI Act package, <code>froga/ai-act</code>, contains the regulatory classes of an AI system under Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744. It is not active until somebody activates it, and only applies to a product whose description says that it contains an AI system. It needs no usage licence, and you can activate it without an attested approval. The legislation is on regulated products. So <code>froga status</code> lists the last classification in <code>attestation_required</code>, and this version cannot take off the list a package that a class led to. Neither stops you from going on.</p>
+<table>
+<thead>
+<tr>
+<th><code>regulatory_class</code></th>
+<th>When</th>
+<th>Leads to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>froga/ai-act:high_risk_product_section_a</code></td>
+<td>High risk because of the product, such as a toy, a lift or a gas appliance</td>
+<td><code>froga/ai-act-high-risk</code></td>
+</tr>
+<tr>
+<td><code>froga/ai-act:high_risk_product_section_b</code></td>
+<td>High risk because of the product, such as a car, a drone or a machine</td>
+<td>No package</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:high_risk_use</code></td>
+<td>High risk because of the use, such as selecting job applicants</td>
+<td><code>froga/ai-act-high-risk</code></td>
+</tr>
+<tr>
+<td><code>froga/ai-act:high_risk_product_section_a_and_use</code></td>
+<td>High risk because of the product, of Section A, and because of the use</td>
+<td><code>froga/ai-act-high-risk</code></td>
+</tr>
+<tr>
+<td><code>froga/ai-act:annex_iii_exception</code></td>
+<td>The use is on the list of Annex III, but an exception applies and the product does not make it high risk</td>
+<td><code>froga/ai-act-exception</code></td>
+</tr>
+<tr>
+<td><code>froga/ai-act:not_high_risk</code></td>
+<td>The Regulation applies and does not prohibit the system, and neither the product nor the use makes it high risk</td>
+<td>No package</td>
+</tr>
+</tbody>
+</table>
+<p>The examples give an idea of each class. Its full text has all the conditions.</p>
+<p>This version contains neither of the two packages that the classes lead to. <code>froga status</code> shows them as pending, with a <code>version</code> of <code>null</code>.</p>
+<p>The classification also admits these fields, all of them optional. froga does not check that they agree with the class.</p>
+<table>
+<thead>
+<tr>
+<th>Field of the classification</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>froga/ai-act:reasoning</code></td>
+<td>Why the product has that class</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:prohibited_practices_check</code></td>
+<td>How you checked that Article 5 does not prohibit the system</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:product_law</code></td>
+<td>The law of Annex I that covers the product</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:annex_iii_use</code></td>
+<td>The use listed in Annex III</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:exception_condition</code></td>
+<td>The condition of Article 6(3) that the system meets</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:interacts_with_people</code></td>
+<td>Boolean. The system interacts directly with people.</td>
+</tr>
+<tr>
+<td><code>froga/ai-act:generates_synthetic_content</code></td>
+<td>Boolean. The system generates synthetic audio, images, video or text.</td>
+</tr>
+</tbody>
+</table>
+<p>The package does not cover everything in the Regulation:</p>
+<ul>
+<li>It has no class for a system that is out of scope or prohibited, or for a general-purpose AI model.</li>
+<li>It has no class called "limited risk" or "minimal risk", because the Regulation does not use those names.</li>
+<li>It has no class for a system that is high risk because of a law of Section B if a law of Section A also makes it high risk, or if its use is also listed in Annex III.</li>
+<li>It does not give a complete list of duties. The text of some classes mentions a few, such as registration, transparency or AI literacy. Others can apply.</li>
+</ul>
+<p>Each class has its full text (<code>text</code>) and its citation (<code>citation</code>) in <a href="../../../packages/ai-act.json">the package</a>. Rodrigo Cilla Ugarte does the expert review and signs it. froga does not publish the package without that signature, or if the package changes after it.</p>
 <h2 id="other-packages">Other packages</h2>
-<p>A package adds types, fields and requirement rules without a change in the program. This version contains the base package and the froga guidance package. The <a href="https://github.com/Venturalitica/froga/tree/v0.5.0-alpha.3/tests/packages">trial packages</a> show the rest of the format, and only the tests use them.</p>
+<p>A package adds types, fields, requirement rules or regulatory classes without a change in the program. This version contains the base package, the froga guidance package and the AI Act package. The <a href="https://github.com/Venturalitica/froga/tree/v0.5.0-alpha.4/tests/packages">trial packages</a> show the rest of the format, and only the tests use them.</p>
 <table>
 <thead>
 <tr>
@@ -164,7 +310,7 @@
 </tr>
 <tr>
 <td><code>kind</code></td>
-<td><code>guidance</code> or <code>standard</code></td>
+<td><code>guidance</code>, <code>standard</code> or <code>classification</code></td>
 </tr>
 <tr>
 <td><code>depends_on</code></td>
@@ -184,7 +330,7 @@
 </tr>
 <tr>
 <td><code>applicability</code></td>
-<td>Required in a standard: the fact that makes the package applicable to a product, written like a <code>condition</code></td>
+<td>Required in a standard and in a classification package: the fact that makes the package applicable to a product, written like a <code>condition</code></td>
 </tr>
 <tr>
 <td><code>condition</code></td>
@@ -192,8 +338,28 @@
 </tr>
 </tbody>
 </table>
+<p>A <strong>classification package</strong> has the regulatory classes of one legislation. It has the fields of the table above, except <code>requirement_rules</code>. It has no coverage map, and declares exactly one type, of the class <code>act</code>: the classification. It also has these:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regulated_product_legislation</code></td>
+<td>Boolean. True if the legislation requires you to show that a regulated product conforms.</td>
+</tr>
+<tr>
+<td><code>regulatory_classes</code></td>
+<td>Each with its <code>id</code>, its <code>text</code>, the <code>citation</code> that supports it and <code>pending_activations</code>: the packages that the class leads to. A class that leads to none has an empty list.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="#ai-act-package">AI Act package</a> is the only classification package of this version. Two of the <a href="https://github.com/Venturalitica/froga/tree/v0.5.0-alpha.4/tests/packages">trial packages</a>, <code>trial/law</code> and <code>trial/market</code>, are for legislations that do not exist.</p>
 <p>Every name that a package declares starts with its identifier and a colon, for example <code>froga/base:product_description</code>. The order of the packages is fixed: each time, the next one is the first by identifier that has each dependency already in the list.</p>
-<p>An activation is an act with the act type <code>froga/base:package_activation</code>, and with the <code>package</code> and its <code>version</code>. <a href="../propose/reference.html"><code>froga propose</code></a> proposes one. It counts only for the acts that come after it, in the order of their identifiers.</p>
+<p>An activation is an act with the act type <code>froga/base:package_activation</code>, and with the <code>package</code> and its <code>version</code>. <a href="../propose/reference.html"><code>froga propose</code></a> proposes one. It counts only for the acts that are merged after it. With <code>active</code> set to <code>false</code>, the act deactivates the package. An act of the type <code>froga/base:activation_dismissal</code>, with the <code>package</code> and a <code>reason</code>, dismisses a pending activation.</p>
 <p>The engine does not load a package with one of these defects:</p>
 <table>
 <thead>
@@ -224,8 +390,12 @@
 <td>A requirement rule does not start with the identifier of the package.</td>
 </tr>
 <tr>
+<td><code>class_without_prefix</code></td>
+<td>A regulatory class does not start with the identifier of the package.</td>
+</tr>
+<tr>
 <td><code>repeated_definition</code></td>
-<td>It declares the same type, field or requirement rule twice.</td>
+<td>It declares the same type, field, requirement rule or regulatory class twice.</td>
 </tr>
 <tr>
 <td><code>type_not_in_dependencies</code></td>
@@ -265,7 +435,23 @@
 </tr>
 <tr>
 <td><code>applicability_not_declared</code></td>
-<td>It is a standard and does not say which fact makes it applicable.</td>
+<td>It is a standard or a classification package, and does not say which fact makes it applicable.</td>
+</tr>
+<tr>
+<td><code>regulated_legislation_not_declared</code></td>
+<td>It is a classification package, and <code>regulated_product_legislation</code> is absent or is not true or false.</td>
+</tr>
+<tr>
+<td><code>classification_with_requirement_rules</code></td>
+<td>It is a classification package and has requirement rules.</td>
+</tr>
+<tr>
+<td><code>classification_without_one_act_type</code></td>
+<td>It is a classification package, and it does not declare exactly one type, of the class <code>act</code>.</td>
+</tr>
+<tr>
+<td><code>regulatory_class_not_valid</code></td>
+<td>It is a classification package without regulatory classes. Or one of them lacks its text, its citation or its list of packages, names a package twice or without the form of an identifier, or has a member that the engine cannot read.</td>
 </tr>
 </tbody>
 </table>
@@ -280,7 +466,7 @@
 <tbody>
 <tr>
 <td>Executable</td>
-<td><code>0.5.0a3</code></td>
+<td><code>0.5.0a4</code></td>
 </tr>
 <tr>
 <td>Platform</td>
@@ -291,6 +477,10 @@
 <td>Python 3.11 or later and uv</td>
 </tr>
 <tr>
+<td>To link and check keys</td>
+<td>Git and OpenSSH 8.9 or later</td>
+</tr>
+<tr>
 <td>Source tests</td>
 <td>Rust 1.95.0, a C compiler, Git, OpenSSH, OpenSSL and jsonschema 4.x. Cargo downloads the dependencies the first time</td>
 </tr>
@@ -299,15 +489,16 @@
 <p>The wheel contains the executable. The ZIP contains source, instructions, the requirements matrix and results. SHA256SUMS identifies both files. The CLI and the base package have separate versions.</p>
 <h2 id="contract-of-this-version">Contract of this version</h2>
 <ul>
-<li>CLI · <code>0.5.0a3</code></li>
-<li>JSON · <code>1.1</code></li>
-<li>Protocol · <code>1</code></li>
+<li>CLI · <code>0.5.0a4</code></li>
+<li>JSON · <code>1.2</code></li>
+<li>Protocol · <code>2</code></li>
 <li>ID · <code>froga/base</code></li>
-<li>Version · <code>0.2.0-dev</code></li>
+<li>Version · <code>0.3.0-dev</code></li>
+<li>Other package · <code>froga/ai-act</code> · <code>0.1.0-dev</code></li>
 <li>Other package · <code>froga/guidance</code> · <code>0.1.0-dev</code></li>
 </ul>
 <p>The validation package gives the result of each requirement in <code>matrix.csv</code>. Not all of them are complete.</p>
-<p>C-1088 · C-1089 · C-1094 · C-1096 · C-1098 · C-1099 · C-1265 · C-1267 · C-1274 · C-1275 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1292 · C-1299 · C-1310 · C-1332 · C-1383 · C-1393 · C-1399 · C-1400 · C-1407 · C-1408 · C-1409 · C-1410 · C-1422 · C-1424 · C-1425 · C-1427 · C-1429 · C-1438 · C-1449 · C-1457 · C-1458 · C-1459 · C-191 · C-23 · C-277 · C-278 · C-282 · C-301 · C-332 · C-359 · C-493 · C-517 · C-518 · C-540 · C-541 · C-552 · C-569 · C-6 · C-647 · C-718 · C-72 · C-779</p>
+<p>C-1041 · C-1088 · C-1089 · C-1094 · C-1096 · C-1098 · C-1099 · C-11 · C-1265 · C-1267 · C-1274 · C-1275 · C-1276 · C-1277 · C-1278 · C-1282 · C-1283 · C-1284 · C-1288 · C-1292 · C-1299 · C-1310 · C-1311 · C-1332 · C-1370 · C-1383 · C-1393 · C-1399 · C-1400 · C-1404 · C-1407 · C-1408 · C-1409 · C-1410 · C-1422 · C-1424 · C-1425 · C-1427 · C-1429 · C-1430 · C-1431 · C-1432 · C-1433 · C-1438 · C-1449 · C-1450 · C-1451 · C-1454 · C-1455 · C-1457 · C-1458 · C-1459 · C-1460 · C-1461 · C-1462 · C-1463 · C-1464 · C-1465 · C-1466 · C-1467 · C-1468 · C-1469 · C-1470 · C-1475 · C-1476 · C-1477 · C-15 · C-154 · C-16 · C-17 · C-191 · C-2 · C-22 · C-23 · C-277 · C-278 · C-279 · C-282 · C-301 · C-332 · C-343 · C-354 · C-357 · C-358 · C-359 · C-360 · C-361 · C-4 · C-493 · C-510 · C-511 · C-517 · C-518 · C-519 · C-527 · C-529 · C-530 · C-540 · C-541 · C-552 · C-56 · C-563 · C-569 · C-579 · C-6 · C-619 · C-621 · C-622 · C-647 · C-665 · C-676 · C-678 · C-709 · C-711 · C-718 · C-72 · C-779</p>
 <hr/>
 <p><a href="tutorial.html">Get started</a> · <a href="how-to.html">Remove froga</a> · <a href="explanation.html">What froga is and how a release is approved</a> · <a href="../../es/status/reference.html">Español</a></p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>

@@ -7,18 +7,18 @@
 <nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/status/tutorial.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Install froga and inspect an empty directory</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a aria-current="page" href="../../../../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/status/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/status/reference.html">Reference</a><a href="../../../../l0/docs/en/status/explanation.html">Explanation</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>froga is a quality assurance tool for teams developing regulated products that use high-risk artificial intelligence.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Install froga and inspect an empty directory</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a aria-current="page" href="../../../../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/status/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/status/reference.html">Reference</a><a href="../../../../l0/docs/en/status/explanation.html">Explanation</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><p>froga is a quality assurance tool for teams developing regulated products that use high-risk artificial intelligence.</p>
 <p>In this tutorial you will check the alpha files, install the tool and see what is missing from the project setup. You do not need a Rust compiler. Read <a href="explanation.html">how a release is approved</a> to see where this first check fits in.</p>
 <h2 id="1-collect-the-files">1. Collect the files</h2><p><a href="../../../en.html#download">Tutorial files →</a></p>
-<p>Use Linux x86-64 with glibc 2.28 or later, Python 3.11 or later, uv, Bash, unzip, sha256sum and OpenSSL. Download the wheel from <a href="https://pypi.org/project/froga/0.5.0a3/#files">PyPI</a>. Download the validation ZIP and SHA256SUMS from the <a href="https://github.com/Venturalitica/froga/releases/tag/v0.5.0-alpha.3">GitHub release</a>. Save all three files in a new directory. Digests detect changes but cannot identify the author on their own.</p>
+<p>Use Linux x86-64 with glibc 2.28 or later, Python 3.11 or later, uv, Bash, unzip, sha256sum, Git, OpenSSH 8.9 or later and OpenSSL. Download the wheel from <a href="https://pypi.org/project/froga/0.5.0a4/#files">PyPI</a>. Download the validation ZIP and SHA256SUMS from the <a href="https://github.com/Venturalitica/froga/releases/tag/v0.5.0-alpha.4">GitHub release</a>. Save all three files in a new directory. Digests detect changes but cannot identify the author on their own.</p>
 <h2 id="2-check-and-install">2. Check and install</h2>
 <p>Open a terminal in that directory and run the entire block in Bash. Stop if a check fails. Stay in the same shell for the next steps.</p>
 <pre><code class="language-sh">set -eu
 sha256sum --check SHA256SUMS
-unzip -q froga-0.5.0a3-validation.zip
+unzip -q froga-0.5.0a4-validation.zip
 bundle="$PWD/validation"
-wheel="$PWD/froga-0.5.0a3-py3-none-manylinux_2_28_x86_64.whl"
+wheel="$PWD/froga-0.5.0a4-py3-none-manylinux_2_28_x86_64.whl"
 python3 -I "$bundle/validate.py" --wheel "$wheel"
 export UV_TOOL_DIR="$(mktemp -d)"
 export UV_TOOL_BIN_DIR="$(mktemp -d)"
@@ -30,13 +30,13 @@ set +eu
 </code></pre>
 <h2 id="3-check-the-status">3. Check the status</h2>
 <pre><code class="language-console">$ froga status
-{"format_version":"1.1","missing":["froga.yaml","initial_raci"],"packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.2.0-dev"}],"protocol_version":1,"state":"unconfigured"}
+{"format_version":"1.2","missing":["froga.yaml","initial_raci"],"packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.3.0-dev"}],"protocol_version":2,"state":"unconfigured"}
 </code></pre>
 <p>Find <code>froga/base</code> in the package list. It is available without an activation step. The <code>missing</code> field lists the configuration and initial assignment of responsibilities. Run <code>ls -a</code> to check that the command created no files.</p>
 <p>Exit code 0 means the query succeeded. Your project still needs configuration. <a href="how-to.html">Remove the temporary installation</a> when you finish.</p>
 <p>Next, <a href="../init/tutorial.html">set up the repository of a product and say who answers for it</a>. Two tutorials later you will propose its description.</p>
 <hr/>
 <p><a href="how-to.html">Remove froga</a> · <a href="reference.html">Command reference</a> · <a href="explanation.html">What froga is and how a release is approved</a> · <a href="../../es/status/tutorial.html">Español</a></p>
-<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1457</p></article></div></div></main>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1455 · C-1457 · C-579 · C-15 · C-154 · C-343 · C-709 · C-711 · C-1311 · C-527 · C-530 · C-665 · C-678 · C-2 · C-11 · C-16 · C-56 · C-510 · C-511 · C-619 · C-621 · C-622 · C-1454 · C-358 · C-357 · C-360 · C-361 · C-1041 · C-1278 · C-354 · C-1276 · C-1370 · C-1450 · C-1451 · C-1475 · C-1476 · C-676</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

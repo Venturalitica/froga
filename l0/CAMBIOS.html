@@ -1,31 +1,36 @@
 <!DOCTYPE html>
 
 <html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Cambios y límites · 0.5.0a3 · froga</title><link href="../sistema.css" rel="stylesheet"/><link href="../froga.css" rel="stylesheet"/></head>
+<title>Cambios y límites · 0.5.0a4 · froga</title><link href="../sistema.css" rel="stylesheet"/><link href="../froga.css" rel="stylesheet"/></head>
 <body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
 <header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../index.html"><img alt="Venturalítica · froga" src="../venturalitica.svg"/></a>
 <nav aria-label="Principal" class="toplinks"><a href="../index.html">froga</a><a href="../l0/index.html">Documentación</a><a href="../index.html#roadmap">Hoja de ruta</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="English" href="CHANGES.html" lang="en">EN</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../index.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Cambios y límites · 0.5.0a3</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../l0/docs/es/status/reference.html">Referencia</a><a href="../l0/docs/es/status/explanation.html">Explicación</a><a href="../l0/docs/es/status/tutorial.html">froga status</a><a href="../l0/docs/es/init/tutorial.html">froga init</a><a href="../l0/docs/es/record/tutorial.html">froga record</a><a href="../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><h2 id="qué-cambia">Qué cambia</h2>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../index.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Cambios y límites · 0.5.0a4</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../l0/docs/es/status/reference.html">Referencia</a><a href="../l0/docs/es/status/explanation.html">Explicación</a><a href="../l0/docs/es/status/tutorial.html">froga status</a><a href="../l0/docs/es/init/tutorial.html">froga init</a><a href="../l0/docs/es/record/tutorial.html">froga record</a><a href="../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../l0/docs/es/approve/tutorial.html">froga approve</a><a href="../l0/docs/es/verify/tutorial.html">froga verify</a></nav><article class="prose"><h2 id="qué-cambia">Qué cambia</h2>
 <ul>
-<li><strong><code>froga init</code></strong> propone el primer acto de un sistema: quién prepara cada decisión, quién la aprueba, a quién se consulta y a quién se informa.</li>
-<li><strong><code>froga record</code></strong> se ejecuta en la integración continua y escribe en el repositorio quién fusionó cada acto.</li>
-<li><strong><code>froga propose</code></strong> propone la descripción del producto o la activación de un paquete. Si falta algo, lo nombra y no escribe nada en GitHub.</li>
-<li><strong><code>froga status</code></strong> lee el expediente: los actos, sus aprobaciones, los paquetes activos y la descripción aprobada. <code>--catalog</code> enseña lo que piden los paquetes activos.</li>
-<li><strong>El paquete de orientación de froga</strong>, <code>froga/guidance</code>, pide la finalidad prevista y los usos indebidos previsibles. No está activo hasta que alguien lo activa.</li>
+<li><strong>Clasificar un producto.</strong> El paquete del Reglamento de IA, <code>froga/ai-act</code>, tiene seis clases. <code>froga propose</code> propone una, y <code>froga status</code> muestra la clase aprobada. El paquete no está activo hasta que alguien lo activa.</li>
+<li><strong><code>froga approve</code></strong> firma una aprobación con tu clave, después de comprobar el acto. No fusiona nada.</li>
+<li><strong><code>froga verify</code></strong> comprueba, sin cuenta en GitHub, quién firmó una aprobación. Hace falta la huella de su clave, que tiene que llegar por otra vía.</li>
+<li><strong><code>froga propose</code></strong> también da de alta la clave de una persona, cambia las letras RACI, cambia la versión del motor, desactiva un paquete y descarta una activación pendiente.</li>
+<li><strong>Dos personas.</strong> Si la organización separa las dos funciones, una persona no puede aprobar lo que ella misma propuso.</li>
+<li><strong>Un paso exige el anterior.</strong> Si falta algo antes, froga lo nombra y no deja proponer ni firmar.</li>
+<li><strong><code>froga record</code></strong> escribe también quién abrió la petición de fusión, a qué hora se fusionó y qué protecciones tenía la rama.</li>
 </ul>
-<p>Las respuestas JSON pasan al formato 1.1 y al protocolo 1. Un programa que lea las de la 0.5.0a2 tiene que adaptarse.</p>
+<p>Las respuestas JSON pasan al formato 1.2 y al protocolo 2. Un programa que lea las de la 0.5.0a3 tiene que adaptarse. Un expediente de la 0.5.0a3 sigue sirviendo. Antes de usarlo, sigue «Cambia la versión del motor», en la página de <code>froga propose</code>.</p>
 <h2 id="anomalías-y-límites-conocidos">Anomalías y límites conocidos</h2>
 <ul>
-<li>Sólo funciona con GitHub. Las pruebas usan una forja simulada en el mismo equipo.</li>
-<li>La aprobación es la fusión en GitHub, y sale siempre como no atestada. No se verifican firmas personales.</li>
-<li>No se exige que propongan y aprueben personas distintas.</li>
-<li>Una vez aprobado el primer acto, esta versión no puede cambiar las letras RACI.</li>
-<li>No se comprueba una exigencia que sólo se aplica con una condición.</li>
+<li>Sólo funciona con GitHub. Las pruebas usan una forja simulada en el mismo equipo, y las de las llaves de seguridad usan firmas hechas por un programa.</li>
+<li>froga no exige una firma. Una aprobación sin firma cuenta, y lo dice.</li>
+<li>Ninguna aprobación sale como atestada. Una sola persona con dos cuentas que el expediente no liga podría proponer y aprobar.</li>
+<li>froga comprueba que la clase existe. No comprueba que sea la correcta, ni exige los demás campos de la clasificación.</li>
+<li>El paquete del Reglamento de IA no tiene una clase para un producto de la sección B del anexo I que también es de alto riesgo por otra vía. Pide consejo experto.</li>
+<li>Un paquete de una legislación de producto regulado no se puede quitar del todo sin una aprobación atestada, y esta versión no las da.</li>
+<li>No se puede quitar una clave del expediente, ni cambiar la versión de un paquete activo.</li>
+<li><code>froga verify</code> no comprueba el expediente entero, ni cuándo firmó la persona.</li>
 <li>La alfa no trata riesgos, requisitos ni pruebas, y no acredita conformidad.</li>
-<li>Si falla la escritura en la salida estándar, puede faltar el JSON. Descarta cualquier salida parcial.</li>
+<li>Si falla la escritura en la salida estándar, puede faltar el JSON. Descarta cualquier salida parcial. Con <code>froga approve</code>, la firma puede estar ya en la rama.</li>
 </ul>
 <p>Los resultados de <code>results.json</code> se midieron en Linux x86-64 antes de publicar la versión.</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>

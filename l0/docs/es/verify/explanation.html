@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Qué prueba la comprobación, y qué no · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/verify/explanation.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Qué prueba la comprobación, y qué no</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/verify/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/verify/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/verify/reference.html">Referencia</a><a aria-current="page" href="../../../../l0/docs/es/verify/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/es/approve/tutorial.html">froga approve</a></nav><article class="prose"><p>La comprobación de la firma depende de dos cosas: la firma, que nadie puede hacer sin la clave, y la huella, que llega por otra vía. Para la firma, quien audita no tiene que creer a la organización ni a GitHub. El resto de la respuesta es lo que dice el expediente.</p>
+<h2 id="por-qué-la-huella-tiene-que-venir-de-fuera">Por qué la huella tiene que venir de fuera</h2>
+<p>El expediente dice de quién es cada clave. Pero quien puede escribir en el repositorio puede escribirlo todo otra vez: otras claves, otras firmas y los mismos nombres. Esa copia concuerda consigo misma, y <code>froga status</code> la admite. Sólo algo que no está en la copia muestra el cambio. Por eso froga no comprueba nada sin una huella, ni sugiere la del expediente.</p>
+<h2 id="tres-hechos-que-no-son-lo-mismo">Tres hechos que no son lo mismo</h2>
+<ul>
+<li><strong>La firma personal</strong> dice que alguien usó la clave de esa persona sobre ese acto.</li>
+<li><strong>La cuenta que fusionó</strong> es lo que el registro de fusión dice que dijo GitHub. Esta comprobación no pregunta a GitHub.</li>
+<li><strong>La atestación</strong> es el sello de un servicio aparte que comprueba quién aprueba. Esta versión no lo hace ni lo comprueba, así que toda aprobación dice <code>attested: false</code>, aunque el registro de fusión diga otra cosa.</li>
+</ul>
+<p>froga da cada uno en su propio campo. Una firma válida no convierte una aprobación en atestada.</p>
+<h2 id="por-qué-froga-hace-los-nombres-otra-vez">Por qué froga hace los nombres otra vez</h2>
+<p>En git, el nombre de cada objeto es un hash: una suma hecha con lo que contiene el objeto. La firma cubre esos nombres. Pero git no repite la suma cada vez que lee. Alguien podría cambiar un acto dentro de la copia y dejarle su nombre, y la firma seguiría siendo válida. froga repite la suma de cada objeto que lee.</p>
+<h2 id="lo-que-esta-versión-no-hace">Lo que esta versión no hace</h2>
+<ul>
+<li>No prueba cuándo firmó la persona. La fecha del commit sale de su equipo.</li>
+<li>No sabe quién tenía la clave en la mano, ni si la persona leyó el acto.</li>
+<li>No prueba que la clave siguiera siendo buena: un expediente todavía no puede quitar una clave. Pregunta a la organización si se perdió.</li>
+<li>No comprueba los ficheros que no son actos. <code>git fsck</code> comprueba la copia entera.</li>
+<li>No dice si un acto posterior sustituyó a éste. Mira los actos que lo siguen en <code>froga status</code>.</li>
+<li>No dice que la copia sea la más reciente, ni que no le falte nada.</li>
+<li>Se fía de las sumas que usa git. En la mayoría de los repositorios es SHA-1, que ya no se considera fuerte frente a quien prepara dos ficheros a propósito.</li>
+<li>Nadie de fuera de nuestro equipo la ha puesto a prueba con una copia hecha para engañarla. froga no pone en marcha los programas que nombran los ajustes de una copia, y hay una prueba de ello. Aun así, en esta alfa haz la copia con <code>git clone</code>. Si no te fías nada de quien te la da, compruébala en un equipo o una máquina virtual sin nada tuyo.</li>
+<li>No dice nada sobre si el producto cumple una ley.</li>
+</ul>
+<hr/>
+<p><a href="tutorial.html">Comprobar quién firmó una aprobación</a> · <a href="how-to.html">Resolver una comprobación que falla</a> · <a href="reference.html">Referencia de froga verify</a> · <a href="../../en/verify/explanation.html">English</a></p>
+<p>C-1404 · C-1427 · C-1467 · C-1468 · C-1469 · C-1470</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

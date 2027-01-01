@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>What the check proves, and what it does not · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/verify/explanation.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>What the check proves, and what it does not</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/verify/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/verify/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/verify/reference.html">Reference</a><a aria-current="page" href="../../../../l0/docs/en/verify/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/approve/tutorial.html">froga approve</a></nav><article class="prose"><p>The check of the signature depends on two things: the signature, which nobody can make without the key, and the fingerprint, which arrives through another channel. For the signature, an auditor does not have to believe the organisation or GitHub. The rest of the answer is what the dossier says.</p>
+<h2 id="why-the-fingerprint-has-to-come-from-outside">Why the fingerprint has to come from outside</h2>
+<p>The dossier says which key belongs to each person. But whoever can write the repository can write it all again: other keys, other signatures and the same names. That copy agrees with itself, and <code>froga status</code> admits it. Only something that is not in the copy shows the change. That is why froga does not check anything without a fingerprint, and does not suggest the one in the dossier.</p>
+<h2 id="three-facts-that-are-not-the-same">Three facts that are not the same</h2>
+<ul>
+<li><strong>The personal signature</strong> says that somebody used the key of that person on that act.</li>
+<li><strong>The account that merged</strong> is what the merge record says that GitHub said. This check does not ask GitHub.</li>
+<li><strong>The attestation</strong> is the seal of a separate service that checks who approves. This version neither makes it nor checks it, so every approval says <code>attested: false</code>, even if the merge record says something else.</li>
+</ul>
+<p>froga gives each one in its own field. A valid signature does not turn an approval into an attested one.</p>
+<h2 id="why-froga-makes-the-names-again">Why froga makes the names again</h2>
+<p>In git, the name of each object is a hash: a sum made from what the object holds. The signature covers those names. But git does not repeat the sum each time that it reads. Somebody could change an act inside the copy and leave its name, and the signature would still be valid. froga repeats the sum of each object that it reads.</p>
+<h2 id="what-this-version-does-not-do">What this version does not do</h2>
+<ul>
+<li>It does not prove when the person signed. The date of the commit comes from their computer.</li>
+<li>It does not know who had the key in their hands, or whether the person read the act.</li>
+<li>It does not prove that the key was still good: a dossier cannot remove a key yet. Ask the organisation whether it was lost.</li>
+<li>It does not check the files that are not acts. <code>git fsck</code> checks the whole copy.</li>
+<li>It does not say whether a later act replaced this one. Look at the acts that follow it in <code>froga status</code>.</li>
+<li>It does not say that the copy is the most recent one, or that nothing is missing in it.</li>
+<li>It trusts the sums that git uses. In most repositories it is SHA-1, which is no longer considered strong against somebody who prepares two files on purpose.</li>
+<li>Nobody from outside our team has tested it with a copy made to deceive it. froga does not start the programs that the settings of a copy name, and a test shows it. Even so, in this alpha make the copy with <code>git clone</code>. If you do not trust at all whoever gives it to you, check it on a computer or a virtual machine that has nothing of yours.</li>
+<li>It says nothing about whether the product meets a law.</li>
+</ul>
+<hr/>
+<p><a href="tutorial.html">Check who signed an approval</a> · <a href="how-to.html">Solve a check that fails</a> · <a href="reference.html">froga verify reference</a> · <a href="../../es/verify/explanation.html">Español</a></p>
+<p>C-1404 · C-1427 · C-1467 · C-1468 · C-1469 · C-1470</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

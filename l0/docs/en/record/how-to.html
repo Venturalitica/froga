@@ -7,8 +7,8 @@
 <nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/record/how-to.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Complete or correct a merge record</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/record/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/en/record/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/record/reference.html">Reference</a><a href="../../../../l0/docs/en/record/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><p><code>froga record</code> answers with one line of JSON, which you will find in the log of the workflow. Look at <code>state</code> first, and then at the reason.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Complete or correct a merge record</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/record/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/en/record/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/record/reference.html">Reference</a><a href="../../../../l0/docs/en/record/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><p><code>froga record</code> answers with one line of JSON, which you will find in the log of the workflow. Look at <code>state</code> first, and then at the reason.</p>
 <h2 id="the-workflow-did-not-run">The workflow did not run</h2>
 <p>You can record a merge later, from an updated copy of the default branch. Use a token like the one in <a href="../init/tutorial.html">the first act</a> and the number of the pull request:</p>
 <pre><code class="language-sh">export GITHUB_REPOSITORY=acme/kiosk
@@ -37,11 +37,19 @@ froga record 7
 </tr>
 <tr>
 <td><code>act_changes_the_record</code></td>
-<td>The pull request also changes files that the dossier already had, or brings a merge record of its own. Do not record it. Revert it and propose the act again.</td>
+<td>The pull request also changes or adds other files of the dossier, or of the dossier of another system. Do not record it. Revert it and propose the act again.</td>
+</tr>
+<tr>
+<td><code>act_commits_not_merged</code></td>
+<td>The act was merged with squash or rebase, and its commits are not in the default branch. Do not record it. Revert it, propose the act again and merge it with a merge commit. <a href="../approve/how-to.html#allow-merge-commits">Allow only those</a>.</td>
 </tr>
 <tr>
 <td><code>merge_record_differs</code></td>
 <td>The default branch already has a merge record with that number, and your copy does not have it or says something else than GitHub. Update your copy and repeat. If it still differs, someone wrote that file by hand: find out who.</td>
+</tr>
+<tr>
+<td><code>account_does_not_match</code></td>
+<td>The act, of letters or of a key, links the name of an account to another number on GitHub, or the account no longer exists. If nobody changed the name of their account, someone changed the act by hand: find out who. Undo the act and propose it again. If you were writing an older record again and the account only changed its name, restore the file that you deleted.</td>
 </tr>
 <tr>
 <td><code>record_branch_exists</code></td>
@@ -79,19 +87,61 @@ froga record 7
 </tr>
 <tr>
 <td><code>merged_act_missing</code></td>
-<td>A merge record names an act that is no longer there. If you undid the act, revert its merge record too.</td>
+<td>A merge record names an act that is no longer there. If you undid the act, revert its merge record too. If nobody wanted to undo it, <a href="../status/how-to.html#somebody-changed-the-dossier-by-hand">put the act back</a>.</td>
 </tr>
 <tr>
 <td><code>merge_record_not_valid</code></td>
 <td>A file under <code>.froga/merges</code> is incomplete. Restore it from the history of the repository.</td>
 </tr>
 <tr>
-<td><code>raci_change_not_supported</code></td>
-<td>This version admits only the initial assignment of letters. Undo the later one.</td>
+<td><code>merged_by_agent_account</code></td>
+<td>GitHub says that a program uses the account that merged. Undo the act and propose it again. The person with the <code>A</code> has to merge it, or the organisation owner if it is the first act.</td>
+</tr>
+<tr>
+<td><code>merged_by_its_proposer</code></td>
+<td>The organisation keeps the two duties apart, and one person opened and merged the pull request. Undo the act. Another person with the <code>R</code> has to propose it.</td>
+</tr>
+<tr>
+<td><code>proposer_not_recorded</code></td>
+<td>The organisation keeps the two duties apart, and the merge record does not say who opened the pull request. <a href="#write-an-older-record-again">Write the record again</a>.</td>
+</tr>
+<tr>
+<td><code>proposer_not_a_known_person</code></td>
+<td>The organisation keeps the two duties apart, and the pull request was opened by a program or by an account that the dossier links to nobody. Undo the act. A person with the <code>R</code> has to propose it.</td>
+</tr>
+<tr>
+<td><code>merge_time_not_recorded</code></td>
+<td>froga needs the order of some acts, and a merge record does not say when its act was merged. It needs it if the letters or the engine version changed, or somebody linked a key. It also does after two product descriptions, two classifications of one legislation, a deactivation or a dismissal. <a href="#write-an-older-record-again">Write the record again</a>.</td>
+</tr>
+<tr>
+<td><code>nobody_can_change_the_letters</code></td>
+<td>The organisation keeps the two duties apart, and only the person with the <code>A</code> of <code>froga/base:raci_assignment</code> has its <code>R</code>. If a later act assigned those letters, undo it. If they are the first letters, no later act can correct them: undo every act, and repeat <a href="../init/tutorial.html">froga init</a> with the <code>R</code> for another person too.</td>
+</tr>
+<tr>
+<td><code>act_without_type</code>, <code>first_act_is_not_a_raci_assignment</code></td>
+<td>Somebody wrote or deleted a file of <code>.froga/acts</code> by hand. Restore it from the history.</td>
+</tr>
+<tr>
+<td><code>raci_not_valid</code>, <code>more_than_one_accountable</code>, <code>letter_without_forge_account</code></td>
+<td>Some letters lack something, give two people the <code>A</code> of one act type, or name a person without an account. If a later act assigned them, undo it. If they are the first letters, someone changed <code>.froga</code> by hand: restore it from the history.</td>
+</tr>
+<tr>
+<td><code>accounts_not_valid</code></td>
+<td>A change of letters takes an identity or an account that belongs to somebody already, or does not give one account with its name to each new person. Undo it.</td>
 </tr>
 </tbody>
 </table>
-<p>To undo an act, revert two pull requests: the one with the act and the one with its merge record. Then propose the act again and ask the right person to merge it. The history keeps both attempts.</p>
+<p>The reasons that start with <code>engine_version</code> are in <a href="../propose/how-to.html#change-the-engine-version">the version change</a>.</p>
+<p>To undo an act, revert two pull requests: the one with the act and the one with its merge record. If later acts need it, undo them first, starting with the last one: an act needs the letters and the people that were there when it was merged. Then propose the act again and ask the right person to merge it. The history keeps both attempts.</p>
+<p>Do this only with an act that froga does not admit. froga notices if an approved activation, deactivation, classification or dismissal disappears, and <a href="../status/how-to.html#somebody-changed-the-dossier-by-hand">stops admitting the dossier</a>. To change one of those, propose another act.</p>
+<h2 id="write-an-older-record-again">Write an older record again</h2>
+<p>froga 0.5.0a3 did not write down who opened the pull request, nor when it was merged. For the acts of that version it is enough, unless a later version change does not name them. A later act needs the time in the cases of <code>merge_time_not_recorded</code>. It needs who opened the request if the organisation keeps the two duties apart.</p>
+<ol>
+<li>Delete <code>.froga/merges/NUMBER.json</code> with a pull request and merge it.</li>
+<li>On GitHub, delete the branch <code>froga/att/NUMBER</code> if it is still there.</li>
+<li>Update your copy and run <code>froga record NUMBER</code> again. froga asks GitHub and writes the complete record.</li>
+</ol>
+<p>If <code>froga status</code> still says <code>proposer_not_recorded</code>, GitHub no longer knows who opened it. Undo the act and propose it again.</p>
 <h2 id="several-products-in-one-repository">Several products in one repository</h2>
 <p>Make a copy of the workflow for each product, with its own file name. Limit each copy to the acts of its folder, and give the same folder to the command:</p>
 <pre><code class="language-yaml">on:
@@ -102,9 +152,9 @@ froga record 7
 <pre><code class="language-yaml">      - run: uvx --from froga==VERSION froga record "$NUMBER" --system products/kiosk
 </code></pre>
 <h2 id="the-dossier-fixes-another-engine-version">The dossier fixes another engine version</h2>
-<p>With <code>engine_version_mismatch</code>, install the version in <code>engine_version</code>. The workflow and your terminal have to use the same one.</p>
+<p>With <code>engine_version_mismatch</code>, use the version in <code>engine_version</code>. The workflow and your terminal have to use the same one. To go on with a newer version, <a href="../propose/how-to.html#change-the-engine-version">change the version</a>.</p>
 <hr/>
 <p><a href="tutorial.html">Record who merges</a> · <a href="reference.html">froga record reference</a> · <a href="explanation.html">What a merge proves</a> · <a href="../../es/record/how-to.html">Español</a></p>
-<p>C-6 · C-278 · C-1422</p></article></div></div></main>
+<p>C-6 · C-278 · C-1422 · C-15 · C-17 · C-1431 · C-1460 · C-1461 · C-1430 · C-1432 · C-1433 · C-518 · C-527 · C-530 · C-665 · C-678 · C-579</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

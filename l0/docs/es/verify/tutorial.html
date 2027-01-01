@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Comprobar quién firmó una aprobación · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Ir al contenido</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../index.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/verify/tutorial.html" lang="en">EN</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Comprobar quién firmó una aprobación</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a aria-current="page" href="../../../../l0/docs/es/verify/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/verify/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/verify/reference.html">Referencia</a><a href="../../../../l0/docs/es/verify/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/es/approve/tutorial.html">froga approve</a></nav><article class="prose"><p>En este tutorial haces de alguien de fuera, por ejemplo de quien audita el producto. Vas a comprobar, en tu propio equipo, que <code>Ana</code> firmó la clase del quiosco del <a href="../approve/tutorial.html">tutorial anterior</a>. No necesitas cuenta en GitHub, ni token, ni clave privada, ni red. Sobre la firma, no tienes que fiarte de quien te da el expediente. Las cuentas de GitHub y quién abrió la petición son sólo lo que dice el expediente.</p>
+<p>En esta página aparecen estas palabras:</p>
+<ul>
+<li><strong>Expediente</strong>: los ficheros donde froga guarda las decisiones sobre un producto, dentro de un repositorio de git.</li>
+<li><strong>Acto</strong>: una de esas decisiones, por ejemplo la clase del producto según una ley.</li>
+<li><strong>Fusión</strong>: el paso en GitHub que acepta un acto. El <strong>registro de fusión</strong> es el fichero que dice quién lo hizo.</li>
+<li><strong>Commit</strong>: un cambio guardado en la historia del repositorio. Su nombre sale de lo que contiene.</li>
+</ul>
+<p>Pide tres cosas a la organización:</p>
+<ul>
+<li><strong>Una copia completa del repositorio</strong>, con su historia. No basta con una copia de los ficheros.</li>
+<li><strong>La identidad del acto</strong> que quieres comprobar. <code>froga status</code> los enumera todos en <code>approvals</code>.</li>
+<li><strong>La huella de la clave</strong> de la persona que tenía que aprobar. Pídela por otra vía: en una carta firmada, en una reunión o llamando a un número que ya tenías. <a href="explanation.html#por-qué-la-huella-tiene-que-venir-de-fuera">Lee por qué</a>.</li>
+</ul>
+<p>También necesitas <code>git</code>, y froga en la versión que dice <code>.froga/engine.json</code>. <a href="../status/tutorial.html">Instálalo</a> desde su dirección pública, y no desde la copia que estás comprobando.</p>
+<h2 id="1-entra-en-la-copia">1. Entra en la copia</h2>
+<p>Haz siempre la copia con <code>git clone</code>. Si tienes la dirección del repositorio, clónala. Si te dieron un fichero hecho con <code>git bundle</code>, clona ese fichero:</p>
+<pre><code class="language-sh">git clone kiosk.bundle kiosk
+cd kiosk
+</code></pre>
+<p>No uses una carpeta que te llegue hecha, por ejemplo en un ZIP. Puede traer ajustes de git que ponen en marcha programas en tu equipo. <code>git clone</code> no copia esos ajustes. Pide la dirección o un fichero de <code>git bundle</code>.</p>
+<h2 id="2-comprueba-la-firma">2. Comprueba la firma</h2>
+<p>Escribe la identidad del acto y la huella que recibiste:</p>
+<pre><code class="language-console">$ froga verify 019b5e47-2c10-7001-b3a9-61f0d84e72c5 --fingerprint SHA256:MZrdZkXMY9wtvgjIcpsgXHwFbNhx90Fp7GrJMWI8quY
+{"act":"019b5e47-2c10-7001-b3a9-61f0d84e72c5","approval":{"account":{"id":11,"login":"ana-gh"},"act":"019b5e47-2c10-7001-b3a9-61f0d84e72c5","attested":false,"merged_head":"cb4efe99d7267747e13ac13d126f71d8bc4bbce4","opened_by":{"id":12,"login":"luis-gh","person":"019b5c1e-7a40-7003-b126-90fae3d8472c"},"person":"019b5c1e-7a40-7002-8e51-c4d7903ab2f8","personal_signature":{"fingerprint":"SHA256:MZrdZkXMY9wtvgjIcpsgXHwFbNhx90Fp7GrJMWI8quY","proves":"possession","state":"signed"},"request":"19","self_approved":false},"approved_revision":"46d05f0fdab4e83d7c7464af0bb54642cec39713","content":{"engine_version":"0.5.0-alpha.4","form_version":"1.0","froga/ai-act:generates_synthetic_content":false,"froga/ai-act:interacts_with_people":true,"froga/ai-act:prohibited_practices_check":"We read each point of Article 5. The kiosk does none of those things.","froga/ai-act:reasoning":"The Regulation applies: the museum offers the kiosk to its visitors. The kiosk only shows the way. No law of Annex I asks an external body to assess it, and nobody's safety depends on it: the museum has its own emergency signs. Annex III does not list this use.","regulatory_class":"froga/ai-act:not_high_risk","type":"froga/ai-act:classification"},"fingerprint":"SHA256:MZrdZkXMY9wtvgjIcpsgXHwFbNhx90Fp7GrJMWI8quY","format_version":"1.2","packages":[{"id":"froga/base","requires":["acts","signatures","raci"],"version":"0.3.0-dev"},{"id":"froga/ai-act","requires":[],"version":"0.1.0-dev"},{"id":"froga/guidance","requires":[],"version":"0.1.0-dev"}],"protocol_version":2,"revision":"cb4efe99d7267747e13ac13d126f71d8bc4bbce4","signer":{"account":{"id":11,"login":"ana-gh"},"act":"019b5da1-88f2-7001-b0d6-43a97be5120c","fingerprint":"SHA256:MZrdZkXMY9wtvgjIcpsgXHwFbNhx90Fp7GrJMWI8quY","person":"019b5c1e-7a40-7002-8e51-c4d7903ab2f8"},"state":"verified"}
+</code></pre>
+<p><code>verified</code> dice que la clave con esa huella firmó esta aprobación, y que nadie ha cambiado el acto desde entonces. froga no cambia nada en la copia.</p>
+<h2 id="3-lee-qué-se-aprobó">3. Lee qué se aprobó</h2>
+<ul>
+<li><strong><code>content</code></strong> es lo que dice el acto: aquí, la clase y sus razones. Léelo: es lo que firmó esa persona. froga no dice si la clase es la correcta.</li>
+<li><strong><code>revision</code></strong> es el commit con la firma. <strong><code>approved_revision</code></strong> es el anterior, con los mismos ficheros.</li>
+<li><strong><code>signer</code></strong> es la persona que tiene esa clave en el expediente, y la cuenta de la que vino la clave.</li>
+<li><strong><code>approval</code></strong> separa tres cosas: la firma en <code>personal_signature</code>, la cuenta que fusionó en <code>account</code> y el sello en <code>attested</code>. En esta versión, <code>attested</code> siempre es falso.</li>
+</ul>
+<h2 id="4-mira-cómo-falla">4. Mira cómo falla</h2>
+<p>Cambia un carácter de la huella y repite. froga responde <code>rejected</code>, con el código <code>fingerprint_does_not_match</code>. Es la misma respuesta que tendrías si alguien hubiera escrito el expediente entero otra vez con una clave suya.</p>
+<hr/>
+<p><a href="how-to.html">Resolver una comprobación que falla</a> · <a href="reference.html">Referencia de froga verify</a> · <a href="explanation.html">Qué prueba la comprobación</a> · <a href="../../en/verify/tutorial.html">English</a></p>
+<p>C-1404 · C-1427 · C-1467 · C-1468 · C-1469 · C-1470</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

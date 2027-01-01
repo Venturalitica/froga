@@ -7,33 +7,36 @@
 <nav aria-label="Principal" class="toplinks"><a href="../index.html">froga</a><a href="../l0/index.html">Documentación</a><a href="../index.html#roadmap">Hoja de ruta</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="English" href="README.en.html" lang="en">EN</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../index.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Qué es froga</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../l0/docs/es/status/reference.html">Referencia</a><a href="../l0/docs/es/status/explanation.html">Explicación</a><a href="../l0/docs/es/status/tutorial.html">froga status</a><a href="../l0/docs/es/init/tutorial.html">froga init</a><a href="../l0/docs/es/record/tutorial.html">froga record</a><a href="../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>froga es una herramienta de aseguramiento de la calidad para quienes desarrollan productos regulados con inteligencia artificial de alto riesgo.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../index.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Qué es froga</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../l0/docs/es/status/tutorial.html">Tutorial</a><a href="../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../l0/docs/es/status/reference.html">Referencia</a><a href="../l0/docs/es/status/explanation.html">Explicación</a><a href="../l0/docs/es/status/tutorial.html">froga status</a><a href="../l0/docs/es/init/tutorial.html">froga init</a><a href="../l0/docs/es/record/tutorial.html">froga record</a><a href="../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../l0/docs/es/approve/tutorial.html">froga approve</a><a href="../l0/docs/es/verify/tutorial.html">froga verify</a></nav><article class="prose"><p>froga es una herramienta de aseguramiento de la calidad para quienes desarrollan productos regulados con inteligencia artificial de alto riesgo.</p>
 <p>Está diseñada para guiar al equipo desde la identificación de los riesgos hasta la aprobación de cada versión. En cada paso, froga indica qué requisitos se aplican, qué pruebas faltan y quién debe decidir. Si falta una prueba o una aprobación obligatoria, impide avanzar.</p>
 <p>El objetivo es que las personas responsables firmen sus decisiones en Git y que el expediente de cada versión las vincule con los riesgos, los requisitos y las pruebas. Quien lo reciba podrá comprobarlo sin instalar froga.</p>
 <h3 id="qué-puedes-probar-hoy">Qué puedes probar hoy</h3>
-<p>Puedes instalar la alfa <code>0.5.0a3</code> con uv en Linux x86-64, con glibc 2.28 o posterior y Python 3.11 o posterior.</p>
-<pre><code class="language-sh">uv tool install froga==0.5.0a3
+<p>Puedes instalar la alfa <code>0.5.0a4</code> con uv en Linux x86-64, con glibc 2.28 o posterior y Python 3.11 o posterior.</p>
+<pre><code class="language-sh">uv tool install froga==0.5.0a4
 froga status
 </code></pre>
-<p>Con esta alfa y un repositorio en GitHub puedes hacer cuatro cosas:</p>
+<p>Con esta alfa y un repositorio en GitHub puedes hacer siete cosas:</p>
 <ol>
 <li><a href="docs/es/init/tutorial.html">Decir quién responde de cada decisión</a>, con <code>froga init</code>.</li>
 <li><a href="docs/es/record/tutorial.html">Dejar constancia de quién aprobó</a>, con <code>froga record</code> en la integración continua.</li>
 <li><a href="docs/es/propose/tutorial.html">Describir el producto y proponerlo</a>, con <code>froga propose</code>: para qué sirve, qué usos indebidos esperas y si contiene IA.</li>
+<li><a href="docs/es/approve/tutorial.html">Clasificar el producto según el Reglamento de IA</a>, con <code>froga propose</code>. froga comprueba que la clase existe, no que sea la correcta.</li>
+<li><a href="docs/es/approve/tutorial.html">Firmar una aprobación con tu propia clave</a>, con <code>froga approve</code>.</li>
+<li><a href="docs/es/verify/tutorial.html">Comprobar quién firmó</a>, con <code>froga verify</code>, en otro equipo y sin cuenta en GitHub.</li>
 <li>Consultar el expediente, con <code>froga status</code>.</li>
 </ol>
-<p>La aprobación es la fusión en GitHub, y froga la muestra como no atestada. Esta alfa todavía no trata riesgos, requisitos ni pruebas, no verifica firmas personales y no dice si un producto es conforme.</p>
+<p>Una aprobación cuenta cuando se fusiona en GitHub, con firma o sin ella, y froga la muestra como no atestada. Esta alfa todavía no trata riesgos, requisitos ni pruebas, y no dice si un producto es conforme.</p>
 <p><a href="docs/es/status/tutorial.html">Comprobar los archivos antes de instalar</a> · <a href="docs/es/status/how-to.html">Retirar froga</a> · <a href="docs/es/status/reference.html">Referencia</a> · <a href="docs/es/status/explanation.html">Qué es froga y cómo se aprueba una versión</a> · <a href="https://github.com/Venturalitica/froga/issues/1#castellano">Próximos pasos</a></p>
 <h2 id="compilar-y-probar--build-and-try">Compilar y probar · Build and try</h2>
-<p>Linux x86-64 · Rust 1.95.0 · Python 3.11+ · C compiler · OpenSSH 8.8+ · OpenSSL · Git · jsonschema 4.x (tests)</p>
+<p>Linux x86-64 · Rust 1.95.0 · Python 3.11+ · C compiler · OpenSSH 8.9+ · OpenSSL · Git · jsonschema 4.x (tests)</p>
 <p>La primera orden compila y prueba con una firma temporal. Para conservar el ejecutable, usa un archivo con la firma de cada paquete de <code>packages/</code>, una detrás de otra y en el orden de los nombres de archivo, y el archivo de firmantes de confianza que recibiste por separado.</p>
 <p>The first command builds and tests with a temporary signature. To keep the executable, use one file with the signature of each package in <code>packages/</code>, one after another in the order of the file names, and an independently trusted allowed signers file.</p>
 <pre><code class="language-sh">python3 -I tests/product.py -v
 python3 -I build.py --signature "$SIGNATURE" --signers "$SIGNERS"
 ./froga status
 </code></pre>
-<p><a href="docs/es/status/reference.html">Formato y firma</a> · <a href="docs/en/status/reference.html">Format and signature</a> · <a href="schemas/status-1.1.json">JSON Schema</a></p>
+<p><a href="docs/es/status/reference.html">Formato y firma</a> · <a href="docs/en/status/reference.html">Format and signature</a> · <a href="schemas/status-1.2.json">JSON Schema</a></p>
 <p><a href="docs/es/status/tutorial.html">Primeros pasos</a> · <a href="docs/en/status/tutorial.html">Get started</a> · <a href="../LICENSE.txt">EUPL-1.2</a></p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../LICENSE.txt">EUPL-1.2</a><a href="../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

@@ -7,8 +7,8 @@
 <nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/status/how-to.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Remove froga without changing your project</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/status/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/en/status/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/status/reference.html">Reference</a><a href="../../../../l0/docs/en/status/explanation.html">Explanation</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>In the same shell as the <a href="tutorial.html">tutorial</a>, confirm that the tool directory still points to your temporary installation. If you closed that shell, avoid removing another copy of froga.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Remove froga without changing your project</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/status/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/en/status/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/status/reference.html">Reference</a><a href="../../../../l0/docs/en/status/explanation.html">Explanation</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><p>In the same shell as the <a href="tutorial.html">tutorial</a>, confirm that the tool directory still points to your temporary installation. If you closed that shell, avoid removing another copy of froga.</p>
 <pre><code class="language-sh">test -n "$UV_TOOL_DIR" &amp;&amp; test -n "$UV_TOOL_BIN_DIR" &amp;&amp;
 uv --offline tool uninstall froga
 </code></pre>
@@ -18,7 +18,7 @@ uv --offline tool uninstall froga
 <h2 id="detect-an-unconfigured-directory">Detect an unconfigured directory</h2>
 <p>Run <code>froga status</code> inside the directory in CI. With froga and jq on the PATH, this check only succeeds for the expected result.</p>
 <pre><code class="language-sh">result=$(froga status) || exit 2
-printf '%s\n' "$result" | jq -e '.format_version == "1.1" and .state == "unconfigured"'
+printf '%s\n' "$result" | jq -e '.format_version == "1.2" and .state == "unconfigured"'
 </code></pre>
 <p>If the result says <code>configuration_not_read</code>, keep the file and check its location. The file must be readable text with a line that starts with <code>system:</code>. Write the name in double quotes if it has a colon or a number sign. If it mentions <code>control_plane</code>, that line must be exactly <code>control_plane: true</code> or <code>control_plane: false</code>, and appear once. The files in <code>.froga</code> must be readable JSON, and neither the files nor their folders can be links. Do not remove them to get exit code 0.</p>
 <h2 id="froga-does-not-admit-a-package">froga does not admit a package</h2>
@@ -40,24 +40,147 @@ printf '%s\n' "$result" | jq -e '.format_version == "1.1" and .state == "unconfi
 <td>The package has a defect. Look up <code>defect</code> in the <a href="reference.html">reference</a> and tell whoever publishes the package.</td>
 </tr>
 <tr>
-<td><code>dependency_not_active</code></td>
-<td>If an earlier act already activates each package that it depends on and is merged, a merge record is missing: of that act or of the first one. <a href="../record/how-to.html">Complete it</a> and propose nothing again. Otherwise, activate first the packages that it depends on. Wait until their merge records are in the default branch. Then propose this activation again as a new act, because an activation only counts the earlier ones. If it is already merged, undo it first.</td>
+<td><code>earlier_step_missing</code></td>
+<td>This activation or classification needs other acts approved first. <code>needs</code> names each one. <a href="#complete-the-earlier-steps">Complete them</a>.</td>
 </tr>
 <tr>
 <td><code>act_content_not_valid</code></td>
-<td>The act lacks a field, or has one that is not valid or not known. <code>defects</code> names each one, and <a href="../propose/how-to.html">the guide to correct a proposal</a> says what to do. If a field is not known and the activation of its package is merged, a merge record is missing: <a href="../record/how-to.html">complete it</a> and propose nothing again. Otherwise, if the act is merged, undo it and propose it again.</td>
+<td>If an earlier product description is merged without its merge record, <a href="../record/how-to.html">complete it</a> first and run <code>froga status</code> again: it can change which fields froga asks for. The act lacks a field, or has one that is not valid or not known. <code>defects</code> names each one, and <a href="../propose/how-to.html">the guide to correct a proposal</a> says what to do. If a field is not known and the activation of its package is merged, a merge record is missing: <a href="../record/how-to.html">complete it</a> and propose nothing again. Otherwise, if the act is merged, undo it and propose it again.</td>
 </tr>
 <tr>
 <td><code>act_type_not_active</code></td>
-<td>No active package declares acts of that type. If an earlier act already activates its package and is merged, a merge record is missing: of that act or of the first one. <a href="../record/how-to.html">Complete it</a> and propose nothing again. Otherwise, activate its package first and propose the act again, or correct the <code>type</code>.</td>
+<td>No active package declares acts of that type. <code>needs</code> names the steps that lead to it. <a href="#complete-the-earlier-steps">Complete them</a>.</td>
+</tr>
+<tr>
+<td><code>package_not_active</code></td>
+<td>The act deactivates a package that is not active. Close its pull request, or undo it if it is merged.</td>
+</tr>
+<tr>
+<td><code>package_still_needed</code></td>
+<td>Another active package builds on this one. <code>needed_by</code> names each one. If the act is merged, undo it. Then <a href="../propose/how-to.html#deactivate-a-package">deactivate them</a> first.</td>
+</tr>
+<tr>
+<td><code>package_always_active</code></td>
+<td>Nobody can deactivate the base package. Close the pull request, or undo the act if it is merged.</td>
+</tr>
+<tr>
+<td><code>activation_not_pending</code></td>
+<td>The act dismisses an activation that was not pending when the act was merged. Look at <code>pending_activations</code>. Close the pull request, or undo the act if it is merged.</td>
+</tr>
+<tr>
+<td><code>approved_act_removed</code></td>
+<td>An approved act about packages, or its merge record, is no longer in the default branch or in this copy. <a href="#somebody-changed-the-dossier-by-hand">Put it back</a>.</td>
+</tr>
+<tr>
+<td><code>act_changed_after_its_merge</code></td>
+<td>An act does not say what it said when it was merged. <a href="#somebody-changed-the-dossier-by-hand">Put it back</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>To undo an activation that is already merged, follow <a href="../record/how-to.html">the steps to undo an act</a>. Undo first the later acts that use that package, starting with the last one.</p>
+<p>If froga does not admit an activation that is already merged, follow <a href="../record/how-to.html">the steps to undo an act</a>. If froga admitted it, you cannot undo it like that: <a href="../propose/how-to.html#deactivate-a-package">deactivate the package</a>.</p>
+<h2 id="complete-the-earlier-steps">Complete the earlier steps</h2>
+<p>With <code>earlier_step_missing</code> or <code>act_type_not_active</code>, <code>needs</code> lists what is missing, in the order to follow. If the list is empty, froga loads no package with that act type. Check the <code>type</code>, and look for its package in <code>not_loaded</code>, in <code>froga status --catalog</code>.</p>
+<p>Each entry gives the <code>type</code> of act that you need. <code>act</code> is the one that froga found before yours, or <code>null</code> if there is none. <code>lacks</code> says what that act lacks.</p>
+<ol>
+<li>If an entry has <code>approval</code> and gives an <code>act</code>, start there. That act is not approved in this copy. If it is merged, only its merge record is missing: <a href="../record/how-to.html">complete it</a> and propose nothing again. If it is not merged, it has to be approved first. Run <code>froga status</code> again. If nothing is missing, you have finished.</li>
+<li>If your act is already merged and the other entries remain, <a href="../record/how-to.html">undo it</a>. Until then, froga accepts no other proposal.</li>
+<li>
+<p>If the missing act was already approved, but later than yours, go to step 4. Otherwise, do what each entry says:</p>
+</li>
+<li>
+<p><strong><code>approval</code>, for an activation.</strong> Propose the activation of <code>package</code>. Its <code>version</code> is in <code>activations</code>, in <code>froga status --catalog</code>.</p>
+</li>
+<li><strong><code>approval</code>, for a product description.</strong> Propose a description that states the fact in <code>fact</code> with the value in <code>equals</code>, if it is true of your product. If it is not, the package does not apply: do not activate it.</li>
+<li>
+<p><strong><code>result</code>.</strong> The last approved description does not state the fact in <code>fact</code>, or gives it another value. If the description is right, the package does not apply: do not activate it. If it is already active, do not propose a classification under it. If the description is wrong, propose a new one.</p>
+</li>
+<li>
+<p>Wait until the merge records are in the default branch. Then propose your act again, as a new one. froga only looks at the acts that come before it.</p>
+</li>
+</ol>
+<p>A new description replaces the previous one. State in it every <code>fact</code> of the list, and keep what the previous one said.</p>
+<h2 id="somebody-changed-the-dossier-by-hand">Somebody changed the dossier by hand</h2>
+<p>Only a merged act activates a package, deactivates it, classifies the product or dismisses an activation. froga compares the dossier with the history of the default branch. If somebody deleted an approved act of those, or its merge record, froga says <code>approved_act_removed</code>. While the merge record of a deleted act is still there, it says <code>merged_act_missing</code>. If somebody changed any act after its merge, it says <code>act_changed_after_its_merge</code>.</p>
+<ol>
+<li>Go to the folder of the system, the one that has <code>.froga</code>. Find the change there. The first command shows what is only in your copy, and the second one what is in the default branch. If the answer has <code>act</code>, look for that name:</li>
+</ol>
+<p><code>sh
+   git status --short -- .froga
+   git log -m --first-parent --stat -- .froga/acts .froga/merges</code></p>
+<ol>
+<li>If the change is in the default branch, revert it with a pull request. If it is only in your copy, the next command puts back both folders. It also deletes any other change that you have not saved in them:</li>
+</ol>
+<p><code>sh
+   git restore --source=HEAD --staged --worktree -- .froga/acts .froga/merges</code></p>
+<ol>
+<li>Run <code>froga status</code> again.</li>
+<li>If the change was right, propose it as an act: <a href="../propose/how-to.html#deactivate-a-package">deactivate the package</a>, <a href="../propose/how-to.html#dismiss-a-pending-activation">dismiss the activation</a> or <a href="../propose/how-to.html#classify-the-product">classify the product again</a>.</li>
+</ol>
+<p>froga also says <code>approved_act_removed</code> while you <a href="../record/how-to.html#write-an-older-record-again">write an older merge record again</a>. It stops when the new record is in the default branch.</p>
+<p>Without <code>git</code>, or in a copy that lacks part of the history, froga may not see these changes. It does not notice them either in these cases:</p>
+<ul>
+<li>Somebody first made the dossier not admitted.</li>
+<li>Somebody moved the folder of the system and deleted the act in the same commit.</li>
+<li>Somebody replaced the default branch with another branch that does not have the act.</li>
+<li>Somebody wrote a merge record by hand.</li>
+<li>Git does not keep the files of <code>.froga</code> as they are, because a filter such as Git LFS or git-crypt changes them.</li>
+</ul>
+<p>There are two cases that putting the files back does not solve:</p>
+<ul>
+<li><strong>You start another system where there was one.</strong> froga still looks for the acts of the first one, and says <code>approved_act_removed</code>. Give each system its own folder.</li>
+<li><strong>An old act was merged with rebase, and its branch had several commits.</strong> A new clone can say <code>act_changed_after_its_merge</code>, although nobody changed the act. Undo the act and propose it again. <code>froga record</code> no longer admits those merges.</li>
+</ul>
+<h2 id="froga-does-not-admit-a-signature">froga does not admit a signature</h2>
+<p>froga gives these reasons only if the dossier has a key. <a href="../propose/how-to.html#link-your-key">The other reasons about keys</a> are in the guide to link one.</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>act_before_its_key</code></td>
+<td>The act has the signature of a key that entered the dossier later.</td>
+</tr>
+<tr>
+<td><code>key_not_attributable</code></td>
+<td>The act has the signature of a key that the dossier does not have. froga does not say that the signature is wrong. It cannot say whose it is.</td>
+</tr>
+<tr>
+<td><code>signature_not_valid</code></td>
+<td>The signature does not match the commit, or was made for something other than git.</td>
+</tr>
+<tr>
+<td><code>presence_not_proven</code></td>
+<td>The signature is of a security key, and nobody touched it. Link a key that was made without the option <code>no-touch-required</code>. The act has to be proposed again.</td>
+</tr>
+<tr>
+<td><code>signature_algorithm_not_admitted</code></td>
+<td>No engine version has admitted that algorithm.</td>
+</tr>
+<tr>
+<td><code>act_changed_after_its_merge</code></td>
+<td>Somebody changed the file of the act after its merge. <a href="#somebody-changed-the-dossier-by-hand">Put it back</a>, and find out who did it. froga gives this reason without keys too.</td>
+</tr>
+<tr>
+<td><code>act_commits_not_found</code></td>
+<td>The default branch does not have the commits of the branch of the act. It was merged with squash or rebase, or somebody moved the folder of the system. Once there is a key, that folder has to stay where it is. If it moved, move it back.</td>
+</tr>
+</tbody>
+</table>
+<p>For the other reasons, if the act is merged, <a href="../record/how-to.html">undo it</a> and propose it again. If it is not, close its pull request and propose it again. A person whose key is not in the dossier has to <a href="../propose/how-to.html#link-your-key">link it</a> before signing.</p>
+<h2 id="froga-cannot-read-the-history">froga cannot read the history</h2>
+<ul>
+<li><strong><code>history_incomplete</code>.</strong> The copy does not have all the commits. Run <code>git fetch --unshallow</code>. In a GitHub workflow that runs <code>froga status</code>, give <code>fetch-depth: 0</code> to <code>actions/checkout</code>. <code>froga record</code> does not need it.</li>
+<li><strong><code>history_altered</code>.</strong> What an object of the history holds does not match its name. The copy is damaged, or somebody changed it. Make another clone, and find out what happened to this one.</li>
+<li><strong><code>history_not_read</code>.</strong> <code>git</code> is not installed, the folder is not a repository of git, or the repository has no commit or is damaged. In a container, git can also refuse a folder that belongs to another user.</li>
+</ul>
 <h2 id="if-a-signature-is-not-valid">If a signature is not valid</h2>
 <p>If package verification fails, check that the signature covers the exact file and that your trusted list authorizes the signer. Never trust a key just because it came with an unverified package.</p>
 <hr/>
 <p><a href="tutorial.html">Get started</a> · <a href="reference.html">Command reference</a> · <a href="explanation.html">What froga is and how a release is approved</a> · <a href="../../es/status/how-to.html">Español</a></p>
-<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1457</p></article></div></div></main>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1455 · C-1457 · C-579 · C-15 · C-154 · C-343 · C-709 · C-711 · C-1311 · C-527 · C-530 · C-665 · C-678 · C-2 · C-11 · C-16 · C-56 · C-510 · C-511 · C-619 · C-621 · C-622 · C-1454 · C-358 · C-357 · C-360 · C-361 · C-1041 · C-1278 · C-354 · C-1276 · C-1370 · C-1450 · C-1451 · C-1475 · C-1476 · C-676</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

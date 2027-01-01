@@ -7,9 +7,9 @@
 <nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/record/reference.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>froga record reference</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/record/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/record/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/record/reference.html">Reference</a><a href="../../../../l0/docs/en/record/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><!-- api -->
-<p><code>froga record NUMBER [--system FOLDER]</code> reads a merged pull request on GitHub and writes down who merged its act. Run it in the updated default branch of the repository. It never asks questions and does not write in the local folder.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>froga record reference</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/record/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/record/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/record/reference.html">Reference</a><a href="../../../../l0/docs/en/record/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><!-- api -->
+<p><code>froga record NUMBER [--system FOLDER]</code> reads a pull request that is already merged on GitHub and writes down who opened it, who merged it, when, and what GitHub required. Run it in the updated default branch of the repository. It never asks questions and does not write in the local folder.</p>
 <table>
 <thead>
 <tr>
@@ -52,10 +52,10 @@
 </tbody>
 </table>
 <p><code>branch</code> appears whenever the branch of the merge record exists or can exist.</p>
-<p>The JSON format is <code>1.1</code>. The experimental protocol is <code>1</code>.
+<p>The JSON format is <code>1.2</code>. The experimental protocol is <code>2</code>.
 This command does not return codes 3 or 5.</p>
 <!-- api -->
-<p><a href="../../../schemas/record-1.1.json">JSON response schema</a></p>
+<p><a href="../../../schemas/record-1.2.json">JSON response schema</a></p>
 <h2 id="the-file-it-writes">The file it writes</h2>
 <p>One file for each merge, <code>.froga/merges/NUMBER.json</code>. It enters through the branch <code>froga/att/NUMBER</code> and its own pull request.</p>
 <table>
@@ -68,7 +68,19 @@ This command does not return codes 3 or 5.</p>
 <tbody>
 <tr>
 <td><code>forge_account</code></td>
-<td>The account that merged: forge, server, permanent number and name at that moment</td>
+<td>The account that merged: forge, server, permanent number, name at that moment, and <code>agent</code>: whether GitHub says that a program uses it</td>
+</tr>
+<tr>
+<td><code>opened_by</code></td>
+<td>The same about the account that opened the pull request. It is absent if GitHub no longer knows it.</td>
+</tr>
+<tr>
+<td><code>merged_at</code></td>
+<td>When GitHub says that it was merged</td>
+</tr>
+<tr>
+<td><code>protections</code></td>
+<td>What GitHub said that the default branch required when froga wrote the record: <code>review_by_another_account</code>, <code>second_factor</code>, both or none</td>
 </tr>
 <tr>
 <td><code>merged_head</code></td>
@@ -85,17 +97,21 @@ This command does not return codes 3 or 5.</p>
 </tbody>
 </table>
 <p>froga compares accounts by their number, because a name can change hands.</p>
+<p><code>review_by_another_account</code> means that the branch needs at least one approving review. <code>second_factor</code> means that the GitHub organisation requires two-factor authentication from its members. A protection that froga could not read is absent, so an empty list does not prove that there was none. The token of the workflow can read the rules of a ruleset. It cannot read an older branch protection, nor whether the organisation requires a second factor. To have the review in the record, use a ruleset. An administrator can be allowed to skip a protection, and the record does not say so.</p>
 <h2 id="what-froga-checks-before-writing">What froga checks before writing</h2>
 <ul>
 <li>The pull request is merged into the default branch.</li>
 <li>Its branch belongs to this repository and has the name of an act.</li>
 <li>The pull request itself added the file of that act.</li>
-<li>It changed nothing else that the dossier already had, and brought no merge record.</li>
-<li>If a merge record with that number exists, it says the same as GitHub.</li>
+<li>The commits of the pull request are in the default branch, as they were. This does not apply to an act of 0.5.0a3.</li>
+<li>If the act assigns letters, each account that it brings has on GitHub the number that the act says. The approver read the name, and froga goes by the number.</li>
+<li>It changed or added nothing else in the dossier, or in the one of another system. There are two exceptions: the first act brings the other files of its own dossier, and a version change changes <code>.froga/engine.json</code>.</li>
+<li>If a merge record with that number exists, it says the same as GitHub. froga does not compare the protections, because they can change, or data that an earlier version did not write.</li>
 </ul>
 <p><code>packages</code> gives the packages that are active before the new record. If the act activates a package, <code>froga status</code> shows it when the record is merged.</p>
 <h2 id="who-has-to-merge">Who has to merge</h2>
-<p>The organisation owner merges the first act. The person with the <code>A</code> of its type merges each of the others.</p>
+<p>The organisation owner merges the first act. The person with the <code>A</code> of its type merges each of the others, with the letters that were in force when it was merged. A program cannot approve. If GitHub says that a program uses the account that merged, <code>froga record</code> writes that down, and <code>froga status</code> does not admit it.</p>
+<p>The time of the merge decides which letters were in force. If two merges have the same second, the order of the identities decides.</p>
 <h2 id="environment">Environment</h2>
 <p>GitHub Actions sets the first two variables.</p>
 <table>
@@ -126,6 +142,6 @@ This command does not return codes 3 or 5.</p>
 </table>
 <hr/>
 <p><a href="tutorial.html">Record who merges</a> · <a href="how-to.html">Complete or correct a merge record</a> · <a href="explanation.html">What a merge proves</a> · <a href="../../es/record/reference.html">Español</a></p>
-<p>C-6 · C-278 · C-1422</p></article></div></div></main>
+<p>C-6 · C-278 · C-1422 · C-15 · C-17 · C-1431 · C-1460 · C-1461 · C-1430 · C-1432 · C-1433 · C-518 · C-527 · C-530 · C-665 · C-678 · C-579</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

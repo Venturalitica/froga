@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>What your signature proves, and what it does not · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/approve/explanation.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>What your signature proves, and what it does not</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/approve/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/approve/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/approve/reference.html">Reference</a><a aria-current="page" href="../../../../l0/docs/en/approve/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><p>On GitHub, a merge says which account approved. The signature adds something that does not depend on GitHub: somebody with your key signed that act, with those words.</p>
+<h2 id="why-you-sign-and-also-merge">Why you sign and also merge</h2>
+<p>The two answer different questions. The signature ties your key to what you read. The merge puts the act in the default branch, and GitHub says which account did it. froga shows them apart, and neither stands for the other. An approval counts as signed only if the person who merged is also the one who signed.</p>
+<h2 id="why-your-signature-has-to-be-the-last-commit">Why your signature has to be the last commit</h2>
+<p>A signature covers everything that came before it, and nothing that comes after. If somebody adds a commit later, you have not seen it. So froga looks only at the last commit of the branch. It has to be empty, so that nobody can approve and change the act in one step.</p>
+<h2 id="why-you-give-the-revision">Why you give the revision</h2>
+<p>You read the proposal on one screen and sign it in another place. Between the two, somebody could change it. If you say which commit you read, froga signs that one or none.</p>
+<h2 id="why-it-has-to-be-a-merge-commit">Why it has to be a merge commit</h2>
+<p>GitHub can also join a branch with a squash or a rebase. Both write new commits, without your signature. The act would arrive, and the proof would stay behind. So froga does not propose, sign or record in that way.</p>
+<h2 id="why-github-says-unverified">Why GitHub says Unverified</h2>
+<p>GitHub shows the commits that froga signs as <strong>Unverified</strong>. It looks for an account with the email address of the commit, and does not find one. froga does not write your address there, because it would stay in the history for good.</p>
+<p>The label does not say that the signature is wrong, and froga does not use it. <code>froga status</code> compares your signature with the key that the dossier links to you. <code>froga verify</code> lets another person repeat that check.</p>
+<h2 id="a-key-in-a-file-and-a-security-key">A key in a file, and a security key</h2>
+<p>A key in a file proves that somebody could use it. A program that runs with your session could do so too, above all if the key has no passphrase or your agent has it open. A security key does not sign until somebody touches it. That is why froga says <code>possession</code> for the first and <code>presence</code> for the second. A touch does not say whose finger it was.</p>
+<h2 id="why-it-still-says-that-the-approval-is-not-attested">Why it still says that the approval is not attested</h2>
+<p><code>attested</code> is about something else: a separate service that checks who you are at the moment of the approval. This version does not have it. A signature with your key does not replace it, so <code>attested</code> stays false.</p>
+<h2 id="what-this-version-does-not-do">What this version does not do</h2>
+<ul>
+<li>It does not require a signature. An approval without one says <code>unsigned</code>, and it still counts.</li>
+<li>It does not prove when you signed. The date of the commit comes from your computer.</li>
+<li>It only knows that two accounts belong to one person if the dossier links both. One person with two accounts and two keys could propose and approve.</li>
+<li>It does not know whether you read the act, or how carefully.</li>
+<li>It does not check that a security key is a real device. It believes the type of the key and what the signature says. Somebody could make a false one for themselves.</li>
+<li>It does not know that a file key is protected, or that a key was stolen. It cannot remove a key from the dossier.</li>
+<li>It does not say what kind of electronic signature this is in law.</li>
+<li>It works with GitHub only.</li>
+</ul>
+<hr/>
+<p><a href="tutorial.html">Classify the product and sign the class</a> · <a href="how-to.html">Correct or repeat an approval</a> · <a href="reference.html">froga approve reference</a> · <a href="../../es/approve/explanation.html">Español</a></p>
+<p>C-4 · C-279 · C-519 · C-563 · C-1427 · C-1429 · C-1461 · C-1462 · C-1463 · C-1464 · C-1465 · C-1466 · C-343 · C-358 · C-1278</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

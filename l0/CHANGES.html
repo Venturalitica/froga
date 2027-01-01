@@ -1,32 +1,37 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Changes and limits · 0.5.0a3 · froga</title><link href="../sistema.css" rel="stylesheet"/><link href="../froga.css" rel="stylesheet"/></head>
+<title>Changes and limits · 0.5.0a4 · froga</title><link href="../sistema.css" rel="stylesheet"/><link href="../froga.css" rel="stylesheet"/></head>
 <body class="template-page"><a class="skip" href="#main">Skip to content</a>
 <header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../en.html"><img alt="Venturalítica · froga" src="../venturalitica.svg"/></a>
 <nav aria-label="Main" class="toplinks"><a href="../en.html">froga</a><a href="../l0/en.html">Documentation</a><a href="../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="CAMBIOS.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../en.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Changes and limits · 0.5.0a3</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../l0/docs/en/status/how-to.html">How-to guide</a><a href="../l0/docs/en/status/reference.html">Reference</a><a href="../l0/docs/en/status/explanation.html">Explanation</a><a href="../l0/docs/en/status/tutorial.html">froga status</a><a href="../l0/docs/en/init/tutorial.html">froga init</a><a href="../l0/docs/en/record/tutorial.html">froga record</a><a href="../l0/docs/en/propose/tutorial.html">froga propose</a></nav><article class="prose"><h2 id="what-changed">What changed</h2>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../en.html"><img alt="froga" src="../logo.svg"/></a> / <a href="../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Changes and limits · 0.5.0a4</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../l0/docs/en/status/tutorial.html">Tutorial</a><a href="../l0/docs/en/status/how-to.html">How-to guide</a><a href="../l0/docs/en/status/reference.html">Reference</a><a href="../l0/docs/en/status/explanation.html">Explanation</a><a href="../l0/docs/en/status/tutorial.html">froga status</a><a href="../l0/docs/en/init/tutorial.html">froga init</a><a href="../l0/docs/en/record/tutorial.html">froga record</a><a href="../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../l0/docs/en/approve/tutorial.html">froga approve</a><a href="../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><h2 id="what-changed">What changed</h2>
 <ul>
-<li><strong><code>froga init</code></strong> proposes the first act of a system: who prepares, approves, is consulted and is informed about each decision.</li>
-<li><strong><code>froga record</code></strong> runs in continuous integration and writes in the repository who merged each act.</li>
-<li><strong><code>froga propose</code></strong> proposes the product description or the activation of a package. If something is missing, it names it and writes nothing on GitHub.</li>
-<li><strong><code>froga status</code></strong> reads the dossier: the acts, their approvals, the active packages and the approved description. <code>--catalog</code> shows what the active packages ask for.</li>
-<li><strong>The froga guidance package</strong>, <code>froga/guidance</code>, asks for the intended purpose and the reasonably foreseeable misuses. It is not active until somebody activates it.</li>
+<li><strong>Classify a product.</strong> The AI Act package, <code>froga/ai-act</code>, has six classes. <code>froga propose</code> proposes one, and <code>froga status</code> shows the approved class. The package is not active until somebody activates it.</li>
+<li><strong><code>froga approve</code></strong> signs an approval with your key, after it checks the act. It does not merge anything.</li>
+<li><strong><code>froga verify</code></strong> checks, without a GitHub account, who signed an approval. It needs the fingerprint of the key, which has to arrive through another channel.</li>
+<li><strong><code>froga propose</code></strong> also links the key of a person, changes the RACI letters, changes the engine version, deactivates a package and dismisses a pending activation.</li>
+<li><strong>Two people.</strong> If the organisation keeps the two duties apart, a person cannot approve what that same person proposed.</li>
+<li><strong>One step needs the one before.</strong> If something is missing before, froga names it and does not let you propose or sign.</li>
+<li><strong><code>froga record</code></strong> also writes who opened the pull request, when it was merged and which protections the branch had.</li>
 </ul>
-<p>JSON answers move to format 1.1 and protocol 1. A program that reads the answers of 0.5.0a2 has to be adapted.</p>
+<p>The JSON answers move to format 1.2 and protocol 2. A program that reads the ones of 0.5.0a3 has to change. A dossier of 0.5.0a3 still works. Before you use it, follow “Change the engine version”, on the page of <code>froga propose</code>.</p>
 <h2 id="known-issues-and-limits">Known issues and limits</h2>
 <ul>
-<li>It works with GitHub only. The tests use a simulated forge on the same machine.</li>
-<li>The approval is the merge on GitHub, and always appears as not attested. Personal signatures are not verified.</li>
-<li>Different people are not required to propose and approve.</li>
-<li>Once the first act is approved, this version cannot change the RACI letters.</li>
-<li>A requirement rule that only applies under a condition is not checked.</li>
-<li>The alpha does not cover risks, requirements or tests, and does not establish conformity.</li>
-<li>If writing to standard output fails, the JSON can be missing. Discard partial output.</li>
+<li>It works only with GitHub. The tests use a simulated forge on the same machine, and the ones about security keys use signatures made by a program.</li>
+<li>froga does not require a signature. An approval without one counts, and froga says so.</li>
+<li>No approval is shown as attested. One person with two accounts that the dossier does not link could propose and approve.</li>
+<li>froga checks that the class exists. It does not check that it is the right one, and it does not require the other fields of the classification.</li>
+<li>The AI Act package has no class for a product in Section B of Annex I that is also high risk for another reason. Ask an expert.</li>
+<li>A package from regulated product legislation cannot be fully removed without an attested approval, and this version does not give any.</li>
+<li>You cannot remove a key from the dossier, or change the version of an active package.</li>
+<li><code>froga verify</code> does not check the whole dossier, or when the person signed.</li>
+<li>The alpha does not cover risks, requirements or tests, and it does not establish conformity.</li>
+<li>If writing to standard output fails, the JSON can be missing. Discard any partial output. With <code>froga approve</code>, the signature can already be in the branch.</li>
 </ul>
-<p>The results in <code>results.json</code> were measured on Linux x86-64 before the release was published.</p></article></div></div></main>
+<p>The results in <code>results.json</code> were measured on Linux x86-64 before the release.</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../LICENSE.txt">EUPL-1.2</a><a href="../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

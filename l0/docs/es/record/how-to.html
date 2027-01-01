@@ -7,8 +7,8 @@
 <nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/record/how-to.html" lang="en">EN</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Completa o corrige el registro de una fusión</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/record/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/record/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/record/reference.html">Referencia</a><a href="../../../../l0/docs/es/record/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><p><code>froga record</code> contesta con una línea de JSON, que está en el registro del flujo. Mira primero <code>state</code> y después el motivo.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Completa o corrige el registro de una fusión</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/record/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/record/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/record/reference.html">Referencia</a><a href="../../../../l0/docs/es/record/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/es/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/es/verify/tutorial.html">froga verify</a></nav><article class="prose"><p><code>froga record</code> contesta con una línea de JSON, que está en el registro del flujo. Mira primero <code>state</code> y después el motivo.</p>
 <h2 id="el-flujo-no-se-ejecutó">El flujo no se ejecutó</h2>
 <p>Puedes registrar una fusión más tarde, desde una copia actualizada de la rama principal. Usa un token como el del <a href="../init/tutorial.html">primer acto</a> y el número de la petición:</p>
 <pre><code class="language-sh">export GITHUB_REPOSITORY=acme/kiosk
@@ -37,11 +37,19 @@ froga record 7
 </tr>
 <tr>
 <td><code>act_changes_the_record</code></td>
-<td>La petición también cambia ficheros que el expediente ya tenía, o trae su propio registro de fusión. No la registres. Reviértela y vuelve a proponer el acto.</td>
+<td>La petición también cambia o añade otros ficheros del expediente, o del expediente de otro sistema. No la registres. Reviértela y vuelve a proponer el acto.</td>
+</tr>
+<tr>
+<td><code>act_commits_not_merged</code></td>
+<td>El acto se fusionó con <em>squash</em> o con <em>rebase</em>, y sus commits no están en la rama principal. No lo registres. Reviértelo, vuelve a proponer el acto y fusiónalo con un commit de fusión. <a href="../approve/how-to.html#permite-los-commits-de-fusión">Permite sólo esos</a>.</td>
 </tr>
 <tr>
 <td><code>merge_record_differs</code></td>
 <td>La rama principal ya tiene un registro de fusión con ese número, y tu copia no lo tiene o no dice lo mismo que GitHub. Actualiza tu copia y repite. Si sigue sin coincidir, alguien escribió ese fichero a mano: averigua quién.</td>
+</tr>
+<tr>
+<td><code>account_does_not_match</code></td>
+<td>El acto, de letras o de una clave, liga el nombre de una cuenta a un número que en GitHub no es el suyo, o la cuenta ya no existe. Si nadie ha cambiado el nombre de su cuenta, alguien cambió el acto a mano: averigua quién. Deshaz el acto y vuelve a proponerlo. Si estabas volviendo a escribir un registro antiguo y la cuenta sólo ha cambiado de nombre, recupera el fichero que borraste.</td>
 </tr>
 <tr>
 <td><code>record_branch_exists</code></td>
@@ -79,19 +87,61 @@ froga record 7
 </tr>
 <tr>
 <td><code>merged_act_missing</code></td>
-<td>Un registro de fusión nombra un acto que ya no está. Si deshiciste el acto, revierte también su registro de fusión.</td>
+<td>Un registro de fusión nombra un acto que ya no está. Si deshiciste el acto, revierte también su registro de fusión. Si nadie quería deshacerlo, <a href="../status/how-to.html#alguien-cambió-el-expediente-a-mano">restaura el acto</a>.</td>
 </tr>
 <tr>
 <td><code>merge_record_not_valid</code></td>
 <td>Un fichero de <code>.froga/merges</code> está incompleto. Recupéralo del historial del repositorio.</td>
 </tr>
 <tr>
-<td><code>raci_change_not_supported</code></td>
-<td>Esta versión sólo admite la asignación inicial de letras. Deshaz la posterior.</td>
+<td><code>merged_by_agent_account</code></td>
+<td>GitHub dice que la cuenta que fusionó la usa un programa. Deshaz el acto y vuelve a proponerlo. Lo tiene que fusionar la persona con la <code>A</code>, o quien tiene la propiedad de la organización si es el primero.</td>
+</tr>
+<tr>
+<td><code>merged_by_its_proposer</code></td>
+<td>La organización separa las dos funciones, y una misma persona abrió y fusionó la petición. Deshaz el acto. Lo tiene que proponer otra persona que tenga la <code>R</code>.</td>
+</tr>
+<tr>
+<td><code>proposer_not_recorded</code></td>
+<td>La organización separa las dos funciones, y el registro de fusión no dice quién abrió la petición. <a href="#vuelve-a-escribir-un-registro-antiguo">Vuelve a escribir el registro</a>.</td>
+</tr>
+<tr>
+<td><code>proposer_not_a_known_person</code></td>
+<td>La organización separa las dos funciones, y la petición la abrió un programa o una cuenta que el expediente no liga a nadie. Deshaz el acto. Lo tiene que proponer una persona con la <code>R</code>.</td>
+</tr>
+<tr>
+<td><code>merge_time_not_recorded</code></td>
+<td>froga necesita el orden de algunos actos, y un registro de fusión no dice cuándo se fusionó su acto. Lo necesita si cambiaron las letras o la versión del motor, o si alguien dio de alta una clave. También tras dos descripciones del producto, dos clasificaciones de una legislación, una desactivación o un descarte. <a href="#vuelve-a-escribir-un-registro-antiguo">Vuelve a escribir el registro</a>.</td>
+</tr>
+<tr>
+<td><code>nobody_can_change_the_letters</code></td>
+<td>La organización separa las dos funciones, y sólo la persona con la <code>A</code> de <code>froga/base:raci_assignment</code> tiene su <code>R</code>. Si esas letras las asignó un acto posterior, deshazlo. Si son las primeras, ningún acto posterior puede corregirlas: deshaz todos los actos y repite <a href="../init/tutorial.html">froga init</a>, dando la <code>R</code> también a otra persona.</td>
+</tr>
+<tr>
+<td><code>act_without_type</code>, <code>first_act_is_not_a_raci_assignment</code></td>
+<td>Alguien escribió o borró a mano un fichero de <code>.froga/acts</code>. Recupéralo del historial.</td>
+</tr>
+<tr>
+<td><code>raci_not_valid</code>, <code>more_than_one_accountable</code>, <code>letter_without_forge_account</code></td>
+<td>A unas letras les falta algo, dan a dos personas la <code>A</code> de un tipo de acto o nombran a una persona sin cuenta. Si las asignó un acto posterior, deshazlo. Si son las primeras, alguien cambió <code>.froga</code> a mano: recupéralo del historial.</td>
+</tr>
+<tr>
+<td><code>accounts_not_valid</code></td>
+<td>Un cambio de letras toma una identidad o una cuenta que ya es de alguien, o no da a cada persona nueva una sola cuenta con su nombre. Deshazlo.</td>
 </tr>
 </tbody>
 </table>
-<p>Para deshacer un acto, revierte dos peticiones: la del acto y la de su registro de fusión. Después vuelve a proponer el acto y pide a la persona correcta que lo fusione. El historial conserva los dos intentos.</p>
+<p>Los motivos que empiezan por <code>engine_version</code> están en <a href="../propose/how-to.html#cambia-la-versión-del-motor">el cambio de versión</a>.</p>
+<p>Para deshacer un acto, revierte dos peticiones: la del acto y la de su registro de fusión. Si hay actos posteriores que lo necesitan, deshazlos antes, empezando por el último: un acto necesita las letras y las personas que había cuando se fusionó. Después vuelve a proponer el acto y pide a la persona correcta que lo fusione. El historial conserva los dos intentos.</p>
+<p>Hazlo sólo con un acto que froga no admite. froga detecta si desaparece una activación, una desactivación, una clasificación o un descarte ya aprobados, y <a href="../status/how-to.html#alguien-cambió-el-expediente-a-mano">deja de admitir el expediente</a>. Para cambiar uno de ésos, propón otro acto.</p>
+<h2 id="vuelve-a-escribir-un-registro-antiguo">Vuelve a escribir un registro antiguo</h2>
+<p>froga 0.5.0a3 no escribía quién abrió la petición ni cuándo se fusionó. Para los actos de esa versión es suficiente, salvo que un cambio de versión posterior no los nombre. Un acto posterior necesita la hora en los casos de <code>merge_time_not_recorded</code>. También necesita saber quién abrió la petición si la organización separa las dos funciones.</p>
+<ol>
+<li>Borra <code>.froga/merges/NÚMERO.json</code> con una petición de fusión y fusiónala.</li>
+<li>Borra en GitHub la rama <code>froga/att/NÚMERO</code>, si sigue ahí.</li>
+<li>Actualiza tu copia y repite <code>froga record NÚMERO</code>. froga pregunta a GitHub y escribe el registro completo.</li>
+</ol>
+<p>Si <code>froga status</code> sigue diciendo <code>proposer_not_recorded</code>, GitHub ya no sabe quién la abrió. Deshaz el acto y vuelve a proponerlo.</p>
 <h2 id="varios-productos-en-un-repositorio">Varios productos en un repositorio</h2>
 <p>Haz una copia del flujo para cada producto, con su propio nombre de fichero. Limita cada copia a los actos de su carpeta y da la misma carpeta a la orden:</p>
 <pre><code class="language-yaml">on:
@@ -102,9 +152,9 @@ froga record 7
 <pre><code class="language-yaml">      - run: uvx --from froga==VERSION froga record "$NUMBER" --system products/kiosk
 </code></pre>
 <h2 id="el-expediente-fija-otra-versión-del-motor">El expediente fija otra versión del motor</h2>
-<p>Con <code>engine_version_mismatch</code>, instala la versión de <code>engine_version</code>. El flujo y tu terminal tienen que usar la misma.</p>
+<p>Con <code>engine_version_mismatch</code>, usa la versión de <code>engine_version</code>. El flujo y tu terminal tienen que usar la misma. Para seguir con una versión más nueva, <a href="../propose/how-to.html#cambia-la-versión-del-motor">cambia la versión</a>.</p>
 <hr/>
 <p><a href="tutorial.html">Registrar quién fusiona</a> · <a href="reference.html">Referencia de froga record</a> · <a href="explanation.html">Qué demuestra una fusión</a> · <a href="../../en/record/how-to.html">English</a></p>
-<p>C-6 · C-278 · C-1422</p></article></div></div></main>
+<p>C-6 · C-278 · C-1422 · C-15 · C-17 · C-1431 · C-1460 · C-1461 · C-1430 · C-1432 · C-1433 · C-518 · C-527 · C-530 · C-665 · C-678 · C-579</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

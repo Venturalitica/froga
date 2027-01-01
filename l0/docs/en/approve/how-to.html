@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Correct or repeat an approval · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/approve/how-to.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Correct or repeat an approval</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/approve/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/en/approve/how-to.html">How-to guide</a><a href="../../../../l0/docs/en/approve/reference.html">Reference</a><a href="../../../../l0/docs/en/approve/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><p><code>froga approve</code> answers with one line of JSON. Look at <code>state</code> first, and then at the reason. If the answer has no <code>branch</code>, the branch of the act has not changed.</p>
+<h2 id="the-command-is-rejected">The command is rejected</h2>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>revision_not_proposed</code></td>
+<td>No open pull request of this system proposes that revision now. Somebody may have added a commit. Read the last commit again, and give its name.</td>
+</tr>
+<tr>
+<td><code>revision_proposed_more_than_once</code></td>
+<td>Two open pull requests propose that same revision, and froga cannot know which one you read. Close one of them.</td>
+</tr>
+<tr>
+<td><code>approver_not_accountable</code></td>
+<td>You do not have the <code>A</code> for this act type. Ask the person who has it.</td>
+</tr>
+<tr>
+<td><code>approver_without_identity</code></td>
+<td>The dossier does not link the account of the token to any person. Use your own token.</td>
+</tr>
+<tr>
+<td><code>key_not_linked</code></td>
+<td>The dossier does not have that key. <a href="../propose/how-to.html#link-your-key">Link it</a>, or give the one that you linked.</td>
+</tr>
+<tr>
+<td><code>signer_is_not_the_key_holder</code></td>
+<td>The key belongs to another person than the account of the token. Use the key and the token of the same person.</td>
+</tr>
+<tr>
+<td><code>key_not_authorized</code></td>
+<td>The act links a key, and your signature is not the one that it needs. <a href="../propose/how-to.html#link-your-key">See who has to sign</a>.</td>
+</tr>
+<tr>
+<td><code>proposer_is_the_approver</code></td>
+<td>The organisation keeps the two duties apart, and you opened this pull request. Another person with the <code>R</code> has to propose the act.</td>
+</tr>
+<tr>
+<td><code>proposer_not_a_known_person</code></td>
+<td>The organisation keeps the two duties apart, and the pull request was opened by a program or by an account that the dossier links to nobody. A person with the <code>R</code> has to propose the act.</td>
+</tr>
+<tr>
+<td><code>copy_out_of_date</code></td>
+<td>Your copy and the default branch do not say the same. Go to the default branch, run <code>git pull</code> and repeat.</td>
+</tr>
+<tr>
+<td><code>merge_commits_not_allowed</code></td>
+<td>The repository does not allow merge commits. <a href="#allow-merge-commits">Allow them</a>.</td>
+</tr>
+<tr>
+<td><code>not_an_act_of_this_system</code></td>
+<td>The pull request does not add the file of its act, or goes to another branch. Do not approve it.</td>
+</tr>
+<tr>
+<td><code>act_changes_the_record</code></td>
+<td>The pull request also changes or adds other files of the dossier, or of the dossier of another system. Do not approve it.</td>
+</tr>
+<tr>
+<td><code>act_not_after_the_others</code></td>
+<td>The name of the act comes before the last one of the dossier, or is the same. Somebody made it by hand. Propose it again with <code>froga propose</code>.</td>
+</tr>
+<tr>
+<td><code>acts_awaiting_approval</code></td>
+<td>An act in your copy has no merge record yet. Wait for the workflow to finish, run <code>git pull</code> and repeat.</td>
+</tr>
+<tr>
+<td><code>key_not_attributable</code>, <code>signature_not_valid</code>, <code>signature_algorithm_not_admitted</code>, <code>presence_not_proven</code>, <code>key_not_proven</code></td>
+<td>A commit that is already in the pull request has a signature that froga does not admit, or lacks one that it needs. The act has to be proposed again. <a href="../status/how-to.html#froga-does-not-admit-a-signature">See what each reason means</a>.</td>
+</tr>
+<tr>
+<td><code>engine_version_not_known</code>, <code>engine_version_not_later</code></td>
+<td>In a version change, install the version of froga that the pull request names, and repeat. In any other act, do not approve it.</td>
+</tr>
+<tr>
+<td><code>initial_raci_not_recorded</code></td>
+<td>The folder has no acts. Check that you are in the default branch, and <code>--system</code>. The first act cannot have a personal signature, because the dossier has no key yet.</td>
+</tr>
+<tr>
+<td><code>record_not_admitted</code></td>
+<td>Your copy of the dossier has a problem. Run <code>froga status</code> and correct what it says.</td>
+</tr>
+</tbody>
+</table>
+<p>With any other reason, froga would not admit the act after the merge. Do not approve it. The guide to <a href="../propose/how-to.html">correct a proposal</a> says what each reason means to the person who proposed it.</p>
+<h2 id="allow-merge-commits">Allow merge commits</h2>
+<p>A squash or a rebase makes new commits and leaves the signed ones out of the default branch. froga does not record an act that was merged in that way.</p>
+<p>On GitHub, open <strong>Settings</strong>, <strong>General</strong>. Under <strong>Pull requests</strong>, select <strong>Allow merge commits</strong>. To avoid mistakes, clear the other two. If a rule of the branch asks for a linear history, GitHub cannot make merge commits there. An administrator has to remove that rule.</p>
+<p>If a rule of the branch has <strong>Require signed commits</strong>, GitHub only accepts commits that it can verify itself. The ones that froga makes <a href="explanation.html#why-github-says-unverified">appear as Unverified</a>, so GitHub can block the merge. An administrator has to remove that rule.</p>
+<h2 id="use-a-security-key">Use a security key</h2>
+<p>A security key asks you to touch it each time, so its signature proves more. <code>proves</code> says <code>presence</code>. With a key in a file, it says <code>possession</code>.</p>
+<ol>
+<li>Make the key with <code>ssh-keygen -t ed25519-sk</code>. If your device does not support it, use <code>ecdsa-sk</code>.</li>
+<li><a href="../propose/how-to.html#link-your-key">Link it</a> like any other key.</li>
+<li>Give its file in <code>--key</code>, and touch the device when it blinks.</li>
+</ol>
+<p>Do not make the key with the option <code>no-touch-required</code>. froga does not sign without a touch, and answers <code>key_not_usable</code>. If you sign with git, <code>froga status</code> answers <code>presence_not_proven</code>, and the act has to be proposed again.</p>
+<h2 id="the-approval-does-not-appear-as-signed">The approval does not appear as signed</h2>
+<p>If <code>personal_signature</code> says <code>unsigned</code> after the merge, one of these things happened:</p>
+<ul>
+<li><strong>A commit after the signature.</strong> It does not cover what came later.</li>
+<li><strong>Another person merged.</strong> The signature has to be of the person who merged.</li>
+<li><strong>The signed commit changes files.</strong> Only an empty commit is an approval.</li>
+<li><strong>The commit has another message.</strong> With git, it has to be exactly the one in <a href="reference.html#what-froga-writes">the reference</a>.</li>
+<li><strong>The first act, or one from before your key.</strong> The dossier did not have your key yet.</li>
+</ul>
+<p>The approval is still valid, because this version does not ask for a signature. If you need it signed, <a href="../record/how-to.html">undo the act</a> and propose it again.</p>
+<h2 id="the-key-or-github-does-not-answer-as-expected">The key or GitHub does not answer as expected</h2>
+<ul>
+<li><strong><code>key_file_not_read</code>.</strong> There is no file with that name and <code>.pub</code>. <code>--key</code> takes the name without <code>.pub</code>.</li>
+<li><strong><code>key_not_valid</code> or <code>key_algorithm_not_admitted</code>.</strong> That file does not hold a public key that froga takes. <code>signature_algorithms</code>, in <code>froga status --catalog</code>, lists the types.</li>
+<li><strong><code>key_not_usable</code>.</strong> OpenSSH did not sign, or nobody touched the security key. If OpenSSH failed, its own message says why.</li>
+<li><strong><code>commit_not_as_signed</code>.</strong> GitHub kept a commit that is not the one that you signed. froga did not put it in the branch. Repeat, and if it happens again, tell the froga project.</li>
+<li><strong><code>forge_refused</code> with 422.</strong> Somebody added a commit while you were signing. Read the last commit again.</li>
+<li><strong><code>forge_refused</code> with 403 or 404.</strong> The account of the token cannot write in the repository.</li>
+<li><strong><code>forge_unreachable</code> or <code>forge_answer_not_valid</code>.</strong> Look at the branch of the act before you repeat: your signature can be there.</li>
+</ul>
+<p>The other reasons are the same as in <a href="../propose/how-to.html">froga propose</a>.</p>
+<hr/>
+<p><a href="tutorial.html">Classify the product and sign the class</a> · <a href="reference.html">froga approve reference</a> · <a href="explanation.html">What your signature proves</a> · <a href="../../es/approve/how-to.html">Español</a></p>
+<p>C-4 · C-279 · C-519 · C-563 · C-1427 · C-1429 · C-1461 · C-1462 · C-1463 · C-1464 · C-1465 · C-1466 · C-343 · C-358 · C-1278</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

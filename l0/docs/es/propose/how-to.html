@@ -7,8 +7,8 @@
 <nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/propose/how-to.html" lang="en">EN</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Corrige o repite una propuesta</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/propose/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/propose/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/propose/reference.html">Referencia</a><a href="../../../../l0/docs/es/propose/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a></nav><article class="prose"><p><code>froga propose</code> contesta con una línea de JSON. Mira primero <code>state</code> y después el motivo.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Corrige o repite una propuesta</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/propose/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/propose/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/propose/reference.html">Referencia</a><a href="../../../../l0/docs/es/propose/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/es/verify/tutorial.html">froga verify</a></nav><article class="prose"><p><code>froga propose</code> contesta con una línea de JSON. Mira primero <code>state</code> y después el motivo.</p>
 <h2 id="el-contenido-del-acto-no-es-válido">El contenido del acto no es válido</h2>
 <p>Con <code>act_content_not_valid</code>, <code>defects</code> lleva una entrada por cada campo. Corrígelos todos y repite. No se ha escrito nada.</p>
 <table>
@@ -25,11 +25,15 @@
 </tr>
 <tr>
 <td><code>field_not_valid</code></td>
-<td>El valor no tiene la forma del campo. <code>froga status --catalog</code> la da en <code>shape</code>.</td>
+<td>El valor no tiene la forma del campo. <code>froga status --catalog</code> la da en <code>shape</code>. <code>regulatory_class</code> es un texto. En <code>raci</code>, hay una letra distinta de <code>R</code>, <code>A</code>, <code>C</code> o <code>I</code>, una letra sin su lista de nombres, o un acto con un acento grave, una barra vertical, un salto de línea o un signo invisible en el nombre.</td>
 </tr>
 <tr>
 <td><code>field_not_known</code></td>
-<td>Ningún paquete activo declara ese campo para este tipo de acto. Comprueba el nombre o activa antes su paquete. froga escribe él mismo <code>form_version</code> y <code>engine_version</code>.</td>
+<td>Ningún paquete activo declara ese campo para este tipo de acto. Comprueba el nombre o activa antes su paquete. froga escribe él mismo <code>form_version</code>, <code>engine_version</code>, <code>accounts</code> y <code>approvals_without_time</code>. En un acto que da de alta una clave, lo escribe todo menos <code>type</code>.</td>
+</tr>
+<tr>
+<td><code>regulatory_class_not_declared</code></td>
+<td>El paquete de clasificación de ese acto no declara esa clase. <code>classifications</code>, en <code>froga status --catalog</code>, da sus clases. Copia el <code>id</code> exactamente.</td>
 </tr>
 </tbody>
 </table>
@@ -54,11 +58,15 @@
 </tr>
 <tr>
 <td><code>acts_awaiting_approval</code></td>
-<td>Un acto de tu copia no tiene registro de fusión. Si estás en la rama de una propuesta, vuelve a la rama principal. Si no, espera a que termine el flujo, ejecuta <code>git pull</code> y repite. Si sigue faltando el registro de fusión, <a href="../record/how-to.html">complétalo</a>.</td>
+<td>Los actos de <code>awaiting</code> no tienen registro de fusión en tu copia. Si estás en la rama de una propuesta, vuelve a la rama principal. Si no, espera a que termine el flujo, ejecuta <code>git pull</code> y repite. Si sigue faltando el registro de fusión, <a href="../record/how-to.html">complétalo</a>.</td>
 </tr>
 <tr>
 <td><code>copy_out_of_date</code></td>
 <td>Tu copia y la rama principal no dicen lo mismo: un acto, un registro de fusión, las letras, las cuentas o la versión del motor. Ve a la rama principal, ejecuta <code>git pull</code> y repite. Si sigue igual, comprueba que estás en la raíz del repositorio, que <code>--system</code> da la carpeta del sistema y que <code>GITHUB_REPOSITORY</code> no nombra otro repositorio.</td>
+</tr>
+<tr>
+<td><code>merge_commits_not_allowed</code></td>
+<td>El repositorio no permite los commits de fusión, y froga los necesita para conservar las firmas. <a href="../approve/how-to.html#permite-los-commits-de-fusión">Permítelos</a>.</td>
 </tr>
 <tr>
 <td><code>act_already_proposed</code></td>
@@ -70,22 +78,222 @@
 </tr>
 <tr>
 <td><code>proposer_not_responsible</code></td>
-<td>Esa persona no tiene la <code>R</code> de este tipo de acto. Pide que lo proponga una persona que la tenga. Si no la tiene nadie, haz lo que dice la fila siguiente.</td>
+<td>Esa persona no tiene la <code>R</code> de este tipo de acto. Pide que lo proponga una persona que la tenga. Si no la tiene nadie, <a href="#cambia-las-letras">cambia las letras</a>.</td>
+</tr>
+<tr>
+<td><code>engine_version_not_later</code></td>
+<td><a href="#cambia-la-versión-del-motor">Mira cómo se cambia la versión</a>.</td>
 </tr>
 <tr>
 <td><code>act_without_accountable</code></td>
-<td>Nadie tiene la <code>A</code> de este tipo de acto, así que nadie podría aprobarlo. Esta versión no puede añadir letras. Cierra las peticiones abiertas de otros actos, <a href="../record/how-to.html">deshaz todos los actos</a> y repite <code>froga init</code> con las letras de ese tipo.</td>
+<td>Nadie tiene la <code>A</code> de este tipo de acto, así que nadie podría aprobarlo. <a href="#cambia-las-letras">Cambia antes las letras</a>.</td>
 </tr>
 <tr>
-<td><code>raci_change_not_supported</code></td>
-<td>Esta versión sólo admite la asignación inicial de letras.</td>
+<td><code>proposer_is_the_approver</code></td>
+<td>La organización separa las dos funciones, y la cuenta del token es de la persona con la <code>A</code>. Pide que lo proponga otra persona que tenga la <code>R</code>. Si no la tiene nadie más, <a href="#cambia-las-letras">cambia las letras</a>.</td>
 </tr>
 <tr>
-<td><code>act_type_not_active</code>, <code>package_not_carried</code>, <code>package_not_loaded</code>, <code>dependency_not_active</code></td>
+<td><code>nobody_can_change_the_letters</code></td>
+<td>La organización separa las dos funciones, y sólo la persona con la <code>A</code> de <code>froga/base:raci_assignment</code> tendría su <code>R</code>. Esa persona no podría proponer las letras siguientes. Da la <code>R</code> también a otra.</td>
+</tr>
+<tr>
+<td><code>account_not_found</code></td>
+<td>La cuenta de <code>account</code> no existe en GitHub, o es de una organización o de un programa. Corrige el nombre.</td>
+</tr>
+<tr>
+<td><code>raci_not_valid</code></td>
+<td>A las letras nuevas les falta la <code>R</code> o la <code>A</code> de <code>froga/base:raci_assignment</code>. Sin ellas, nadie podría volver a cambiar las letras.</td>
+</tr>
+<tr>
+<td><code>more_than_one_accountable</code></td>
+<td>Un tipo de acto tiene más de una <code>A</code>. Deja una.</td>
+</tr>
+<tr>
+<td><code>act_type_not_active</code>, <code>package_not_carried</code>, <code>package_not_loaded</code>, <code>package_not_active</code>, <code>package_still_needed</code>, <code>package_always_active</code>, <code>activation_not_pending</code></td>
 <td><a href="../status/how-to.html">Mira qué hacer</a> cuando froga no admite un paquete o un tipo.</td>
+</tr>
+<tr>
+<td><code>earlier_step_missing</code></td>
+<td>Esta activación o clasificación necesita antes otros actos aprobados. <code>needs</code> nombra cada uno, en el orden que hay que seguir. <a href="../status/how-to.html#completa-los-pasos-anteriores">Complétalos</a> y repite.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="cambia-las-letras">Cambia las letras</h2>
+<p>Unas letras nuevas son un acto como los demás. Las propone la persona con la <code>R</code> de <code>froga/base:raci_assignment</code> y las aprueba la persona con su <code>A</code>. Escribe nombres de cuenta de GitHub:</p>
+<pre><code class="language-json">{
+  "type": "froga/base:raci_assignment",
+  "raci": {
+    "froga/base:raci_assignment": { "R": ["luis-gh"], "A": ["ana-gh"] },
+    "froga/base:package_activation": { "R": ["luis-gh"], "A": ["ana-gh"] },
+    "froga/base:product_description": { "R": ["luis-gh"], "A": ["eva-gh"], "C": ["ana-gh"] }
+  }
+}
+</code></pre>
+<p>Escribe todas las letras, y no sólo las que cambian: esta lista sustituye a la anterior. Si dejas fuera un tipo de acto, nadie podrá proponerlo ni aprobarlo. La excepción es <a href="#cambia-la-versión-del-motor">el cambio de versión</a>. Puedes nombrar una cuenta que aún no esté en el expediente. En ese caso, froga da una identidad a esa persona.</p>
+<p>Las letras nuevas cuentan desde el momento de su fusión, cuando su registro de fusión ya está en la rama principal. Los actos fusionados antes conservan su aprobación.</p>
+<p>Esta versión no puede ligar una segunda cuenta a una persona que ya está en el expediente. Una cuenta que el expediente no conoce es una persona nueva.</p>
+<h2 id="cambia-la-versión-del-motor">Cambia la versión del motor</h2>
+<p>Un expediente fija la versión de froga que lo juzga, en <code>.froga/engine.json</code>. Todas las demás responden <code>engine_version_mismatch</code>. Para seguir con una nueva, propón el cambio como un acto. Lo que ya estaba aprobado sigue aprobado.</p>
+<ol>
+<li>Termina lo que esté abierto con la versión que usas ahora: cada acto necesita su registro de fusión. <code>froga status</code> tiene que decir <code>recorded</code>.</li>
+<li>Instala la versión nueva. Actualiza tu copia de la rama principal.</li>
+<li>Guarda esto como <code>act.json</code>, fuera del repositorio, y ejecuta <code>froga propose act.json</code>:</li>
+</ol>
+<p><code>json
+   { "type": "froga/base:version_change" }</code></p>
+<ol>
+<li>Escribe la versión nueva en el flujo que registra las fusiones y fusiona ese cambio en la rama principal. Hazlo antes del paso siguiente. Si al final no se fusiona el acto, vuelve a poner la versión antigua.</li>
+<li>Pide a la persona con la <code>A</code> que fusione el acto con un commit de fusión. Para firmarlo con <code>froga approve</code>, esa persona también necesita la versión nueva. Espera a su registro de fusión y ejecuta <code>git pull</code>.</li>
+</ol>
+<p>Quien lo propone necesita la <code>R</code> de <code>froga/base:version_change</code>, y quien lo aprueba, su <code>A</code>. Si las letras no dan alguna de las dos, froga mira la misma letra de <code>froga/base:raci_assignment</code>.</p>
+<p>Si la organización separa las dos funciones, son dos personas. Un expediente de la 0.5.0a3 puede tener una sola persona con las dos letras. En ese caso nadie puede proponer el cambio: deshaz todos los actos y repite <a href="../init/tutorial.html">froga init</a> con la versión nueva.</p>
+<p>Las notas de cada versión dicen desde cuáles se puede cambiar. Si el flujo se ejecutó con la versión antigua, actualízalo y <a href="../record/how-to.html">registra la fusión a mano</a>.</p>
+<p>Si el registro de fusión de una aprobación anterior no tiene hora, froga nombra su acto en <code>approvals_without_time</code>, dentro del cambio. Sólo esas aprobaciones valen sin hora.</p>
+<table>
+<thead>
+<tr>
+<th>Motivo</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>engine_version_not_later</code></td>
+<td>El expediente ya usa la versión de este ejecutable, o una posterior. Comprueba qué versión ejecutas. Si este motivo lo da <code>froga status</code>, <a href="../record/how-to.html">deshaz</a> el acto de <code>act</code>.</td>
+</tr>
+<tr>
+<td><code>engine_version_mismatch</code></td>
+<td>Comprueba que el <code>type</code> de tu fichero es <code>froga/base:version_change</code>. Si lo es, este ejecutable no puede partir de la versión de <code>engine_version</code>. Mira en las notas de la versión cuáles admite.</td>
+</tr>
+<tr>
+<td><code>engine_version_not_in_force</code></td>
+<td>El acto de <code>act</code> se escribió con una versión que no estaba vigente cuando se fusionó. <a href="../record/how-to.html">Deshazlo</a> y vuelve a proponerlo con la versión que fija el expediente.</td>
+</tr>
+<tr>
+<td><code>approval_not_recorded</code></td>
+<td>El cambio de <code>act</code> nombra en <code>approvals_without_time</code> un acto que nadie ha aprobado en esta copia. Ejecuta <code>git pull</code>. Si sigue diciéndolo, alguien cambió el acto a mano: no lo fusiones y vuelve a proponer el cambio.</td>
+</tr>
+<tr>
+<td><code>engine_version_not_known</code></td>
+<td>Este ejecutable no puede juzgar la versión del acto de <code>act</code>. Si esa versión existe, usa una versión de froga que la conozca. Si el acto no dice su versión, alguien lo escribió a mano: deshazlo.</td>
+</tr>
+<tr>
+<td><code>engine_version_changed_without_an_act</code></td>
+<td><code>.froga/engine.json</code> dice una versión que no da ningún acto, o no está. Recupera el fichero del historial.</td>
+</tr>
+<tr>
+<td><code>raci_change_not_supported</code></td>
+<td>Un cambio de letras se escribió con la 0.5.0a3, que no lo admitía. Deshazlo y vuelve a proponerlo después del cambio de versión.</td>
+</tr>
+</tbody>
+</table>
+<p>Si el cambio se rechaza con cualquier otro motivo que no trate de quién lo propone, el problema ya está en el expediente. Busca el motivo en <a href="../status/how-to.html">froga status</a>, <a href="../record/how-to.html">froga record</a> o <a href="../init/how-to.html">froga init</a>.</p>
+<h2 id="da-de-alta-tu-clave">Da de alta tu clave</h2>
+<p>Una clave que es tuya y que nadie más puede usar te permite firmar. Este acto dice en el expediente cuál es, y desde cuándo. Cada persona da de alta la suya.</p>
+<p>Va primero la persona con la propiedad de la organización. Hasta que el expediente tenga su clave, nadie puede firmar por otra persona, y una petición abierta impide la siguiente.</p>
+<ol>
+<li>Usa una clave SSH del tipo Ed25519, o ECDSA con P-256 o P-384. Para crear una clave, ejecuta <code>ssh-keygen -t ed25519</code>. Una <a href="../approve/how-to.html#usa-una-llave-de-seguridad">llave de seguridad</a> también sirve, y prueba más.</li>
+<li>Añade la clave pública a tu cuenta de GitHub, como <strong>clave de firma</strong> (<em>signing key</em>). Una clave de autenticación no cuenta.</li>
+<li>Guarda esto como <code>act.json</code>, fuera del repositorio:</li>
+</ol>
+<p><code>json
+   { "type": "froga/base:person_key" }</code></p>
+<ol>
+<li>Propón el acto con tu propio token. froga sólo lee la clave pública, en el fichero que acaba en <code>.pub</code>. OpenSSH usa la privada para firmar, y te pide su contraseña.</li>
+</ol>
+<p><code>sh
+   froga propose act.json --key ~/.ssh/id_ed25519</code></p>
+<ol>
+<li>Consigue la otra firma que pide la tabla de abajo. La primera clave de la persona con la propiedad de la organización no necesita ninguna. Hasta entonces, <code>froga status</code> responde <code>key_not_authorized</code> en esa rama. Si firma otra persona, antes te pide la huella fuera de GitHub y la compara con la de la petición de fusión. La tuya te la da <code>ssh-keygen -lf ~/.ssh/id_ed25519.pub</code>.</li>
+<li>Fusiona la petición con un commit de fusión. Las otras dos formas, <em>squash</em> y <em>rebase</em>, dejan las firmas fuera de la rama principal, y froga no registra un acto que se fusionó así. La persona con la propiedad de la organización tiene que fusionar ella misma el acto de su primera clave. Los demás los puede fusionar cualquier persona del expediente.</li>
+<li>Espera al registro de fusión y ejecuta <code>git pull</code>. <code>keys</code>, en <code>froga status</code>, enseña tu clave.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Clave</th>
+<th>Quién tiene que firmar, además de la propia clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La primera de la propiedad de la organización</td>
+<td>Nadie. Va antes que todas las demás.</td>
+</tr>
+<tr>
+<td>La primera de otra persona</td>
+<td>La propiedad de la organización, o quien aprobó las letras que trajeron a esa persona al expediente</td>
+</tr>
+<tr>
+<td>Otra de la misma persona</td>
+<td>Esa persona, con una clave que ya está en el expediente, o la propiedad de la organización</td>
+</tr>
+</tbody>
+</table>
+<p>Quien firma necesita una clave que ya estuviera en el expediente. Firma con <a href="../approve/tutorial.html">froga approve</a>, su propio token y el último commit de la petición:</p>
+<pre><code class="language-sh">froga approve REVISION --key ~/.ssh/id_ed25519
+</code></pre>
+<p>froga sólo cuenta una firma si su commit trata del acto. El commit cambia el fichero del acto y nada más, o está vacío y su mensaje dice que aprueba el acto. <code>froga approve</code> hace uno de estos. Otro trabajo firmado en esa rama no autoriza nada.</p>
+<p>En cuanto el expediente tiene una clave, froga comprueba las firmas SSH de la rama de cada acto. Si el acto se fusionó después de la primera clave, froga no admite una firma con una clave que el expediente no tenía en ese momento. Un acto que nadie firmó se sigue admitiendo.</p>
+<table>
+<thead>
+<tr>
+<th>Motivo</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key_file_not_read</code></td>
+<td>No hay ningún fichero con ese nombre y <code>.pub</code>. <code>--key</code> lleva el nombre sin <code>.pub</code>.</td>
+</tr>
+<tr>
+<td><code>key_not_valid</code></td>
+<td>Ese fichero no tiene una clave pública como la escribe OpenSSH. Si el motivo lo da <code>froga status</code>, alguien escribió el acto a mano: deshazlo.</td>
+</tr>
+<tr>
+<td><code>key_algorithm_not_admitted</code></td>
+<td>froga no admite una clave nueva de ese tipo. <code>signature_algorithms</code>, en <code>froga status --catalog</code>, enumera los que admite.</td>
+</tr>
+<tr>
+<td><code>key_not_in_the_account</code></td>
+<td>Tu cuenta de GitHub no tiene esa clave entre sus claves de firma. Añádela y repite.</td>
+</tr>
+<tr>
+<td><code>key_not_usable</code></td>
+<td>OpenSSH no ha firmado: su propio mensaje dice por qué. Comprueba la contraseña, y que la clave privada esté junto a la pública o en tu agente.</td>
+</tr>
+<tr>
+<td><code>commit_not_as_signed</code></td>
+<td>GitHub guardó un commit que no es el que firmaste. No se ha propuesto nada. Repite, y si vuelve a pasar, avisa al proyecto froga.</td>
+</tr>
+<tr>
+<td><code>key_not_used</code></td>
+<td><code>--key</code> sólo va con un acto del tipo <code>froga/base:person_key</code>.</td>
+</tr>
+<tr>
+<td><code>key_not_proven</code></td>
+<td>Ningún commit de la rama del acto lleva la firma de la clave que da de alta. Si el acto cambió después de esa firma, o ese commit cambió también otros ficheros, la firma no cuenta. Proponlo otra vez con <code>--key</code>.</td>
+</tr>
+<tr>
+<td><code>key_not_authorized</code></td>
+<td>Falta la firma de la tabla de arriba o su mensaje no aprueba el acto, o la propiedad no fusionó el acto de su primera clave. Si el acto no está fusionado, consigue la firma. Si lo está, deshazlo. Si esa persona firmó y después alguien unió dos copias de la rama, tiene que volver a firmar.</td>
+</tr>
+<tr>
+<td><code>key_already_linked</code></td>
+<td>Esa clave ya estaba en el expediente. Cierra la petición, o deshaz el acto.</td>
+</tr>
+<tr>
+<td><code>signer_is_not_the_key_holder</code></td>
+<td>Esa clave es de otra persona del expediente. Nadie puede tener la clave de otra persona: crea una nueva.</td>
+</tr>
+<tr>
+<td><code>key_act_not_valid</code></td>
+<td>La cuenta del acto no es de su persona, o la clave está escrita de otra forma. Alguien lo escribió a mano: deshazlo.</td>
+</tr>
+</tbody>
+</table>
+<p>Esta versión no puede quitar una clave del expediente.</p>
 <h2 id="faltan-datos">Faltan datos</h2>
 <p>Con <code>requires_person</code>, <code>missing</code> enumera lo que tienes que dar.</p>
 <ul>
@@ -93,6 +301,7 @@
 <li><code>type</code> indica que el fichero no dice el tipo del acto.</li>
 <li><code>froga.yaml</code> indica que falta el fichero, o que el nombre del sistema no se puede mostrar. Un nombre tiene como mucho 100 caracteres, y no lleva acento grave, barra vertical, salto de línea ni signos invisibles.</li>
 <li><code>repository</code> indica que el repositorio no está en el servidor de <code>GITHUB_SERVER_URL</code>, o que <code>GITHUB_REPOSITORY</code> no es válida.</li>
+<li><code>--key</code> indica que el acto da de alta una clave y no la has dado. <a href="#da-de-alta-tu-clave">Mira cómo</a>.</li>
 <li><code>GITHUB_TOKEN</code> es una variable del terminal.</li>
 </ul>
 <h2 id="el-repositorio-ha-cambiado-de-nombre">El repositorio ha cambiado de nombre</h2>
@@ -102,7 +311,97 @@ froga propose act.json
 </code></pre>
 <h2 id="prepara-una-norma">Prepara una norma</h2>
 <p>Esta versión aún no lleva ninguna norma. Cuando llegue una, funciona así.</p>
-<p>Una norma dice qué hecho la hace aplicable a un producto. <code>activations</code>, en <code>froga status --catalog</code>, da ese hecho en <code>needs</code>. Puedes declararlo en la descripción del producto antes de activar la norma. froga no acepta otros campos de un paquete que no está activo.</p>
+<p>Una norma dice qué hecho la hace aplicable a un producto. <code>activations</code>, en <code>froga status --catalog</code>, da ese hecho en <code>needs</code>. Decláralo en la descripción del producto y espera a que se apruebe. Hasta entonces, froga no te deja proponer la activación. En esa descripción, froga no acepta otros campos de un paquete que no está activo.</p>
+<p>Con la norma activa, algunas de sus exigencias pueden aplicarse sólo con una condición. froga las comprueba con los hechos de la descripción que propones. Para otro acto, usa la última descripción aprobada.</p>
+<h2 id="clasifica-el-producto">Clasifica el producto</h2>
+<p>Una clasificación dice qué clase regulatoria tiene tu producto según una legislación. froga no elige la clase: la propone una persona y la aprueba quien tiene la <code>A</code>.</p>
+<p>Para el Reglamento de IA, lee antes de empezar <a href="#elige-una-clase-del-reglamento-de-ia">cómo elegir una clase</a>. Comprueba el ámbito de aplicación y las prácticas prohibidas antes de activar el paquete. Una vez activo, esta versión de froga no puede quitarlo del todo: si lo desactivas, vuelve a <code>pending_activations</code>.</p>
+<ol>
+<li>Busca la legislación en <code>classifications</code>, en <code>froga status --catalog</code>. Da el tipo del acto en <code>type</code>, las clases con sus citas y, en <code>needs</code>, el hecho que hace aplicable la legislación.</li>
+<li>Declara ese hecho en la descripción del producto. Una descripción nueva sustituye a la anterior: conserva lo que decía. En el Reglamento de IA, el hecho es <code>"froga/base:contains_ai_system": true</code>. Espera a su aprobación y a su registro de fusión. Después propón la activación del paquete y vuelve a esperar. Su <code>version</code> está en <code>activations</code>, en <code>froga status --catalog</code>:</li>
+</ol>
+<p><code>json
+   {
+     "type": "froga/base:package_activation",
+     "package": "froga/ai-act",
+     "version": "0.1.0-dev"
+   }</code></p>
+<ol>
+<li>Comprueba que las letras dicen quién propone y quién aprueba ese <code>type</code>. Si no lo dicen, <a href="#cambia-las-letras">cámbialas</a>.</li>
+<li>Propón la clasificación, con el <code>id</code> de la clase:</li>
+</ol>
+<p><code>json
+   {
+     "type": "froga/ai-act:classification",
+     "regulatory_class": "froga/ai-act:high_risk_use",
+     "froga/ai-act:reasoning": "El sistema ordena candidaturas a un empleo, un uso del anexo III, punto 4."
+   }</code></p>
+<ol>
+<li>Cuando esté aprobada y tenga su registro de fusión, <code>froga status</code> la muestra en <code>classifications</code>. <code>pending_activations</code> da los paquetes a los que lleva la clase. Mira primero la <code>version</code> de cada uno:</li>
+<li><strong>Es <code>null</code>.</strong> Esta versión de froga no lleva ese paquete. No propongas su activación ni lo descartes. Sigue en la lista, y <code>state</code> sigue siendo <code>recorded</code>. Podrás activarlo cuando uses una versión de froga que lo lleve.</li>
+<li><strong>Tiene una versión.</strong> Mira qué necesita el paquete, en <code>needs</code>, dentro de <code>activations</code>, en <code>froga status --catalog</code>. Si la lista está vacía, propón la activación. Si tiene un hecho y es cierto en tu producto, decláralo en la descripción y propón la activación, un acto cada vez. Si no es cierto, no actives el paquete: <a href="#descarta-una-activación-pendiente">descártalo</a>.</li>
+</ol>
+<h3 id="elige-una-clase-del-reglamento-de-ia">Elige una clase del Reglamento de IA</h3>
+<p>Esta versión lleva un paquete de clasificación, el <a href="../status/reference.html#paquete-del-reglamento-de-ia">del Reglamento de IA</a>. El Reglamento mira dos cosas, y cada una tiene su lista al final de la ley:</p>
+<ul>
+<li><strong>El producto.</strong> El anexo I enumera las leyes europeas sobre ciertos productos. En la sección A están, por ejemplo, los juguetes, los ascensores y los aparatos de gas. En la sección B están, por ejemplo, los coches, los drones y las máquinas. Si una de esas leyes hace que un sistema de IA sea de alto riesgo, a ese sistema sólo se le aplican unos pocos artículos del Reglamento. Si no, el resto del Reglamento se le puede aplicar.</li>
+<li><strong>El uso.</strong> El anexo III enumera usos delicados, como seleccionar candidatos a un empleo, evaluar a estudiantes o valorar si una persona es solvente.</li>
+</ul>
+<p>Lee antes de elegir el <a href="../status/reference.html#texto-de-cada-clase-en-español">texto completo de cada clase</a>. Sigue este orden, y escribe cada respuesta en el campo de la clasificación que nombra el paso:</p>
+<ol>
+<li><strong>Ámbito de aplicación.</strong> Comprueba el artículo 2 para el sistema tal como lo vas a introducir en el mercado o poner en servicio, no para el trabajo de desarrollo. Si el Reglamento no se aplica, no actives el paquete. Si el sistema es libre y de código abierto, haz los pasos 2 a 4 y comprueba el artículo 50 antes de decidir que queda fuera. Sólo queda fuera si no es de alto riesgo y no le afectan ni el artículo 5 ni el 50. Clasifica el sistema aunque las reglas de su clase todavía no se apliquen: el artículo 113 da las fechas.</li>
+<li><strong>Prácticas prohibidas.</strong> Comprueba el artículo 5. Si prohíbe el sistema, detente. No actives el paquete ni propongas una clase: ninguna clase hace lícito el sistema. Si el producto es de la sección B y parece que el artículo 5 prohíbe el sistema, pregunta a una persona experta. Escribe cómo lo has comprobado en <code>froga/ai-act:prohibited_practices_check</code>.</li>
+<li><strong>Producto.</strong> Comprueba si el artículo 6, apartado 1, hace el sistema de alto riesgo por un acto legislativo de la Unión del anexo I, que es un reglamento o una directiva. Anota si ese acto está en la sección A o en la B, en la versión del anexo I vigente el día en que clasificas. Escríbelo en <code>froga/ai-act:product_law</code>.</li>
+<li><strong>Uso.</strong> Comprueba si el uso figura en el anexo III, y escríbelo en <code>froga/ai-act:annex_iii_use</code>. Si figura, comprueba si se aplica la excepción del artículo 6, apartado 3, y escribe la condición que cumple el sistema en <code>froga/ai-act:exception_condition</code>. Esa excepción nunca se aplica si el sistema elabora perfiles, es decir, si usa datos personales de forma automática para evaluar o predecir algo de una persona, como su rendimiento en el trabajo, su situación económica, su salud, sus intereses o su comportamiento. Si el sistema tiene varios usos, comprueba cada uno: basta un uso de la lista sin la excepción para que sea de alto riesgo.</li>
+<li><strong>Transparencia.</strong> Di en <code>froga/ai-act:interacts_with_people</code> y en <code>froga/ai-act:generates_synthetic_content</code> si el sistema hace esas cosas.</li>
+<li><strong>Clase.</strong> Elige la clase que corresponde a las respuestas de los pasos 3 y 4, y escribe por qué en <code>froga/ai-act:reasoning</code>. La excepción del artículo 6, apartado 3, nunca quita el alto riesgo que viene del producto.</li>
+</ol>
+<p>Ninguna clase cubre un sistema que es de alto riesgo por un acto legislativo de la sección B si además lo es por uno de la sección A, o si su uso figura en el anexo III. Tampoco cabe en una sola clase un producto con varios sistemas de IA de clases distintas. En los dos casos, pide consejo experto, y no propongas ninguna clase hasta tenerlo.</p>
+<p>Los textos de las clases nombran dos obligaciones que afectan a muchos sistemas, sea cual sea su clase:</p>
+<ul>
+<li><strong>Formación en IA, en el artículo 4.</strong> El proveedor, y quien use el sistema para algo más que fines privados, tienen que tomar medidas para ayudar a su personal a aprender lo que necesita saber sobre la IA. Eso incluye a otras personas que lo manejen en su nombre. La ley la llama «alfabetización en materia de IA».</li>
+<li><strong>Transparencia, en el artículo 50.</strong> En algunos casos hay que avisar a las personas de que tratan con una IA, de que una IA ha hecho o modificado el contenido, o de que un sistema reconoce sus emociones o las clasifica por sus datos biométricos.</li>
+</ul>
+<h3 id="si-una-ley-cambia-de-sección">Si una ley cambia de sección</h3>
+<p>Una ley puede pasar de la sección A a la sección B del anexo I. Entonces cambia la clase de sus productos. Por ejemplo, las leyes de productos sanitarios, los Reglamentos (UE) 2017/745 y 2017/746, están en la sección A. En diciembre de 2025 la Comisión Europea propuso pasarlas a la sección B, en <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52025PC1023">COM(2025) 1023</a>. A finales de diciembre de 2026 la propuesta no estaba adoptada. Mientras un cambio así no se aplique, usa la sección A.</p>
+<p>Cuando se aplique:</p>
+<ol>
+<li>Busca en el expediente las clasificaciones que nombran esa ley en <code>froga/ai-act:product_law</code>.</li>
+<li>Sigue otra vez <a href="#elige-una-clase-del-reglamento-de-ia">los pasos para elegir una clase</a>, con la versión nueva del anexo I.</li>
+<li>Propón la clasificación nueva. Escribe en <code>froga/ai-act:reasoning</code> qué acto legislativo cambió la ley de sección y desde cuándo. La clasificación anterior queda en el expediente.</li>
+</ol>
+<p>La clase de la sección B no lleva a ningún paquete. Pero <code>froga/ai-act-high-risk</code> sigue en <code>pending_activations</code>, con el acto nuevo en <code>withheld_acts</code>, porque esta versión de froga no puede comprobar la aprobación atestada que hace falta para quitarlo. No lo descartes.</p>
+<h3 id="corrige-una-clase">Corrige una clase</h3>
+<p>Para corregir una clase, propón otra clasificación de la misma legislación. La vigente es la última que se fusiona, y las dos quedan en el expediente. Si cambias la descripción del producto, comprueba que la clase sigue siendo correcta: froga no te avisa. Si la descripción nueva ya no tiene el hecho que hace aplicable la legislación, froga rechaza otra clasificación de esa legislación. La última sigue vigente hasta que desactivas el paquete de la legislación.</p>
+<p>Si la legislación es de producto regulado, una clase nueva no saca ningún paquete de la lista. froga enseña el acto nuevo en <code>withheld_acts</code> de cada paquete pendiente al que llevaba la clase anterior y no lleva la nueva, porque el cambio necesita una aprobación atestada.</p>
+<h2 id="descarta-una-activación-pendiente">Descarta una activación pendiente</h2>
+<p>Si una clase lleva a un paquete que tu producto no necesita, alguien puede descartarlo y decir por qué.</p>
+<ol>
+<li>Comprueba que el paquete está en <code>pending_activations</code>, en <code>froga status</code>.</li>
+<li>Comprueba que las letras dicen quién propone y quién aprueba <code>froga/base:activation_dismissal</code>. Si no lo dicen, valen las de <code>froga/base:package_activation</code>.</li>
+<li>Propón el acto, con el motivo:</li>
+</ol>
+<p><code>json
+   {
+     "type": "froga/base:activation_dismissal",
+     "package": "example/guide",
+     "reason": "El producto no tiene ninguna parte de las que trata esta guía."
+   }</code></p>
+<ol>
+<li>Cuando esté fusionado y tenga su registro de fusión, mira <code>dismissals</code>, en <code>froga status</code>. Si <code>approved</code> es <code>true</code>, el paquete ya no está en la lista. Si es <code>false</code>, el paquete viene de una legislación de producto regulado y sigue en la lista. El acto y su motivo quedan en el expediente.</li>
+</ol>
+<p>Una clasificación posterior que lleve al paquete lo devuelve a la lista. Para activar un paquete descartado, propón su activación.</p>
+<h2 id="desactiva-un-paquete">Desactiva un paquete</h2>
+<p>Propón otra vez su activación, con <code>active</code> en <code>false</code> y la versión que está activa:</p>
+<pre><code class="language-json">{
+  "type": "froga/base:package_activation",
+  "package": "example/guide",
+  "version": "1.0.0",
+  "active": false
+}
+</code></pre>
+<p>Desactiva antes los paquetes que se apoyan en él. froga conserva los actos que usaron el paquete, y no acepta ninguno nuevo de sus tipos. Si el paquete viene de una legislación de producto regulado, vuelve a <code>pending_activations</code>. Ocurre lo mismo si una clase vigente lleva a él y nadie lo ha descartado después.</p>
+<p>No borres la activación del repositorio: froga deja entonces de admitir el expediente.</p>
 <h2 id="cambia-una-descripción">Cambia una descripción</h2>
 <p>Vuelve a proponer una descripción completa. <code>froga status</code> enseña la última aprobada, y el historial conserva las anteriores.</p>
 <h2 id="github-no-responde-como-se-espera">GitHub no responde como se espera</h2>
@@ -111,11 +410,11 @@ froga propose act.json
 <li>301 indica que el repositorio tiene otro nombre. <a href="#el-repositorio-ha-cambiado-de-nombre">Dalo</a>.</li>
 <li>Con <code>act_file_not_read</code>, comprueba la ruta del fichero. Con <code>act_file_not_valid</code>, comprueba que es JSON.</li>
 <li>Con <code>forge_answer_not_valid</code>, a la respuesta le falta algo. También ocurre si una carpeta del expediente tiene 1.000 ficheros o más, porque GitHub corta la lista.</li>
-<li><code>configuration_not_read</code> se explica en <a href="../status/how-to.html">froga status</a>, y <code>engine_version_mismatch</code> en <a href="../record/how-to.html">froga record</a>.</li>
+<li><code>configuration_not_read</code>, <code>history_altered</code>, <code>history_not_read</code> y <code>history_incomplete</code> se explican en <a href="../status/how-to.html">froga status</a>, y <code>engine_version_mismatch</code> en <a href="#cambia-la-versión-del-motor">el cambio de versión</a>.</li>
 </ul>
 <p>Los demás motivos son los de <a href="../init/how-to.html">froga init</a>.</p>
 <hr/>
 <p><a href="tutorial.html">Describir el producto</a> · <a href="reference.html">Referencia de froga propose</a> · <a href="explanation.html">Por qué se describe primero el producto</a> · <a href="../../en/propose/how-to.html">English</a></p>
-<p>C-277 · C-517 · C-541 · C-779 · C-1094 · C-1096 · C-1098 · C-1099 · C-1267 · C-1408 · C-1409 · C-1410 · C-1424 · C-1425 · C-1427 · C-1429</p></article></div></div></main>
+<p>C-277 · C-517 · C-541 · C-779 · C-1094 · C-1096 · C-1098 · C-1099 · C-1267 · C-1408 · C-1409 · C-1410 · C-1424 · C-1425 · C-1427 · C-1429 · C-17 · C-72 · C-1461 · C-154 · C-343 · C-709 · C-711 · C-1311 · C-518 · C-527 · C-529 · C-530 · C-665 · C-678 · C-1477 · C-2 · C-11 · C-16 · C-56 · C-510 · C-511 · C-619 · C-621 · C-622 · C-1454 · C-358 · C-357 · C-360 · C-361 · C-1041 · C-1278 · C-354 · C-1276 · C-1370 · C-1450 · C-1451 · C-1475 · C-1476</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

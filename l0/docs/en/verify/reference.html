@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>froga verify reference · froga</title><link href="../../../../sistema.css" rel="stylesheet"/><link href="../../../../froga.css" rel="stylesheet"/></head>
+<body class="template-page"><a class="skip" href="#main">Skip to content</a>
+<header class="template-header"><div class="template-header-inner"><a class="template-brand" href="../../../../en.html"><img alt="Venturalítica · froga" src="../../../../venturalitica.svg"/></a>
+<nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
+<div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
+<div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/verify/reference.html" lang="es">ES</a></div></div></div></header>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>froga verify reference</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/verify/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/verify/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/verify/reference.html">Reference</a><a href="../../../../l0/docs/en/verify/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/en/approve/tutorial.html">froga approve</a></nav><article class="prose"><!-- api -->
+<p><code>froga verify ACT --fingerprint FINGERPRINT [--system FOLDER]</code> checks that the key with that fingerprint signed the approval of an act. Run it at the root of the copy of the repository. <code>ACT</code> is the identity of the act. <code>FINGERPRINT</code> begins with <code>SHA256:</code> and has 43 more characters, as <code>ssh-keygen -l</code> shows it. It goes before <code>--system</code>. froga does not use the network or any credential, never asks questions and writes nothing.</p>
+<table>
+<thead>
+<tr>
+<th>Exit</th>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>verified</code></td>
+<td>That key signed the approval, and it is a key of the person who merged.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rejected</code></td>
+<td>The check does not prove it. <code>rejection</code> gives the reason.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>unavailable</code></td>
+<td>The dossier or its history could not be read, the history was altered, or the dossier fixes another engine version.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>error</code></td>
+<td>Invalid invocation. The <code>usage</code> field shows the syntax. Without a fingerprint there is no check.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>No reliable JSON</td>
+<td>Writing to standard output failed.</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>verified</code>, the answer has these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>act</code>, <code>content</code></td>
+<td>The act, and what it says</td>
+</tr>
+<tr>
+<td><code>fingerprint</code></td>
+<td>The fingerprint that you gave, which is the one of the key that signed</td>
+</tr>
+<tr>
+<td><code>signer</code></td>
+<td>The person who has that key in the dossier, the account that the key came from and the act that linked it</td>
+</tr>
+<tr>
+<td><code>revision</code></td>
+<td>The signed commit</td>
+</tr>
+<tr>
+<td><code>approved_revision</code></td>
+<td>The commit before it, with the same files</td>
+</tr>
+<tr>
+<td><code>approval</code></td>
+<td>The approval, as <a href="../status/reference.html"><code>froga status</code></a> gives it: <code>personal_signature</code> for the signature, <code>account</code> for the account that merged and <code>attested</code> for the seal. The accounts, <code>opened_by</code> and <code>self_approved</code> are what the dossier says.</td>
+</tr>
+</tbody>
+</table>
+<p>The JSON format is <code>1.2</code>. The experimental protocol is <code>2</code>.
+This command does not return codes 3, 4 or 5.</p>
+<!-- api -->
+<p><a href="../../../schemas/verify-1.2.json">JSON response schema</a></p>
+<h2 id="what-froga-checks">What froga checks</h2>
+<ul>
+<li>The engine admits the dossier, as in <code>froga status</code>.</li>
+<li>The name of each object of the history that it reads corresponds to what the object holds. froga reads every commit and, in the branch of each act, the act and the folders that it needs to compare. Git alone does not notice such a change.</li>
+<li>The last commit of the branch of the act has a valid signature, changes no file and says that it approves that act.</li>
+<li>The key was in the dossier before the approval, and belongs to the person who merged.</li>
+<li>What the act says now is what it said in the signed commit.</li>
+<li>The fingerprint of the key is the one that you gave.</li>
+</ul>
+<hr/>
+<p><a href="tutorial.html">Check who signed an approval</a> · <a href="how-to.html">Solve a check that fails</a> · <a href="explanation.html">What the check proves</a> · <a href="../../es/verify/reference.html">Español</a></p>
+<p>C-1404 · C-1427 · C-1467 · C-1468 · C-1469 · C-1470</p></article></div></div></main>
+<footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
+<a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

@@ -7,8 +7,8 @@
 <nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/status/how-to.html" lang="en">EN</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Retira froga sin cambiar tu proyecto</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><p>En la misma terminal del <a href="tutorial.html">tutorial</a>, confirma que la ruta de herramientas sigue apuntando a la instalación temporal. Si cerraste la sesión, no desinstales una copia distinta de froga.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Retira froga sin cambiar tu proyecto</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/status/tutorial.html">Tutorial</a><a aria-current="page" href="../../../../l0/docs/es/status/how-to.html">Guía práctica</a><a href="../../../../l0/docs/es/status/reference.html">Referencia</a><a href="../../../../l0/docs/es/status/explanation.html">Explicación</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/record/tutorial.html">froga record</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/es/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/es/verify/tutorial.html">froga verify</a></nav><article class="prose"><p>En la misma terminal del <a href="tutorial.html">tutorial</a>, confirma que la ruta de herramientas sigue apuntando a la instalación temporal. Si cerraste la sesión, no desinstales una copia distinta de froga.</p>
 <pre><code class="language-sh">test -n "$UV_TOOL_DIR" &amp;&amp; test -n "$UV_TOOL_BIN_DIR" &amp;&amp;
 uv --offline tool uninstall froga
 </code></pre>
@@ -18,7 +18,7 @@ uv --offline tool uninstall froga
 <h2 id="detecta-un-directorio-sin-preparar">Detecta un directorio sin preparar</h2>
 <p>Para comprobar un directorio en CI, ejecuta <code>froga status</code> dentro de él. Con el ejecutable y jq en el PATH, este ejemplo sólo continúa si reconoce el resultado esperado.</p>
 <pre><code class="language-sh">result=$(froga status) || exit 2
-printf '%s\n' "$result" | jq -e '.format_version == "1.1" and .state == "unconfigured"'
+printf '%s\n' "$result" | jq -e '.format_version == "1.2" and .state == "unconfigured"'
 </code></pre>
 <p>Si recibes <code>configuration_not_read</code>, conserva el fichero y comprueba su ubicación. Tiene que ser texto legible con una línea que empiece por <code>system:</code>. Escribe el nombre entre comillas dobles si lleva dos puntos o una almohadilla. Si menciona <code>control_plane</code>, esa línea tiene que ser exactamente <code>control_plane: true</code> o <code>control_plane: false</code>, y aparecer una vez. Los ficheros de <code>.froga</code> tienen que ser JSON legible, y ni los ficheros ni sus carpetas pueden ser enlaces. No los borres para obtener una salida 0.</p>
 <h2 id="froga-no-admite-un-paquete">froga no admite un paquete</h2>
@@ -40,24 +40,147 @@ printf '%s\n' "$result" | jq -e '.format_version == "1.1" and .state == "unconfi
 <td>El paquete tiene un defecto. Busca <code>defect</code> en la <a href="reference.html">referencia</a> y avisa a quien publica el paquete.</td>
 </tr>
 <tr>
-<td><code>dependency_not_active</code></td>
-<td>Si un acto anterior ya activa cada paquete del que depende y está fusionado, falta un registro de fusión: el de ese acto o el del primero. <a href="../record/how-to.html">Complétalo</a> y no propongas nada de nuevo. Si no, activa antes los paquetes de los que depende. Espera a que sus registros de fusión estén en la rama principal. Después propón otra vez esta activación como un acto nuevo, porque froga sólo mira las activaciones anteriores. Si ya está fusionada, deshazla antes.</td>
+<td><code>earlier_step_missing</code></td>
+<td>Esta activación o clasificación necesita antes otros actos aprobados. <code>needs</code> nombra cada uno. <a href="#completa-los-pasos-anteriores">Complétalos</a>.</td>
 </tr>
 <tr>
 <td><code>act_content_not_valid</code></td>
-<td>Al acto le falta un campo, o lleva uno que no es válido o no se conoce. <code>defects</code> nombra cada uno, y <a href="../propose/how-to.html">la guía para corregir una propuesta</a> dice qué hacer. Si no se conoce un campo y la activación de su paquete está fusionada, falta un registro de fusión: <a href="../record/how-to.html">complétalo</a> y no propongas nada de nuevo. Si no, y el acto está fusionado, deshazlo y vuelve a proponerlo.</td>
+<td>Si una descripción del producto anterior está fusionada sin su registro de fusión, <a href="../record/how-to.html">complétalo</a> antes y ejecuta otra vez <code>froga status</code>: puede cambiar los campos que froga pide. Al acto le falta un campo, o lleva uno que no es válido o no se conoce. <code>defects</code> nombra cada uno, y <a href="../propose/how-to.html">la guía para corregir una propuesta</a> dice qué hacer. Si no se conoce un campo y la activación de su paquete está fusionada, falta un registro de fusión: <a href="../record/how-to.html">complétalo</a> y no propongas nada de nuevo. Si no, y el acto está fusionado, deshazlo y vuelve a proponerlo.</td>
 </tr>
 <tr>
 <td><code>act_type_not_active</code></td>
-<td>Ningún paquete activo declara actos de ese tipo. Si un acto anterior ya activa su paquete y está fusionado, falta un registro de fusión: el de ese acto o el del primero. <a href="../record/how-to.html">Complétalo</a> y no propongas nada de nuevo. Si no, activa antes su paquete y propón otra vez el acto, o corrige el <code>type</code>.</td>
+<td>Ningún paquete activo declara actos de ese tipo. <code>needs</code> nombra los pasos que llevan a él. <a href="#completa-los-pasos-anteriores">Complétalos</a>.</td>
+</tr>
+<tr>
+<td><code>package_not_active</code></td>
+<td>El acto desactiva un paquete que no está activo. Cierra su petición, o deshazlo si está fusionado.</td>
+</tr>
+<tr>
+<td><code>package_still_needed</code></td>
+<td>Otro paquete activo se apoya en éste. <code>needed_by</code> nombra cada uno. Si el acto está fusionado, deshazlo. Después <a href="../propose/how-to.html#desactiva-un-paquete">desactívalos</a> antes.</td>
+</tr>
+<tr>
+<td><code>package_always_active</code></td>
+<td>Nadie puede desactivar el paquete base. Cierra la petición, o deshaz el acto si está fusionado.</td>
+</tr>
+<tr>
+<td><code>activation_not_pending</code></td>
+<td>El acto descarta una activación que no estaba pendiente cuando se fusionó el acto. Mira <code>pending_activations</code>. Cierra la petición, o deshaz el acto si está fusionado.</td>
+</tr>
+<tr>
+<td><code>approved_act_removed</code></td>
+<td>Un acto aprobado sobre paquetes, o su registro de fusión, ya no está en la rama principal o en esta copia. <a href="#alguien-cambió-el-expediente-a-mano">Restáuralo</a>.</td>
+</tr>
+<tr>
+<td><code>act_changed_after_its_merge</code></td>
+<td>Un acto no dice lo que decía cuando se fusionó. <a href="#alguien-cambió-el-expediente-a-mano">Restáuralo</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>Para deshacer una activación ya fusionada, sigue <a href="../record/how-to.html">los pasos para deshacer un acto</a>. Deshaz antes los actos posteriores que usan ese paquete, empezando por el último.</p>
+<p>Si froga no admite una activación ya fusionada, sigue <a href="../record/how-to.html">los pasos para deshacer un acto</a>. Si froga la admitió, no se puede deshacer así: <a href="../propose/how-to.html#desactiva-un-paquete">desactiva el paquete</a>.</p>
+<h2 id="completa-los-pasos-anteriores">Completa los pasos anteriores</h2>
+<p>Con <code>earlier_step_missing</code> o <code>act_type_not_active</code>, <code>needs</code> enumera lo que falta, en el orden que hay que seguir. Si la lista está vacía, froga no carga ningún paquete con ese tipo de acto. Comprueba el <code>type</code> y busca su paquete en <code>not_loaded</code>, en <code>froga status --catalog</code>.</p>
+<p>Cada entrada da el tipo de acto que necesitas, <code>type</code>. <code>act</code> es el que froga encontró antes del tuyo, o <code>null</code> si no hay ninguno. <code>lacks</code> dice qué le falta a ese acto.</p>
+<ol>
+<li>Si una entrada tiene <code>approval</code> y da un <code>act</code>, empieza por ella. Ese acto no está aprobado en esta copia. Si está fusionado, sólo falta su registro de fusión: <a href="../record/how-to.html">complétalo</a> y no propongas nada de nuevo. Si no está fusionado, tiene que aprobarse antes. Ejecuta otra vez <code>froga status</code>. Si no falta nada, has terminado.</li>
+<li>Si tu acto ya está fusionado y quedan otras entradas, <a href="../record/how-to.html">deshazlo</a>. Hasta entonces, froga no acepta ninguna otra propuesta.</li>
+<li>
+<p>Si el acto que faltaba ya estaba aprobado, pero después del tuyo, ve al paso 4. Si no, haz lo que diga cada entrada:</p>
+</li>
+<li>
+<p><strong><code>approval</code>, de una activación.</strong> Propón la activación de <code>package</code>. Su versión, <code>version</code>, está en <code>activations</code>, en <code>froga status --catalog</code>.</p>
+</li>
+<li><strong><code>approval</code>, de una descripción del producto.</strong> Propón una descripción que declare el hecho de <code>fact</code> con el valor de <code>equals</code>, si es cierto en tu producto. Si no lo es, el paquete no se aplica: no lo actives.</li>
+<li>
+<p><strong><code>result</code>.</strong> La última descripción aprobada no declara el hecho de <code>fact</code>, o le da otro valor. Si la descripción es correcta, el paquete no se aplica: no lo actives. Si ya está activo, no propongas una clasificación con él. Si la descripción es incorrecta, propón una nueva.</p>
+</li>
+<li>
+<p>Espera a que los registros de fusión estén en la rama principal. Después propón otra vez tu acto, como uno nuevo. froga sólo mira los actos anteriores.</p>
+</li>
+</ol>
+<p>Una descripción nueva sustituye a la anterior. Declara en ella todos los hechos de la lista y conserva lo que decía la anterior.</p>
+<h2 id="alguien-cambió-el-expediente-a-mano">Alguien cambió el expediente a mano</h2>
+<p>Sólo un acto fusionado activa un paquete, lo desactiva, clasifica el producto o descarta una activación. froga compara el expediente con la historia de la rama principal. Si alguien borró uno de esos actos ya aprobado, o su registro de fusión, froga dice <code>approved_act_removed</code>. Mientras siga ahí el registro de fusión de un acto borrado, dice <code>merged_act_missing</code>. Si alguien cambió cualquier acto después de su fusión, dice <code>act_changed_after_its_merge</code>.</p>
+<ol>
+<li>Ve a la carpeta del sistema, la que tiene <code>.froga</code>. Busca ahí el cambio. La primera orden enseña lo que sólo está en tu copia, y la segunda lo que está en la rama principal. Si la respuesta tiene <code>act</code>, busca ese nombre:</li>
+</ol>
+<p><code>sh
+   git status --short -- .froga
+   git log -m --first-parent --stat -- .froga/acts .froga/merges</code></p>
+<ol>
+<li>Si el cambio está en la rama principal, reviértelo con una petición. Si sólo está en tu copia, la orden siguiente restaura las dos carpetas. También borra cualquier otro cambio que no hayas guardado en ellas:</li>
+</ol>
+<p><code>sh
+   git restore --source=HEAD --staged --worktree -- .froga/acts .froga/merges</code></p>
+<ol>
+<li>Ejecuta otra vez <code>froga status</code>.</li>
+<li>Si el cambio era correcto, proponlo como un acto: <a href="../propose/how-to.html#desactiva-un-paquete">desactiva el paquete</a>, <a href="../propose/how-to.html#descarta-una-activación-pendiente">descarta la activación</a> o <a href="../propose/how-to.html#clasifica-el-producto">clasifica otra vez el producto</a>.</li>
+</ol>
+<p>froga también dice <code>approved_act_removed</code> mientras <a href="../record/how-to.html#vuelve-a-escribir-un-registro-antiguo">vuelves a escribir un registro de fusión antiguo</a>. Deja de decirlo cuando el registro nuevo está en la rama principal.</p>
+<p>Sin <code>git</code>, o en una copia a la que le falta parte de la historia, froga puede no ver estos cambios. Tampoco los ve en estos casos:</p>
+<ul>
+<li>Antes, alguien hizo que froga dejara de admitir el expediente.</li>
+<li>Alguien movió la carpeta del sistema y borró el acto en el mismo commit.</li>
+<li>Alguien sustituyó la rama principal por otra que no tiene el acto.</li>
+<li>Alguien escribió a mano un registro de fusión.</li>
+<li>Git no guarda los ficheros de <code>.froga</code> tal como son, porque los cambia un filtro como Git LFS o git-crypt.</li>
+</ul>
+<p>Hay dos casos que no se resuelven restaurando los ficheros:</p>
+<ul>
+<li><strong>Empiezas otro sistema donde ya hubo uno.</strong> froga sigue buscando los actos del primero, y dice <code>approved_act_removed</code>. Da a cada sistema su propia carpeta.</li>
+<li><strong>Un acto antiguo se fusionó con <em>rebase</em>, y su rama tenía varios commits.</strong> Un clon nuevo puede decir <code>act_changed_after_its_merge</code>, aunque nadie cambió el acto. Deshaz el acto y proponlo otra vez. <code>froga record</code> ya no admite esas fusiones.</li>
+</ul>
+<h2 id="froga-no-admite-una-firma">froga no admite una firma</h2>
+<p>froga sólo da estos motivos si el expediente tiene alguna clave. <a href="../propose/how-to.html#da-de-alta-tu-clave">Los demás motivos sobre claves</a> están en la guía para darlas de alta.</p>
+<table>
+<thead>
+<tr>
+<th>Motivo</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>act_before_its_key</code></td>
+<td>El acto lleva la firma de una clave que entró en el expediente más tarde.</td>
+</tr>
+<tr>
+<td><code>key_not_attributable</code></td>
+<td>El acto lleva la firma de una clave que el expediente no tiene. froga no dice que la firma esté mal. No puede decir de quién es.</td>
+</tr>
+<tr>
+<td><code>signature_not_valid</code></td>
+<td>La firma no corresponde al commit, o se hizo para algo distinto de git.</td>
+</tr>
+<tr>
+<td><code>presence_not_proven</code></td>
+<td>La firma es de una llave de seguridad, y nadie la tocó. Da de alta una clave creada sin la opción <code>no-touch-required</code>. Hay que proponer el acto otra vez.</td>
+</tr>
+<tr>
+<td><code>signature_algorithm_not_admitted</code></td>
+<td>Ninguna versión del motor ha admitido ese algoritmo.</td>
+</tr>
+<tr>
+<td><code>act_changed_after_its_merge</code></td>
+<td>Alguien cambió el fichero del acto después de su fusión. <a href="#alguien-cambió-el-expediente-a-mano">Restáuralo</a> y averigua quién fue. froga da este motivo también sin claves.</td>
+</tr>
+<tr>
+<td><code>act_commits_not_found</code></td>
+<td>La rama principal no tiene los commits de la rama del acto. Se fusionó con <em>squash</em> o <em>rebase</em>, o alguien movió la carpeta del sistema. Desde que hay una clave, esa carpeta no se puede mover. Si se movió, devuélvela a su sitio.</td>
+</tr>
+</tbody>
+</table>
+<p>Con los demás motivos, si el acto está fusionado, <a href="../record/how-to.html">deshazlo</a> y proponlo otra vez. Si no lo está, cierra su petición de fusión y proponlo otra vez. Una persona cuya clave no está en el expediente tiene que <a href="../propose/how-to.html#da-de-alta-tu-clave">darla de alta</a> antes de firmar.</p>
+<h2 id="froga-no-puede-leer-la-historia">froga no puede leer la historia</h2>
+<ul>
+<li><strong><code>history_incomplete</code>.</strong> La copia no tiene todos los commits. Ejecuta <code>git fetch --unshallow</code>. En un flujo de GitHub que ejecuta <code>froga status</code>, da <code>fetch-depth: 0</code> a <code>actions/checkout</code>. <code>froga record</code> no lo necesita.</li>
+<li><strong><code>history_altered</code>.</strong> Lo que contiene un objeto de la historia no corresponde a su nombre. La copia está dañada, o alguien la cambió. Haz otro clon, y averigua qué le pasó a éste.</li>
+<li><strong><code>history_not_read</code>.</strong> <code>git</code> no está instalado, la carpeta no es un repositorio de git, o el repositorio no tiene ningún commit o está dañado. En un contenedor, git también puede rechazar una carpeta que es de otra persona.</li>
+</ul>
 <h2 id="si-una-firma-no-es-válida">Si una firma no es válida</h2>
 <p>Si falla la verificación del paquete, comprueba que la firma corresponde al archivo exacto y que el firmante figura en tu lista de confianza. No añadas una clave que venga con un paquete sin verificar.</p>
 <hr/>
 <p><a href="tutorial.html">Primeros pasos</a> · <a href="reference.html">Referencia de la orden</a> · <a href="explanation.html">Qué es froga y cómo se aprueba una versión</a> · <a href="../../en/status/how-to.html">English</a></p>
-<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1457</p></article></div></div></main>
+<p>C-493 · C-540 · C-1275 · C-1292 · C-1427 · C-332 · C-541 · C-647 · C-779 · C-1274 · C-1383 · C-1407 · C-301 · C-1088 · C-1089 · C-518 · C-718 · C-1399 · C-1400 · C-359 · C-569 · C-1265 · C-1277 · C-1282 · C-1283 · C-1284 · C-1288 · C-1299 · C-1310 · C-1332 · C-1393 · C-1438 · C-1449 · C-1455 · C-1457 · C-579 · C-15 · C-154 · C-343 · C-709 · C-711 · C-1311 · C-527 · C-530 · C-665 · C-678 · C-2 · C-11 · C-16 · C-56 · C-510 · C-511 · C-619 · C-621 · C-622 · C-1454 · C-358 · C-357 · C-360 · C-361 · C-1041 · C-1278 · C-354 · C-1276 · C-1370 · C-1450 · C-1451 · C-1475 · C-1476 · C-676</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

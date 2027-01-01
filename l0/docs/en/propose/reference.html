@@ -7,9 +7,9 @@
 <nav aria-label="Main" class="toplinks"><a href="../../../../en.html">froga</a><a href="../../../../l0/en.html">Documentation</a><a href="../../../../en.html#roadmap">Roadmap</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="Castellano" href="../../../../l0/docs/es/propose/reference.html" lang="es">ES</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>froga propose reference</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/propose/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/propose/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/propose/reference.html">Reference</a><a href="../../../../l0/docs/en/propose/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a></nav><article class="prose"><!-- api -->
-<p><code>froga propose FILE [--system FOLDER]</code> reads an act from a JSON file, checks it and opens the pull request that proposes it. Run it at the root of the repository, in the updated default branch. If the system is in a folder, give it with <code>--system</code>. It never asks questions and does not write in the local folder.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../en.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/en.html">Documentation</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>froga propose reference</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentation" class="side"><a href="../../../../l0/docs/en/propose/tutorial.html">Tutorial</a><a href="../../../../l0/docs/en/propose/how-to.html">How-to guide</a><a aria-current="page" href="../../../../l0/docs/en/propose/reference.html">Reference</a><a href="../../../../l0/docs/en/propose/explanation.html">Explanation</a><a href="../../../../l0/docs/en/status/tutorial.html">froga status</a><a href="../../../../l0/docs/en/init/tutorial.html">froga init</a><a href="../../../../l0/docs/en/record/tutorial.html">froga record</a><a href="../../../../l0/docs/en/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/en/verify/tutorial.html">froga verify</a></nav><article class="prose"><!-- api -->
+<p><code>froga propose FILE [--key KEY] [--system FOLDER]</code> reads an act from a JSON file, checks it and opens the pull request that proposes it. Run it at the root of the repository, in the updated default branch. If the system is in a folder, give it with <code>--system</code>. <code>--key</code> goes only with the act that links a key, and before <code>--system</code>. It never asks questions and does not write in the local folder.</p>
 <table>
 <thead>
 <tr>
@@ -32,7 +32,7 @@
 <tr>
 <td>2</td>
 <td><code>unavailable</code></td>
-<td>The file or the dossier could not be read, the dossier fixes another engine version, or GitHub did not complete a request.</td>
+<td>The file or the dossier could not be read, the dossier fixes another engine version and the act does not change it, the key cannot be used, or GitHub did not complete a request.</td>
 </tr>
 <tr>
 <td>2</td>
@@ -52,10 +52,10 @@
 </tbody>
 </table>
 <p><code>branch</code> appears whenever the branch of the act exists or can exist. <code>packages</code> gives the packages that are active before the act. If froga did not read the dossier, it does not list them all.</p>
-<p>The JSON format is <code>1.1</code>. The experimental protocol is <code>1</code>.
+<p>The JSON format is <code>1.2</code>. The experimental protocol is <code>2</code>.
 This command does not return codes 3 or 5.</p>
 <!-- api -->
-<p><a href="../../../schemas/propose-1.1.json">JSON response schema</a></p>
+<p><a href="../../../schemas/propose-1.2.json">JSON response schema</a></p>
 <h2 id="the-file">The file</h2>
 <p>A JSON object with the <code>type</code> of the act and the fields of that type. <code>froga status --catalog</code> gives the types and fields that the active packages declare.</p>
 <table>
@@ -72,22 +72,49 @@ This command does not return codes 3 or 5.</p>
 </tr>
 <tr>
 <td><code>froga/base:package_activation</code></td>
-<td><code>package</code> and <code>version</code></td>
+<td><code>package</code> and <code>version</code>. With <code>active</code> set to <code>false</code>, the act <a href="how-to.html#deactivate-a-package">deactivates the package</a>.</td>
+</tr>
+<tr>
+<td><code>froga/base:activation_dismissal</code></td>
+<td><code>package</code> and <code>reason</code>: why the product does not need that package. <a href="how-to.html#dismiss-a-pending-activation">How to dismiss an activation</a>.</td>
+</tr>
+<tr>
+<td><code>froga/base:raci_assignment</code></td>
+<td><code>raci</code>: for each act type, the letters <code>R</code>, <code>A</code>, <code>C</code> and <code>I</code> with their lists of GitHub accounts. <a href="how-to.html#change-the-letters">How to change the letters</a>.</td>
+</tr>
+<tr>
+<td><code>froga/base:version_change</code></td>
+<td>None. froga writes <code>approvals_without_time</code> itself, if there are any. The dossier goes on with the version of this executable. <a href="how-to.html#change-the-engine-version">How to change the version</a>.</td>
+</tr>
+<tr>
+<td><code>froga/base:person_key</code></td>
+<td>None. froga writes <code>person</code>, <code>key</code> and <code>account</code> itself, from the key in <code>--key</code> and the account of the token. <a href="how-to.html#link-your-key">How to link your key</a>.</td>
+</tr>
+<tr>
+<td>The <code>type</code> that a classification package declares</td>
+<td><code>regulatory_class</code>: the <code>id</code> of one of its classes. The rest come from the active packages. <a href="how-to.html#classify-the-product">How to classify the product</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>If a field appears twice, the last one counts. Another package can add types of its own. <code>froga init</code> proposes the assignment of letters.</p>
+<p>If a field appears twice, the last one counts. Another package can add types of its own. <code>froga init</code> proposes the first letters.</p>
 <h2 id="what-froga-checks-before-writing">What froga checks before writing</h2>
 <ul>
 <li>The dossier in the folder is admitted, and each of its acts has its merge record.</li>
-<li>The act has each field that an active package always asks for, with the right shape, and no unknown field. froga does not check yet a requirement rule that only applies under a condition.</li>
-<li>An activation names a package that this executable contains, and each package that it depends on is active.</li>
-<li>The account of the token belongs to a person with the <code>R</code> for that act type, and somebody has the <code>A</code>.</li>
+<li>The act has each field that an active package asks for, with the right shape, and no unknown field. A requirement rule with a condition counts only if the product description meets it: the one that you propose, or the last approved one if you propose another act.</li>
+<li>An activation names a package that this executable contains, and each package in its chain of dependencies is active. The last approved product description has the fact that makes each of those packages applicable, and its own.</li>
+<li>A deactivation names an active package in its version, and no other active package builds on it.</li>
+<li>A dismissal has a reason, with at least one letter or number, and names a package that is in <code>pending_activations</code>.</li>
+<li>A classification names a class that its package declares. That package is active, and the last approved product description has the fact that makes it applicable.</li>
+<li>The account of the token belongs to a person with the <code>R</code> for that act type, and somebody has the <code>A</code>. If the organisation keeps the two duties apart, the <code>A</code> is of another person.</li>
+<li>A key is one of the signing keys that GitHub shows for the account of the token, and that account belongs to a person in the dossier. No letter is necessary. Each person proposes their own key.</li>
+<li>New letters name accounts of people that exist on GitHub, at most one <code>A</code> for each act type, and the <code>R</code> and <code>A</code> of the assignment of letters.</li>
 <li>The folder and the default branch on GitHub have the same letters, accounts and engine version, and acts and merge records with the same names.</li>
+<li>A version change goes to a later one, from a version that this executable can judge. It judges each earlier act with the rules of the version that wrote it.</li>
 <li>No other act of this system waits in an open pull request.</li>
+<li>The repository allows merge commits, if GitHub shows that to the account of the token.</li>
 </ul>
 <h2 id="what-froga-writes">What froga writes</h2>
-<p>One file, <code>.froga/acts/IDENTITY.json</code>, in the branch <code>froga/act/IDENTITY</code>. froga adds <code>form_version</code> and <code>engine_version</code> to your data. The commit names no person. The account of the token opens the pull request, and its text shows the act. If the act has more than 30,000 characters, the text gives the path of the file instead.</p>
+<p>One file, <code>.froga/acts/IDENTITY.json</code>, in the branch <code>froga/act/IDENTITY</code>. A version change also rewrites <code>.froga/engine.json</code>. froga adds <code>form_version</code> and <code>engine_version</code> to your data. In an assignment of letters it writes identities instead of account names, and adds <code>accounts</code> with the account of each new person. In an act that links a key, it adds the identity of the person, the public key, and the number and the name of the account that has it. That key signs the commit, through <code>ssh-keygen</code>. froga never reads the private key. <code>froga propose</code> signs no other commit. The commit names no person. The account of the token opens the pull request, and its text shows the act. If the act deactivates a package or dismisses an activation, the text says so first. If the act and its table of letters have more than 30,000 characters together, the text gives the path of the file instead of the act. A table that is longer than that on its own is left out too.</p>
 <p>Signs that nobody can see, like those that turn the text around, appear with their number: <code>\u202e</code>.</p>
 <h2 id="environment">Environment</h2>
 <table>
@@ -118,6 +145,6 @@ This command does not return codes 3 or 5.</p>
 </table>
 <hr/>
 <p><a href="tutorial.html">Describe the product</a> · <a href="how-to.html">Correct or repeat a proposal</a> · <a href="explanation.html">Why the product is described first</a> · <a href="../../es/propose/reference.html">Español</a></p>
-<p>C-277 · C-517 · C-541 · C-779 · C-1094 · C-1096 · C-1098 · C-1099 · C-1267 · C-1408 · C-1409 · C-1410 · C-1424 · C-1425 · C-1427 · C-1429</p></article></div></div></main>
+<p>C-277 · C-517 · C-541 · C-779 · C-1094 · C-1096 · C-1098 · C-1099 · C-1267 · C-1408 · C-1409 · C-1410 · C-1424 · C-1425 · C-1427 · C-1429 · C-17 · C-72 · C-1461 · C-154 · C-343 · C-709 · C-711 · C-1311 · C-518 · C-527 · C-529 · C-530 · C-665 · C-678 · C-1477 · C-2 · C-11 · C-16 · C-56 · C-510 · C-511 · C-619 · C-621 · C-622 · C-1454 · C-358 · C-357 · C-360 · C-361 · C-1041 · C-1278 · C-354 · C-1276 · C-1370 · C-1450 · C-1451 · C-1475 · C-1476</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/en.html">Documentation</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>

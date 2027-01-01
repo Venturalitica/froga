@@ -7,9 +7,9 @@
 <nav aria-label="Principal" class="toplinks"><a href="../../../../index.html">froga</a><a href="../../../../l0/index.html">Documentación</a><a href="../../../../index.html#roadmap">Hoja de ruta</a></nav>
 <div class="template-header-actions"><a class="template-header-contact" href="https://github.com/Venturalitica/froga">GitHub <span aria-hidden="true">↗</span></a>
 <div class="template-header-language"><a aria-label="English" href="../../../../l0/docs/en/record/reference.html" lang="en">EN</a></div></div></div></header>
-<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a3</div></div><section class="template-wrap template-reading-hero"><h1>Referencia de froga record</h1></section></div>
-<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/record/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/record/how-to.html">Guía práctica</a><a aria-current="page" href="../../../../l0/docs/es/record/reference.html">Referencia</a><a href="../../../../l0/docs/es/record/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a></nav><article class="prose"><!-- api -->
-<p><code>froga record NUMBER [--system FOLDER]</code> lee en GitHub una petición ya fusionada y escribe quién fusionó su acto. Ejecútala en la rama principal actualizada del repositorio. Nunca hace preguntas y no escribe en la carpeta local.</p>
+<main id="main"><div class="template-opening"><div class="template-opening-trail"><div class="template-wrap crumb"><a href="../../../../index.html"><img alt="froga" src="../../../../logo.svg"/></a> / <a href="../../../../l0/index.html">Documentación</a> / 0.5.0a4</div></div><section class="template-wrap template-reading-hero"><h1>Referencia de froga record</h1></section></div>
+<div class="band"><div class="template-wrap read"><nav aria-label="Documentación" class="side"><a href="../../../../l0/docs/es/record/tutorial.html">Tutorial</a><a href="../../../../l0/docs/es/record/how-to.html">Guía práctica</a><a aria-current="page" href="../../../../l0/docs/es/record/reference.html">Referencia</a><a href="../../../../l0/docs/es/record/explanation.html">Explicación</a><a href="../../../../l0/docs/es/status/tutorial.html">froga status</a><a href="../../../../l0/docs/es/init/tutorial.html">froga init</a><a href="../../../../l0/docs/es/propose/tutorial.html">froga propose</a><a href="../../../../l0/docs/es/approve/tutorial.html">froga approve</a><a href="../../../../l0/docs/es/verify/tutorial.html">froga verify</a></nav><article class="prose"><!-- api -->
+<p><code>froga record NUMBER [--system FOLDER]</code> lee en GitHub una petición ya fusionada y escribe quién la abrió, quién la fusionó, cuándo y qué exigía GitHub. Ejecútala en la rama principal actualizada del repositorio. Nunca hace preguntas y no escribe en la carpeta local.</p>
 <table>
 <thead>
 <tr>
@@ -52,10 +52,10 @@
 </tbody>
 </table>
 <p>Aparece <code>branch</code> siempre que la rama del registro de fusión existe o puede existir.</p>
-<p>El formato JSON es <code>1.1</code>. El protocolo experimental es <code>1</code>.
+<p>El formato JSON es <code>1.2</code>. El protocolo experimental es <code>2</code>.
 La orden no devuelve los códigos 3 ni 5.</p>
 <!-- api -->
-<p><a href="../../../schemas/record-1.1.json">Esquema de las respuestas JSON</a></p>
+<p><a href="../../../schemas/record-1.2.json">Esquema de las respuestas JSON</a></p>
 <h2 id="el-fichero-que-escribe">El fichero que escribe</h2>
 <p>Un fichero por fusión, <code>.froga/merges/NÚMERO.json</code>. Entra por la rama <code>froga/att/NÚMERO</code> y su propia petición de fusión.</p>
 <table>
@@ -68,7 +68,19 @@ La orden no devuelve los códigos 3 ni 5.</p>
 <tbody>
 <tr>
 <td><code>forge_account</code></td>
-<td>La cuenta que fusionó: forja, servidor, número permanente y nombre en ese momento</td>
+<td>La cuenta que fusionó: forja, servidor, número permanente, nombre en ese momento y <code>agent</code>: si GitHub dice que la usa un programa</td>
+</tr>
+<tr>
+<td><code>opened_by</code></td>
+<td>Lo mismo de la cuenta que abrió la petición. No aparece si GitHub ya no la conoce.</td>
+</tr>
+<tr>
+<td><code>merged_at</code></td>
+<td>Cuándo se fusionó, según GitHub</td>
+</tr>
+<tr>
+<td><code>protections</code></td>
+<td>Lo que GitHub decía que exigía la rama principal cuando froga escribió el registro: <code>review_by_another_account</code>, <code>second_factor</code>, los dos o ninguno</td>
 </tr>
 <tr>
 <td><code>merged_head</code></td>
@@ -85,17 +97,21 @@ La orden no devuelve los códigos 3 ni 5.</p>
 </tbody>
 </table>
 <p>froga compara las cuentas por su número, porque un nombre puede cambiar de manos.</p>
+<p><code>review_by_another_account</code> indica que la rama necesita al menos una revisión que apruebe. <code>second_factor</code> indica que la organización de GitHub exige a sus miembros la autenticación en dos pasos. Si froga no ha podido leer una protección, no aparece, así que una lista vacía no demuestra que no hubiera ninguna. El token del flujo puede leer las reglas de un conjunto de reglas (ruleset). No puede leer una protección de rama antigua, ni si la organización exige los dos pasos. Para que la revisión conste, usa un conjunto de reglas. A un administrador se le puede permitir saltarse una protección, y el registro no lo dice.</p>
 <h2 id="qué-comprueba-antes-de-escribir">Qué comprueba antes de escribir</h2>
 <ul>
 <li>La petición está fusionada en la rama por defecto.</li>
 <li>Su rama es de este repositorio y lleva el nombre de un acto.</li>
 <li>La propia petición añadió el fichero de ese acto.</li>
-<li>No cambió nada más de lo que el expediente ya tenía, ni trajo un registro de fusión.</li>
-<li>Si ya existe un registro de fusión con ese número, dice lo mismo que GitHub.</li>
+<li>Los commits de la petición están en la rama principal, tal como eran. No se aplica a un acto de la 0.5.0a3.</li>
+<li>Si el acto asigna letras, cada cuenta que trae tiene en GitHub el número que dice el acto. Quien aprobó leyó el nombre, y froga se guía por el número.</li>
+<li>No cambió ni añadió nada más en el expediente, ni en el de otro sistema. Hay dos excepciones: el primer acto trae los demás ficheros de su propio expediente, y un cambio de versión cambia <code>.froga/engine.json</code>.</li>
+<li>Si ya existe un registro de fusión con ese número, dice lo mismo que GitHub. froga no compara las protecciones, porque pueden cambiar, ni los datos que una versión anterior no escribía.</li>
 </ul>
 <p><code>packages</code> da los paquetes que están activos antes del registro nuevo. Si el acto activa un paquete, <code>froga status</code> lo muestra cuando se fusiona el registro.</p>
 <h2 id="quién-tiene-que-fusionar">Quién tiene que fusionar</h2>
-<p>El primer acto lo fusiona quien tiene la propiedad de la organización. Cada uno de los demás, la persona con la <code>A</code> de su tipo.</p>
+<p>El primer acto lo fusiona quien tiene la propiedad de la organización. Cada uno de los demás, la persona con la <code>A</code> de su tipo, según las letras vigentes cuando se fusionó. Un programa no puede aprobar. Si GitHub dice que un programa usa la cuenta que fusionó, <code>froga record</code> lo escribe y <code>froga status</code> no lo admite.</p>
+<p>La hora de la fusión decide qué letras estaban vigentes. Si dos fusiones tienen el mismo segundo, decide el orden de las identidades.</p>
 <h2 id="entorno">Entorno</h2>
 <p>GitHub Actions pone las dos primeras variables.</p>
 <table>
@@ -126,6 +142,6 @@ La orden no devuelve los códigos 3 ni 5.</p>
 </table>
 <hr/>
 <p><a href="tutorial.html">Registrar quién fusiona</a> · <a href="how-to.html">Completar o corregir un registro</a> · <a href="explanation.html">Qué demuestra una fusión</a> · <a href="../../en/record/reference.html">English</a></p>
-<p>C-6 · C-278 · C-1422</p></article></div></div></main>
+<p>C-6 · C-278 · C-1422 · C-15 · C-17 · C-1431 · C-1460 · C-1461 · C-1430 · C-1432 · C-1433 · C-518 · C-527 · C-530 · C-665 · C-678 · C-579</p></article></div></div></main>
 <footer class="template-footer"><div><strong>froga</strong><a href="../../../../l0/index.html">Documentación</a><a href="https://github.com/Venturalitica/froga">GitHub</a>
 <a href="../../../../LICENSE.txt">EUPL-1.2</a><a href="../../../../OFL.txt">IBM Plex · OFL</a></div></footer></body></html>
